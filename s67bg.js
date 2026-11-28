@@ -1,6 +1,6 @@
 (function(){"use strict";var W=window,D=document,de=D.documentElement;if(W.__s67bg)return;W.__s67bg=1;
 var q=null,mode="season";try{q=new URLSearchParams(location.search).get("s");if(q==="glass"||q==="season")localStorage.setItem("s67mode",q);mode=localStorage.getItem("s67mode")||"season"}catch(e){}
-if(mode==="glass"){de.classList.add("s67-glass");return}
+if(mode==="glass"){de.classList.add("s67-glass");if(!D.getElementById("s67glassbg")){var g=D.createElement("style");g.id="s67glassbg";g.textContent="html.s67-glass,html.s67-glass body{background:transparent!important}#s67gbg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-5;pointer-events:none;background:#d9c3cf url(/school67/bg/glass.jpg) center 55%/cover no-repeat}";(D.head||de).appendChild(g)}(function(){var D=document;function a(){if(!D.documentElement.classList.contains("s67-glass")||D.getElementById("s67gbg")||!D.body)return;var d=D.createElement("div");d.id="s67gbg";d.setAttribute("aria-hidden","true");D.body.insertBefore(d,D.body.firstChild)}if(D.readyState!=="loading")a();else D.addEventListener("DOMContentLoaded",a);setTimeout(a,800)})();return}
 if(D.getElementById("s67season"))return;
 function season(){var s=null;try{if(q&&q!=="demo")sessionStorage.setItem("s67s",q);s=sessionStorage.getItem("s67s")}catch(e){}
  if(s==="autumn"||s==="winter"||s==="spring"||s==="summer")return s;
