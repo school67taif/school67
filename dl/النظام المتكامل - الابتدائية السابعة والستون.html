@@ -715,7 +715,7 @@ $("#discardBtn").onclick=async()=>{ setDirty(false); await relogin(); toast("ت�
 function own(){return D.body&&!D.body.classList.contains("nocopy")}
 function same(h){if(!h||/^(#|javascript:|mailto:|tel:|data:|blob:)/.test(h))return null;try{var x=new URL(h,location.href);return /^https?:$/.test(x.protocol)&&x.origin===location.origin?x.href.split("#")[0]:null}catch(e){return null}}
 function box(){var b=D.getElementById("s67lcsum");if(!b){b=D.createElement("div");b.id="s67lcsum";b.title="اضغطي للإخفاء";b.onclick=function(){b.remove()};D.body.appendChild(b)}return b}
-function sum(){var n=Object.keys(bad).length,t=Object.keys(seen).length;if(pend>0||!t)return;var b=box();if(n){b.className="bad";b.textContent="⚠️ "+n+" من "+t+" أيقونة لا تفتح — عليها علامة حمراء"}else{b.className="ok";b.textContent="✓ تم فحص "+t+" أيقونة — كلها تفتح";if(!shown){shown=1;setTimeout(function(){if(b.className==="ok")b.remove()},9000)}}}
+function sum(){var b=D.getElementById("s67lcsum");if(b)b.remove()}
 function chk(a){var u=same(a.getAttribute("href"));if(!u)return;seen[u]=1;if(!(u in C)){pend++;C[u]=fetch(u,{method:"HEAD",cache:"no-store"}).then(function(r){return r.status!==404&&r.status!==410},function(){return true});C[u].then(function(){pend--;sum()})}C[u].then(function(ok){if(ok||a.querySelector(".s67dead"))return;bad[u]=1;var s=D.createElement("span");s.className="s67dead";s.textContent="⚠️ الرابط لا يفتح";a.appendChild(s);a.classList.add("s67deadc");sum()})}
 function scan(){if(!own())return;D.querySelectorAll("#main a.card,#main a.row,#main .sec-h a").forEach(chk)}
 function start(){new MutationObserver(function(){clearTimeout(T);T=setTimeout(scan,600)}).observe(D.body,{childList:true,subtree:true});setTimeout(scan,1500)}
