@@ -472,7 +472,7 @@ const SET_DEF={
  mission:'تهيئة جيل نافع لنفسه ودينه ووطنه بتوعيته نفسيًا وصحيًا واجتماعيًا وأخلاقيًا، بإشراف هيئة تعليمية مدربة على طرق التدريس الحديثة، وقادرة على الرعاية المتطورة للموهوبات وعلاج المتأخرات دراسيًا، بأساليب تربوية متميزة تحت قيادة محفّزة.',
  values:'المسؤولية، الشفافية، الاحترام المتبادل، التعاون، المصداقية، السرية المهنية',
  whatsapp:'0559752844', telegram:'', snap:'', site:'',
- ackDate:'الأحد 3 / 3 / 1448هـ', students:'320', partner:'صالحه طيب علي السهيمي', madrasati:'ثريا علي أحمد الزهراني', rep:'عزه الزهراني (أم بسمة)'
+ ackDate:'الأحد 3 / 3 / 1448هـ', students:'321', partner:'صالحه طيب علي السهيمي', madrasati:'ثريا علي أحمد الزهراني', rep:'عزه الزهراني (أم بسمة)'
 };
 const MAWHIBA_TG='https://t.me/+6wAqolqSr9ZhYjRk';
 const SIGS=new Set(STAFF.map(s=>s[0]));
@@ -1072,7 +1072,7 @@ function indicators(){
   const msgs=list('msgs').filter(m=>is48(m.date)&&semOf(m.date)===curSem()).length;
   return [
    {t:'نسبة الاستجابة لتواصل المدرسة',v:(function(){const k=cs.filter(c=>c.result).length;return k?Math.round(rep*100/k):null})(),unit:'%',target:90,ev:'log',note:rep+' من '+cs.filter(c=>c.result).length+' تواصل بنتيجة مسجّلة'},
-   {t:'تغطية الطالبات بالتواصل مع أولياء أمورهن',v:Math.min(100,Math.round(new Set(cs.map(c=>c.student).filter(Boolean)).size*100/(Number(setg().students)||320))),unit:'%',target:50,ev:'student',note:new Set(cs.map(c=>c.student).filter(Boolean)).size+' طالبة من '+(Number(setg().students)||320)},
+   {t:'تغطية الطالبات بالتواصل مع أولياء أمورهن',v:Math.min(100,Math.round(new Set(cs.map(c=>c.student).filter(Boolean)).size*100/(Number(setg().students)||321))),unit:'%',target:50,ev:'student',note:new Set(cs.map(c=>c.student).filter(Boolean)).size+' طالبة من '+(Number(setg().students)||321)},
    {t:'نسبة التواصل الإيجابي (شكر وتقدير)',v:n?Math.round(th*100/n):null,unit:'%',target:25,ev:'log',note:th+' من '+n},
    {t:'تنفيذ برامج الخطة التي حلّ موعدها',v:due.length?Math.round(doneDue*100/due.length):null,unit:'%',target:100,ev:'plan',note:doneDue+' من '+due.length},
    {t:'اطلاع فريق العمل على التوجيهات',v:Math.round(ack*100/STAFF.length),unit:'%',target:100,ev:'team',note:ack+' من '+STAFF.length},
