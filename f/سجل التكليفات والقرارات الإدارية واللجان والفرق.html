@@ -1837,7 +1837,7 @@ try{
 try{ applyExtraDesc(S); } catch(e){}
   try{ applySourcedFills(S); }catch(e){}
   try{ applyNextAgendas(S); }catch(e){}
-  try{ if(S.settings.stampV!==2){ S.settings.stamp=STAMP; S.settings.stampV=2; } applyKnownSigs(S); applyTeacherData(S); applyFullNames(S); applyTeacherData(S); S.committees.forEach(c=>{ if(c.kind!=='takleef') fillMeetingContent(c); }); try{ applyRealMeetings(S); }catch(e){ console.error(e); } try{ addBehaviorMeeting(S); }catch(e){} try{ addFoundingMeeting(S); }catch(e){ console.error(e); } try{ addRemote0528(S); }catch(e){ console.error(e); } try{ applyDuty1448(S); }catch(e){ console.error(e); } try{ applyNoLabSped(S); }catch(e){ console.error(e); } try{ applyGuardName(S); }catch(e){ console.error(e); } try{ syncPlanDates(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0602(S); }catch(e){ console.error(e); } try{ addMeet0508(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0617(S); }catch(e){ console.error(e); } applyKnownSigs(S); autoSignPast(S); save(); }catch(e){}
+  try{ if(S.settings.stampV!==2){ S.settings.stamp=STAMP; S.settings.stampV=2; } applyKnownSigs(S); applyTeacherData(S); applyFullNames(S); applyTeacherData(S); S.committees.forEach(c=>{ if(c.kind!=='takleef') fillMeetingContent(c); }); try{ applyRealMeetings(S); }catch(e){ console.error(e); } try{ addBehaviorMeeting(S); }catch(e){} try{ addFoundingMeeting(S); }catch(e){ console.error(e); } try{ addRemote0528(S); }catch(e){ console.error(e); } try{ applyDuty1448(S); }catch(e){ console.error(e); } try{ applyNoLabSped(S); }catch(e){ console.error(e); } try{ applyGuardName(S); }catch(e){ console.error(e); } try{ syncPlanDates(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0602(S); }catch(e){ console.error(e); } try{ addMeet0508(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0617(S); }catch(e){ console.error(e); } applyKnownSigs(S); autoSignPast(S); }catch(e){}
 try{ applyFix67(S); }catch(e){ console.error(e); }
 
 function applyFix67(st){
@@ -1862,11 +1862,15 @@ function lockId(st){ try{ if(!st||!st.settings) return; var ch=st.settings.schoo
 lockId(S);
 let view = {page:'home', id:null};
 
+
+function s67idb(){return new Promise(function(r,j){try{var q=indexedDB.open("s67big",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){r(q.result)};q.onerror=function(){j(q.error)}}catch(e){j(e)}})}
+function s67idbPut(k,v){return s67idb().then(function(db){return new Promise(function(r){try{var t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=r;t.onerror=r}catch(e){r()}})}).catch(function(){})}
+function s67idbGet(k){return s67idb().then(function(db){return new Promise(function(r){try{var q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=function(){r(q.result)};q.onerror=function(){r(null)}}catch(e){r(null)}})}).catch(function(){return null})}
 var saveT;
 function save(){
   lockId(S);
   clearTimeout(saveT);
-  saveT = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('تعذر الحفظ في المتصفح — نزّلي نسخة احتياطية من الإعدادات'); } }, 250);
+  saveT = setTimeout(()=>{ var j; try{ j=JSON.stringify(S); localStorage.setItem(KEY, j); }catch(e){ try{ localStorage.removeItem(KEY); }catch(_){} if(j) s67idbPut(KEY,j); } }, 250);
 }
 function toast(msg){
   const t=document.getElementById('toast'); t.textContent=msg; t.hidden=false;
@@ -2451,7 +2455,7 @@ document.getElementById('homeBtn').onclick=()=>{view={page:'home'};render();};
 document.getElementById('setBtn').onclick=openSettings;
 render();
 
-</script>
+</script><script id="s67idbload">(function(){if(typeof s67idbGet!=="function")return;s67idbGet(KEY).then(function(j){if(!j)return;var d;try{d=JSON.parse(j)}catch(e){return}if(!d||!Array.isArray(d.committees))return;S=d;try{ applyExtraDesc(S); }catch(e){} try{ applySourcedFills(S); }catch(e){} try{ applyNextAgendas(S); }catch(e){} try{ if(S.settings.stampV!==2){ S.settings.stamp=STAMP; S.settings.stampV=2; } applyKnownSigs(S); applyTeacherData(S); applyFullNames(S); applyTeacherData(S); S.committees.forEach(c=>{ if(c.kind!=='takleef') fillMeetingContent(c); }); try{ applyRealMeetings(S); }catch(e){ console.error(e); } try{ addBehaviorMeeting(S); }catch(e){} try{ addFoundingMeeting(S); }catch(e){ console.error(e); } try{ addRemote0528(S); }catch(e){ console.error(e); } try{ applyDuty1448(S); }catch(e){ console.error(e); } try{ applyNoLabSped(S); }catch(e){ console.error(e); } try{ applyGuardName(S); }catch(e){ console.error(e); } try{ syncPlanDates(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0602(S); }catch(e){ console.error(e); } try{ addMeet0508(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0617(S); }catch(e){ console.error(e); } applyKnownSigs(S); autoSignPast(S); }catch(e){} try{ applyFix67(S); }catch(e){} try{ render(); }catch(e){}});})();</script>
 </body>
 </html>
 
