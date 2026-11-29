@@ -1359,7 +1359,7 @@ function fields(root){
 }
 function checks(root){
   var t=0,c=0;[].slice.call(root.querySelectorAll?root.querySelectorAll('input[type=checkbox]'):[]).forEach(function(el){
-    if(inD(el)||el.closest(".tools,.toolbar,.filters,nav,.rail"))return;t++;if(el.checked)c++});return [t,c];
+    if(inD(el)||el.closest(".tools,.toolbar,.filters,nav,.rail,.s67tpl,.nfb-ck"))return;t++;if(el.checked)c++});return [t,c];
 }
 function status(root){
   var o=0,p=0,b=0,seen=[];
