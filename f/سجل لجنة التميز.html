@@ -1138,7 +1138,7 @@ function applyRemote(docs){let changed=false;docs.forEach(d=>{if(!BYID[d.id]||di
 
 /* snapshot for signed-out viewers */
 try{const snap=JSON.parse($('#snap').textContent||'{}');Object.keys(snap).forEach(k=>{if(BYID[k])S[k]=snap[k]})}catch(e){}
-try{const loc=JSON.parse(localStorage.getItem(LKEY)||'null');if(loc&&!window.s67h)Object.keys(loc).forEach(k=>{if(BYID[k])S[k]=loc[k]})}catch(e){}
+try{const loc=JSON.parse(localStorage.getItem(LKEY)||'null');if(loc&&!window.s67h)Object.keys(loc).forEach(k=>{const _e=o=>!o||(!Object.keys(o.f||{}).some(z=>z!=='_cur'&&o.f[z]!==''&&o.f[z]!=null)&&!Object.keys(o.t||{}).length);if(BYID[k]&&!(_e(loc[k])&&S[k]&&!_e(S[k])))S[k]=loc[k]})}catch(e){}
 
 const hash=(location.hash||'').slice(1);go(BYID[hash]?hash:'home',false);
 
