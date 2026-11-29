@@ -560,7 +560,7 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function renderHeader(){
   const st=S.settings;
   let line="مديرة المدرسة: <b>"+PRINCIPAL+"</b>";
-  if(st.deputy)line+=" · وكيلة المدرسة: <b>"+esc(st.deputy)+"</b>";
+  
   if(st.counselor)line+=" · الموجهة الطلابية: <b>"+esc(st.counselor)+"</b>";
   $("#staffline").innerHTML=line;
   $("#dateline").innerHTML="العام الدراسي <b>"+esc(st.year||"1448")+"هـ</b> · الفصل الدراسي <b>"+esc(st.term||"الأول")+"</b> · "+esc(todayLong());
@@ -1170,7 +1170,7 @@ const PCSS='.gp{display:flex;flex-wrap:wrap;gap:4%}.gpi{width:48%;break-inside:a
  '.pb{page-break-after:always}th,.tb,td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{position:sticky;top:0;background:#DCF1F1;color:#007575;padding:8px;text-align:center;font-size:10pt}@media print{.bar{display:none}}';
 async function printDoc(title,sub,body,fname){
   const lh=await letterheadData(),st=S.settings;
-  const staff='مديرة المدرسة: <b>'+PRINCIPAL+'</b>'+(st.deputy?' · وكيلة المدرسة: <b>'+esc(st.deputy)+'</b>':"")+(st.counselor?' · الموجهة الطلابية: <b>'+esc(st.counselor)+'</b>':"");
+  const staff='مديرة المدرسة: <b>'+PRINCIPAL+'</b>'+(st.counselor?' · الموجهة الطلابية: <b>'+esc(st.counselor)+'</b>':"");
   const html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(title)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@700&display=swap"><style>'+PCSS+'</style></head><body><div class="bar">للطباعة أو الحفظ PDF: اضغطي Ctrl+P (أو مشاركة ← طباعة في الجوال)</div>'+
    (lh?'<img class="lh" src="'+lh+'" alt="">':"")+'<div class="tb"><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':"")+'</div><div class="sc"><span>'+SCHOOL+'</span></div><p class="ml">'+staff+'</p><p class="ml">العام الدراسي <b>'+esc(st.year||"1448")+'هـ</b> · الفصل الدراسي <b>'+esc(st.term||"الأول")+'</b> · تاريخ الطباعة: '+hd(todayISO())+'</p>'+body+
    '<p class="ft">للتواصل: <bdi dir="ltr">0559752844</bdi> · <bdi dir="ltr">30800@mkhg.moe.gov.sa</bdi></p><div class="strip"></div></body></html>';
