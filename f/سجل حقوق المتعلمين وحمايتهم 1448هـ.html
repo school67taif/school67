@@ -922,16 +922,16 @@ var VISITS=[
   {id:"m6",by:"head",t:"غزيل فهيد مبارك العتيبي",day:"الثلاثاء",date:"1448/05/16",p:"الأولى",cls:"1/1 بنات",sub:"رياضيات",pre:true},
   {id:"m7",by:"head",t:"عيشه فاضل عيضه الحارثي",day:"الثلاثاء",date:"1448/05/16",p:"الخامسة",cls:"1/5 بنات",sub:"لغتي",pre:true},
   {id:"m8",by:"head",t:"فاطمه مبارك عوض الحارثي",date:"1448/05/18",p:"الثالثة",pre:true},
-  {id:"m9",by:"head",t:"نوف محمد زابن العتيبي"},
+  {id:"m9",by:"head",t:"نوف محمد زابن العتيبي",pre:true},
   {id:"w1",by:"vice",t:"أمل محمد حامد الهيفاني",pre:true},
-  {id:"w2",by:"vice",t:"بدريه محيل عازب العتيبي"},
-  {id:"w3",by:"vice",t:"ساره عويض منيف العصيمي"},
-  {id:"w4",by:"vice",t:"عزه عبدالرحمن عبدالله الزهراني"},
-  {id:"w5",by:"vice",t:"فاطمة مشعل نوار العتيبي"},
-  {id:"w6",by:"vice",t:"نجلاء عواض عيضه الصخيري"},
+  {id:"w2",by:"vice",t:"بدريه محيل عازب العتيبي",pre:true},
+  {id:"w3",by:"vice",t:"ساره عويض منيف العصيمي",pre:true},
+  {id:"w4",by:"vice",t:"عزه عبدالرحمن عبدالله الزهراني",pre:true},
+  {id:"w5",by:"vice",t:"فاطمة مشعل نوار العتيبي",pre:true},
+  {id:"w6",by:"vice",t:"نجلاء عواض عيضه الصخيري",pre:true},
   {id:"w7",by:"vice",t:"نوره غازي تركي القثامي",date:"1448/05/11",p:"الخامسة",pre:true},
   {id:"w8",by:"vice",t:"نوف محمد منزل البيالي",day:"الاثنين",date:"1448/05/08",p:"الثانية",cls:"1/6",sub:"لغتي",pre:true},
-  {id:"w9",by:"vice",t:"هلا سفر شديد العتيبي",day:"الاثنين",date:"1448/05/15",p:"الأولى",cls:"1/1 بنات",sub:"علوم"}
+  {id:"w9",by:"vice",t:"هلا سفر شديد العتيبي",day:"الأربعاء",date:"1448/06/08",p:"السادسة",cls:"1/1 بنات",sub:"علوم",pre:true}
 ];
 var RIGHTS=["الحماية من كافة أشكال الإساءة والإيذاء","الاحترام المتبادل بين المعلمات والطالبات","الحصول على الرعاية الصحية عند الحاجة","التعبير عن الرأي والمشاركة في حل المشكلات","الخصوصية وسرية المعلومات الشخصية","العدالة والمساواة والتعامل بشفافية","بيئة تعليمية آمنة ومحفزة وتعامل باحترام","المشاركة في الأنشطة المدرسية المناسبة"];
 var COMMITTEE=[{k:"head",as:"رئيسة اللجنة"},{k:"vice",as:"عضوة"},{k:"guide",as:"مقررة اللجنة"},{k:"health",as:"عضوة"},{k:"teacher",as:"عضوة"},{k:"admin",as:"عضوة"}];
@@ -969,7 +969,7 @@ var weekly=blankWeekly();
 var sign={img:"",at:""};
 function normSign(d){if(!d||typeof d!=="object")return {img:"",at:""};var img=typeof d.img==="string"&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(d.img)&&d.img.length<200000?d.img:"";return {img:img,at:img?str(d.at,40):""};}
 var CLIMATE={safe:"آمن ومحفّز",follow:"يحتاج متابعة"};
-function blankVisit(v){return {done:!!v.pre,climate:"",note:"",when:"",detail:""};}
+function blankVisit(v){return {done:!!v.pre,climate:v.pre?"safe":"",note:v.pre?"البيئة الصفية آمنة ومحفّزة، والفصل منظم ونظيف، والتعامل مع الطالبات إيجابي":"",when:"",detail:""};}
 function normVisits(d){
   var rows=d&&typeof d==="object"&&d.rows&&typeof d.rows==="object"?d.rows:{},out={};
   VISITS.forEach(function(v){
