@@ -181,7 +181,10 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",ui);else ui();
 if(!OWN){var hq=0;var HX=/＋|^\s*\+|جديد|✏|أضف|سجّلي|رصد جديد/;function hideAdd(){hq=0;if(!D.documentElement.classList.contains("s67lock")||!D.body)return;D.querySelectorAll("button,a,[role=button]").forEach(function(b){if(/^s67/.test(b.id||"")||b.classList.contains("s67hide"))return;var t=(b.textContent||"")+" "+(b.title||"")+" "+(b.getAttribute("aria-label")||"");if(HX.test(t)&&!(b.closest&&b.closest("nav,[role=tablist],.tabs,.nav,.rail,.side,aside,header nav,[data-tab],[data-s],[data-v]")))b.classList.add("s67hide")})}
 function hl(){if(!hq){hq=1;(W.requestAnimationFrame||setTimeout)(hideAdd)}}if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){hideAdd();try{new MutationObserver(hl).observe(D.documentElement,{childList:true,subtree:true})}catch(e){}});else{hideAdd();try{new MutationObserver(hl).observe(D.documentElement,{childList:true,subtree:true})}catch(e){}}}
 if(!OWN){try{new MutationObserver(function(){if(!D.documentElement.classList.contains("s67lock")&&own()&&!W.__s67rl){W.__s67rl=1;location.reload()}}).observe(D.documentElement,{attributes:true,attributeFilter:["class"]})}catch(e){}}
-})();</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script id="s67digits">(function(){var d=document;function isCode(e){return e&&e.tagName==="INPUT"&&(e.type==="tel"||e.type==="password"||e.hasAttribute("data-1p-ignore")||/^(code|c|pin|pass|s67c)$/i.test(e.id||"")||e.getAttribute("inputmode")==="numeric")}
+})();</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.plan-fit{overflow-x:visible}.plan-fit table{table-layout:fixed;font-size:13px}.plan-fit th{white-space:normal;padding:8px 6px;font-size:13px;line-height:1.4}.plan-fit td{padding:8px 6px;overflow-wrap:anywhere;vertical-align:top}
+.plan-fit th:nth-child(1){width:3%}.plan-fit th:nth-child(2){width:15%}.plan-fit th:nth-child(3){width:10%}.plan-fit th:nth-child(4){width:18%}.plan-fit th:nth-child(5){width:9%}.plan-fit th:nth-child(6){width:8%}.plan-fit th:nth-child(7){width:10%}.plan-fit th:nth-child(8){width:11%}.plan-fit th:nth-child(9){width:11%}.plan-fit th:nth-child(10){width:5%}
+@media (max-width:760px){.plan-fit{overflow-x:auto}.plan-fit table{table-layout:auto;min-width:900px}}
+</style><script id="s67digits">(function(){var d=document;function isCode(e){return e&&e.tagName==="INPUT"&&(e.type==="tel"||e.type==="password"||e.hasAttribute("data-1p-ignore")||/^(code|c|pin|pass|s67c)$/i.test(e.id||"")||e.getAttribute("inputmode")==="numeric")}
 function norm(v){return String(v||"").replace(/[\u0660-\u0669]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(x){return x.charCodeAt(0)-1776}).replace(/\D/g,"").slice(0,6)}
 function prep(e){if(!isCode(e)||e.__s67d)return;e.__s67d=1;e.removeAttribute("maxlength");e.setAttribute("autocomplete","off");e.addEventListener("input",function(){var n=norm(e.value);if(n!==e.value)e.value=n},true)}
 function scan(){[].slice.call(d.querySelectorAll("input")).forEach(prep)}
@@ -1121,7 +1124,7 @@ function renderPlan(){
   $('#introBasis').textContent=S.intro.basis;$('#introGoal').textContent=S.intro.goal;
   const el=$('#planView');
   if(!S.rows.length){el.innerHTML='<div class="empty"><b>لم تُولَّد الخطة بعد</b>اضغطي «توليد الخطة لجميع المحدد» لإنشاء بند لكل جانب قوة محدد.</div>';return}
-  el.innerHTML=`<div class="tbl-wrap"><table><thead><tr><th>م</th><th>جانب القوة</th>${COLS.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>
+  el.innerHTML=`<div class="tbl-wrap plan-fit"><table><thead><tr><th>م</th><th>جانب القوة</th>${COLS.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>
   ${S.rows.map((r,i)=>{const s=strengthOf(r);return `<tr data-i="${i}"><td class="num">${i+1}</td>
    <td style="min-width:200px"><b class="code" dir="ltr">${esc(s.code)}</b> ${esc(s.text)}<br>${s.level?lvlBadge(s.level):''} <small class="hint">${esc(s.domain)}</small>${evLink(s.code)}</td>
    ${COLS.map(c=>`<td contenteditable="true" data-f="${c[0]}" ${c[0]==='actions'?'style="min-width:280px"':''}>${esc(r[c[0]])}</td>`).join('')}
@@ -1399,6 +1402,7 @@ showTab(startTab);
 <style>
 #bk67{position:fixed;z-index:120;display:none;align-items:center;gap:6px;height:40px;padding:0 16px;border:1.5px solid #009999;background:#fff;color:#007575;border-radius:12px;font:600 15px "Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(27,42,45,.14);direction:rtl;white-space:nowrap}
 #bk67.show{display:inline-flex}
+body:has(#s67nv) #bk67{display:none!important}
 #bk67:hover{background:#DCF1F1}
 #bk67:focus-visible{outline:2px solid #007575;outline-offset:2px}
 #bk67 .a{font-size:18px;line-height:1}
