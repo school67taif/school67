@@ -1571,8 +1571,8 @@ max-width:1180px;margin:18px auto 8px;padding:14px 16px;box-sizing:border-box;li
 "use strict";
 var KEY="d67-hide:"+location.pathname;
 var OK=/^(مكتمل|مكتملة|منجز|منجزة|تم|تمت|تم التنفيذ|نُفذ|نفذ|منفذ|منفذة|موجود|متوفر|متوفرة|مرفق|معتمد|معتمدة|مغلق|مغلقة|تم الحل|محلولة|ممتاز|حاضرة|✓|✔)$/;
-var PR=/^(قيد التنفيذ|قيد العمل|جاري|جارٍ|جارية|قيد الإعداد|قيد المراجعة|قيد المتابعة|جزئي|جزئياً|مجدول|مجدولة|مخطط|قادم|قادمة|مفتوح|مفتوحة|قيد الدراسة)$/;
-var BD=/^(لم يتم|لم تنفذ|لم يُنفذ|غير منفذ|غير مكتمل|ناقص|ناقصة|غير متوفر|غير موجود|متأخر|متأخرة|يحتاج متابعة|لم يبدأ|لم تبدأ|معلق|معلقة|غائبة|✗|✘)$/;
+var PR=/^(لم يبدأ|لم تبدأ|قيد التنفيذ|قيد العمل|جاري|جارٍ|جارية|قيد الإعداد|قيد المراجعة|قيد المتابعة|جزئي|جزئياً|مجدول|مجدولة|مخطط|قادم|قادمة|مفتوح|مفتوحة|قيد الدراسة)$/;
+var BD=/^(لم يتم|لم تنفذ|لم يُنفذ|غير منفذ|غير مكتمل|ناقص|ناقصة|غير متوفر|غير موجود|متأخر|متأخرة|يحتاج متابعة|معلق|معلقة|غائبة|✗|✘)$/;
 function norm(s){return (s||"").replace(/[ً-ْ]/g,"").replace(/\s+/g," ").trim()}
 function inD(el){return !!(el.closest&&el.closest("#d67"))}
 function vis(el){if(el.type==="hidden")return false;var t=(el.type||"").toLowerCase();return ["search","button","submit","reset","file","image","color","range"].indexOf(t)<0}
@@ -1632,8 +1632,10 @@ function fields(root){
     if(norm(v))f++});
   return [t,f];
 }
+function blankRow(tr){if(!tr)return false;var tx=norm(tr.textContent).replace(/[0-9٠-٩]+/g,"").trim();var ins=[].slice.call(tr.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea"));if(ins.length){return !ins.some(function(x){return norm(x.value)})}return !tx||tx.length<40&&!/[\u0621-\u064A]{3,}[^\u0621-\u064A]+[\u0621-\u064A]{3,}[^\u0621-\u064A]+[\u0621-\u064A]{3,}[^\u0621-\u064A]+[\u0621-\u064A]{3,}/.test(tx)&&tr.querySelectorAll("input[type=checkbox]").length>1}
 function checks(root){
   var t=0,c=0,G=[];[].slice.call(root.querySelectorAll?root.querySelectorAll('input[type=checkbox]'):[]).forEach(function(el){
+    var tr0=el.closest("tr");if(tr0&&blankRow(tr0))return;if(/تحديد|اختيار/.test(el.getAttribute("aria-label")||"")||(el.name&&el.closest("form")))return;if(/الطباعة|إظهار|عرض /.test((el.closest("label")||{}).textContent||""))return;if(tr0&&tr0.querySelectorAll("input[type=checkbox]").length>1){if(G.indexOf(tr0)<0){G.push(tr0);t++;if(tr0.querySelector("input[type=checkbox]:checked"))c++}return}
     if(inD(el)||el.closest(".tools,.toolbar,.filters,nav,.rail,.s67tpl,.nfb-ck"))return;var p=el.closest("label")?el.closest("label").parentElement:el.parentElement;if(p&&p.querySelectorAll("input[type=checkbox]").length>1){if(G.indexOf(p)<0){G.push(p);t++;if(p.querySelector("input[type=checkbox]:checked"))c++}return}t++;if(el.checked)c++});return [t,c];
 }
 function status(root){
