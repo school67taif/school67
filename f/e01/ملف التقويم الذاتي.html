@@ -3754,7 +3754,7 @@ function lhDecorate(){document.querySelectorAll('.page-header:not(.lhd)').forEac
   top.innerHTML='<div class="lh-top"><div class="lh-r"><b>المملكة العربية السعودية</b><br>وزارة التعليم</div><div class="lh-c"><img src="'+LH_LOGO+'" alt="وزارة التعليم"><div class="lh-y">العام الدراسي 1448هـ</div></div><div class="lh-l"><b>الإدارة العامة للتعليم بمحافظة الطائف</b><br>الابتدائية السابعة والستون بالطائف</div></div><hr class="lh-rule">';
   while(top.firstChild) ph.insertBefore(top.lastChild, ph.firstChild);
   var h2=ph.querySelector('h2');
-  if(h2){var info=document.createElement('div');info.innerHTML='<div class="lh-sch">الابتدائية السابعة والستون</div><div class="lh-nm">مديرة المدرسة: <b>ناديه عوض الصخيري</b> · وكيلة المدرسة: <b>ثرياء القثامي</b></div><div class="lh-dt">'+lhDate()+'</div>';h2.after.apply(h2,Array.prototype.slice.call(info.childNodes));}
+  if(h2){var info=document.createElement('div');info.innerHTML='<div class="lh-sch">الابتدائية السابعة والستون</div><div class="lh-nm">مديرة المدرسة: <b>ناديه عوض الصخيري</b></div><div class="lh-dt">'+lhDate()+'</div>';h2.after.apply(h2,Array.prototype.slice.call(info.childNodes));}
 });}
 document.addEventListener('DOMContentLoaded',lhDecorate);
 function evHydrate(){var pg=document.querySelector('.page.active')||document;pg.querySelectorAll('img[data-ev]:not([src])').forEach(function(im){var d=EV_IMG[im.dataset.ev];if(d)im.src=d;});}

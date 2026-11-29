@@ -310,7 +310,7 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else sca
  <div class="lh-fb" id="lhfb"><div>المملكة العربية السعودية<br>وزارة التعليم<br>الإدارة العامة للتعليم بمحافظة الطائف<br>الابتدائية السابعة والستون</div><div class="kufi" style="color:var(--teal)">وزارة التعليم</div></div>
  <div class="titlebar kufi">سجل الجدول المدرسي</div>
  <div class="school kufi">الابتدائية السابعة والستون</div>
- <div class="meta">مديرة المدرسة: <b>ناديه عوض الصخيري</b> · وكيلة المدرسة: <b id="depName">ثرياء القثامي</b></div>
+ <div class="meta">مديرة المدرسة: <b>ناديه عوض الصخيري</b><b id="depName" hidden></b></div>
  <div class="meta">العام الدراسي <b>1448هـ</b> · اليوم: <b id="today"></b></div>
  <div class="vm67" style="max-width:1100px;margin:10px auto;border:1px solid #DDE5E5;border-radius:12px;padding:8px 14px;font-size:13.5px;line-height:1.85;background:#FAFCFC;color:#1B2A2D;text-align:right"><b style="color:#660033">الرؤية:</b> مدرسة متميزة تُخرج متعلمة مبدعة قادرة على المنافسة والريادة<br><b style="color:#660033">الرسالة:</b> بيئة تعليمية آمنة ومحفزة تنمي الطالبة معرفياً ووجدانياً وجسدياً<br><b style="color:#660033">القيم:</b> الإتقان · الابتكار · التعاون · المسؤولية · الانتماء · التميز</div>
  <div class="mode" id="mode">جارٍ التحميل…</div>
@@ -1144,8 +1144,8 @@ function fields(root){
   return [t,f];
 }
 function checks(root){
-  var t=0,c=0;[].slice.call(root.querySelectorAll?root.querySelectorAll('input[type=checkbox]'):[]).forEach(function(el){
-    if(inD(el)||el.closest(".tools,.toolbar,.filters,nav,.rail,.s67tpl,.nfb-ck"))return;t++;if(el.checked)c++});return [t,c];
+  var t=0,c=0,G=[];[].slice.call(root.querySelectorAll?root.querySelectorAll('input[type=checkbox]'):[]).forEach(function(el){
+    if(inD(el)||el.closest(".tools,.toolbar,.filters,nav,.rail,.s67tpl,.nfb-ck"))return;var p=el.closest("label")?el.closest("label").parentElement:el.parentElement;if(p&&p.querySelectorAll("input[type=checkbox]").length>1){if(G.indexOf(p)<0){G.push(p);t++;if(p.querySelector("input[type=checkbox]:checked"))c++}return}t++;if(el.checked)c++});return [t,c];
 }
 function status(root){
   var o=0,p=0,b=0,seen=[];

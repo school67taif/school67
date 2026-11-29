@@ -307,7 +307,7 @@ input[readonly],textarea[readonly],select:disabled{background:var(--s2)}
   <div class="titlebar"><h1>سجل النشاط الطلابي</h1></div>
   <div class="school">الابتدائية السابعة والستون</div>
   <div class="meta">
-    <div>مديرة المدرسة: <b>ناديه عوض الصخيري</b> · وكيلة المدرسة: <b>ثرياء القثامي</b> · رائدة النشاط: <b id="raedaName">—</b></div>
+    <div>مديرة المدرسة: <b>ناديه عوض الصخيري</b> · رائدة النشاط: <b id="raedaName">—</b></div>
     <div>العام الدراسي 1448هـ · <span id="today"></span></div>
     <div><span class="mode" id="mode">عرض فقط</span></div>
   </div>
@@ -857,8 +857,8 @@ function fields(root){
   return [t,f];
 }
 function checks(root){
-  var t=0,c=0;[].slice.call(root.querySelectorAll?root.querySelectorAll('input[type=checkbox]'):[]).forEach(function(el){
-    if(inD(el)||el.closest(".tools,.toolbar,.filters,nav,.rail,.s67tpl,.nfb-ck"))return;t++;if(el.checked)c++});return [t,c];
+  var t=0,c=0,G=[];[].slice.call(root.querySelectorAll?root.querySelectorAll('input[type=checkbox]'):[]).forEach(function(el){
+    if(inD(el)||el.closest(".tools,.toolbar,.filters,nav,.rail,.s67tpl,.nfb-ck"))return;var p=el.closest("label")?el.closest("label").parentElement:el.parentElement;if(p&&p.querySelectorAll("input[type=checkbox]").length>1){if(G.indexOf(p)<0){G.push(p);t++;if(p.querySelector("input[type=checkbox]:checked"))c++}return}t++;if(el.checked)c++});return [t,c];
 }
 function status(root){
   var o=0,p=0,b=0,seen=[];
