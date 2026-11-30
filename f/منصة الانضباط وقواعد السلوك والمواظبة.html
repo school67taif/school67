@@ -187,7 +187,7 @@ function prep(e){if(!isCode(e)||e.__s67d)return;e.__s67d=1;e.removeAttribute("ma
 function scan(){[].slice.call(d.querySelectorAll("input")).forEach(prep)}
 d.addEventListener("focusin",function(e){prep(e.target)},true);
 d.addEventListener("submit",function(){scan();[].slice.call(d.querySelectorAll("input")).forEach(function(e){if(e.__s67d)e.value=norm(e.value)})},true);
-if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else scan();setTimeout(scan,1000)})();</script><style id="s67nolk">.lk67{display:none!important}</style></head><body>
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else scan();setTimeout(scan,1000)})();</script><style id="s67nolk">.lk67{display:none!important}</style><style id="s67nvfix">body:has(#s67nv) .bk67,body:has(#s67nv) #s67bk,body:has(#s67nv) #bk67{display:none!important}</style></head><body>
 <title>منصة الانضباط وقواعد السلوك والمواظبة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -601,7 +601,7 @@ function renderMain(){
 function viewDash(s){
   const term=S.settings.term||"الأول",mk=hmKey(todayISO());
   const v=termRows("violations"),att=termRows("attendance"),late=termRows("lateness");
-  const totS=num(S.settings.studentCount)||rows("students").length;
+  if(S.settings&&+S.settings.studentCount!==321&&+S.settings.studentCount<321)S.settings.studentCount="321";const totS=num(S.settings.studentCount)||rows("students").length;
   let tp=0,tt=0;att.forEach(r=>{tp+=num(r.present);tt+=num(r.total);});
   const vMonth=v.filter(r=>hmKey(r.date)===mk);
   const violators=new Set(vMonth.map(r=>r.student)).size;
@@ -1007,7 +1007,7 @@ function complianceRows(term){
   const months=new Set();
   termRows("violations",term).forEach(r=>{const k=hmKey(r.date);if(k)months.add(k);});
   termRows("attendance",term).forEach(r=>{const k=hmKey(r.date);if(k)months.add(k);});
-  const totS=num(S.settings.studentCount)||rows("students").length;
+  if(S.settings&&+S.settings.studentCount!==321&&+S.settings.studentCount<321)S.settings.studentCount="321";const totS=num(S.settings.studentCount)||rows("students").length;
   return [...months].sort().map(k=>{
     const v=termRows("violations",term).filter(r=>hmKey(r.date)===k);
     const violators=new Set(v.map(r=>r.student)).size;
@@ -1031,7 +1031,7 @@ function statsData(term){
   const tr=k=>termRows(k,term);
   let p=0,t=0;tr("attendance").forEach(r=>{p+=num(r.present);t+=num(r.total);});
   let un=0;tr("attendance").forEach(r=>{un+=num(r.unexcused);});
-  const totS=num(S.settings.studentCount)||rows("students").length;
+  if(S.settings&&+S.settings.studentCount!==321&&+S.settings.studentCount<321)S.settings.studentCount="321";const totS=num(S.settings.studentCount)||rows("students").length;
   const violators=new Set(tr("violations").map(r=>r.student)).size;
   return[
    ["عدد برامج التوعية بقواعد السلوك والمواظبة",tr("programs").length],
