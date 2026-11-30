@@ -25,7 +25,7 @@ if(D.body)orbs();else D.addEventListener("DOMContentLoaded",orbs);return}
 if(D.getElementById("s67season"))return;
 function season(){var s=null;try{if(q&&q!=="demo")sessionStorage.setItem("s67s",q);s=sessionStorage.getItem("s67s")}catch(e){}
  if(s==="autumn"||s==="winter"||s==="spring"||s==="summer")return s;
- var n=new Date(),k=(n.getMonth()+1)*100+n.getDate();return k>=1221||k<320?"winter":k<621?"spring":k<923?"summer":"autumn"}
+ var n=new Date(),k=(n.getMonth()+1)*100+n.getDate();return k>=1201||k<320?"winter":k<621?"spring":k<923?"summer":"autumn"}
 var S=season(),B="/school67/bg/",IMG=B+S+".jpg";
 var VS={autumn:["https://assets.mixkit.co/videos/34045/34045-720.mp4"],winter:[],spring:["https://videos.pexels.com/video-files/36496434/15475822_1280_720_30fps.mp4"],summer:["https://videos.pexels.com/video-files/33794003/14344334_1280_720_30fps.mp4"]};
 var RM=false;try{RM=W.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
