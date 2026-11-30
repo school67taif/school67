@@ -219,7 +219,7 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else sca
 <section><div class="sec-head"><h2 id="sgTitle">التوقيع الإلكتروني</h2></div>
 <div class="card"><p id="sgDesc" class="ta-note"></p><div class="lst noprint" id="sgLists"></div></div></section>
 <section><div class="card tbl-wrap"><table class="chk"><thead><tr><th>م</th><th>الاسم</th><th>العمل</th><th>التوقيع</th><th>التاريخ</th><th class="noprint"></th></tr></thead><tbody id="sgBody"><tr><td colspan="6">جارٍ التحميل…</td></tr></tbody></table>
-<p class="ta-note noprint" style="margin-top:8px">تضغط المنسوبة «وقّعي» أمام اسمها، وتكتب رمز الدخول (أول 6 أرقام من السجل المدني)، وتوقّع بإصبعها. يظهر توقيعها هنا مباشرة للجميع.</p></div></section>
+</div></section>
 </div>
 <div id="sgPad"><div class="bx"><h3 style="margin:0 0 6px;color:#660033" id="sgWho"></h3><p style="margin:0 0 8px;font-size:13.5px">أقرّ بالاطلاع على ما ورد في هذا الكشف، وأن هذا توقيعي.</p>
 <input id="sgCode" type="tel" inputmode="numeric" maxlength="6" placeholder="رمز الدخول (6 أرقام)" data-1p-ignore autocomplete="off">
@@ -239,7 +239,7 @@ function load(){if(!id)return;jsonp("id="+encodeURIComponent(id)).then(function(
  $("sgBody").innerHTML=o.members.map(function(m,i){return '<tr><td>'+(i+1)+'</td><td class="cat">'+esc(m.name)+'</td><td>'+esc(m.job)+'</td><td>'+(m.img?'<img src="'+m.img+'" alt="">':'')+'</td><td>'+esc(m.h||"")+'</td><td class="noprint">'+(m.img?'<span class="ok">✓ تم</span>':(o.list.open?'<button class="sgb" data-k="'+m.k+'">وقّعي</button>':''))+'</td></tr>'}).join("")+'<tr style="font-weight:700;background:#DCF1F1"><td colspan="6">وقّعت '+n+' من '+o.members.length+'</td></tr>';
  [].forEach.call(document.querySelectorAll("#sgBody [data-k]"),function(b){b.onclick=function(){open1(b.dataset.k)}})}).catch(function(){})}
 var cv,cx,drawing=false,has=false;
-function open1(k){me=cur.members.filter(function(m){return m.k===k})[0];$("sgWho").textContent=me.name;$("sgErr").textContent="";$("sgCode").value="";$("sgPad").classList.add("on");cv=$("sgCv");cx=cv.getContext("2d");clr()}
+function open1(k){me=cur.members.filter(function(m){return m.k===k})[0];$("sgWho").textContent=me.name;$("sgErr").textContent="";$("sgCode").value="";$("sgCode").style.display=me.nc?"":"none";$("sgPad").classList.add("on");cv=$("sgCv");cx=cv.getContext("2d");clr()}
 function clr(){cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);cx.strokeStyle="#0B2A6F";cx.lineWidth=7;cx.lineCap="round";cx.lineJoin="round";has=false}
 function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
 document.addEventListener("pointerdown",function(e){if(e.target!==cv)return;e.preventDefault();drawing=true;var p=pt(e);cx.beginPath();cx.moveTo(p[0],p[1]);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
@@ -247,7 +247,7 @@ document.addEventListener("pointermove",function(e){if(!drawing||e.target!==cv)r
 document.addEventListener("pointerup",function(){drawing=false});
 $("sgRedo").onclick=clr;$("sgX").onclick=function(){$("sgPad").classList.remove("on")};
 function small(){var c=document.createElement("canvas");c.width=360;c.height=120;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,360,120);x.drawImage(cv,0,0,360,120);var q=.7,u=c.toDataURL("image/jpeg",q);while(u.length>45000&&q>.2){q-=.15;u=c.toDataURL("image/jpeg",q)}return u}
-$("sgSend").onclick=function(){var code=$("sgCode").value.trim();if(!/^\d{6}$/.test(code)){$("sgErr").textContent="اكتبي رمز الدخول (6 أرقام)";return}if(!has){$("sgErr").textContent="ارسمي توقيعك أولاً";return}
+$("sgSend").onclick=function(){var code=$("sgCode").value.trim();if(me.nc&&!/^\d{6}$/.test(code)){$("sgErr").textContent="اكتبي رمز الدخول (6 أرقام)";return}if(!has){$("sgErr").textContent="ارسمي توقيعك أولاً";return}
  var b=$("sgSend");b.disabled=true;b.textContent="جارٍ الإرسال…";
  fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:cur.list.id,k:me.k,code:code,img:small(),h:hij()})}).then(function(r){return r.json()}).then(function(o){b.disabled=false;b.textContent="إرسال";if(o.ok){$("sgPad").classList.remove("on");load()}else $("sgErr").textContent=o.err||"لم يتم"}).catch(function(){b.disabled=false;b.textContent="إرسال";$("sgErr").textContent="تعذّر الإرسال، حاولي مرة ثانية"})};
 lists();
