@@ -263,7 +263,7 @@ body:before,body:after,.wrap:before,.wrap:after{display:none!important}
 </style><script id="s67season">(function(){"use strict";var W=window,D=document,de=D.documentElement;
 function season(){var q=null;try{q=new URLSearchParams(location.search).get("s");if(q)sessionStorage.setItem("s67s",q);else q=sessionStorage.getItem("s67s")}catch(e){}
  if(q==="autumn"||q==="winter"||q==="spring"||q==="summer")return q;
- var n=new Date(),k=(n.getMonth()+1)*100+n.getDate();return k>=1221||k<320?"winter":k<621?"spring":k<923?"summer":"autumn"}
+ var n=new Date(),k=(n.getMonth()+1)*100+n.getDate();return k>=1201||k<320?"winter":k<621?"spring":k<923?"summer":"autumn"}
 var S=season();de.classList.add("s67-"+S);
 var RM=false;try{RM=W.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
 var TH={autumn:{sky:["#F7C99B","#FBE3C4","#FFF3E2"],sun:[.78,.16,"255,190,110"],hills:["#E9B98A","#D98E55","#B5562F","#7E2C2A"],cloud:"255,236,214"},
