@@ -165,8 +165,8 @@ var ASS={upload:function(b,o){if(!OWN)return deny();return new Promise(function(
 delete:function(id){if(!OWN)return deny();delete AS[id];return iset(KA,J(AS)).catch(function(){})},url:function(id){return Promise.resolve(AS[id]||"")},get:function(id){return Promise.resolve(AS[id]?{id:id,url:AS[id]}:null)}};
 var ART={publish:function(html){if(!OWN)return deny();dl(fname(),new Blob([html],{type:"text/html;charset=utf-8"}));return Promise.resolve({version:String(Date.now())})}};
 var hasSeed=Object.keys(SDB).length>0;
-if(!W.s67h&&!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
-W.claude={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
+if(!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
+W.s67h={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
 /* updated copy */
 function snapshot(){var ls={};Object.keys(TK).forEach(function(k){var v=g(k);if(v!==null)ls[k]=v});Object.keys(SLS).forEach(function(k){if(!(k in ls)&&g(k)===null)ls[k]=SLS[k]});S0();var as={},txt=JSON.stringify(store)+JSON.stringify(ls);Object.keys(AS).forEach(function(id){if(txt.indexOf(id)>-1)as[id]=AS[id]});return{t:Date.now(),db:store,ls:ls,as:as}}
 function saveCopy(btn){var t0=btn.textContent;btn.disabled=true;btn.textContent="جارٍ التجهيز…";READY.then(function(){return fetch(location.href.split("#")[0],{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var sd=snapshot();var js=JSON.stringify(sd).replace(/</g,"\\u003c");h=h.replace(/<script id="s67seed" type="application\/json">[\s\S]*?<\/script>/,"");var tag='<script id="s67seed" type="application/json">'+js+'<\/script>';var i=h.indexOf('<script id="s67own">');if(i<0)throw 0;h=h.slice(0,i)+tag+h.slice(i);dl(fname(),new Blob([h],{type:"text/html;charset=utf-8"}));ST=sd.t;persist();btn.textContent="✓ نُزّلت النسخة"}).catch(function(){btn.textContent="تعذّر التجهيز"}).then(function(){setTimeout(function(){btn.disabled=false;btn.textContent=t0},2500)})}
@@ -1133,7 +1133,7 @@ let DB=null,DL=null;const dirty=new Set();let sT=null;
 function setStatus(t,c){const el=$('#status');el.textContent=t;el.className='status'+(c?' '+c:'')}
 const LKEY='excellence1448';function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S));setStatus('محفوظ على هذا الجهاز','ok')}catch(e){setStatus('تعديل محلي — صدّري نسخة احتياطية للحفظ','busy')}}
 function save(id){if(RO)return;dirty.add(id);if(!DB){saveLocal();return}setStatus('جارٍ الحفظ…','busy');clearTimeout(sT);sT=setTimeout(flush,700)}
-async function flush(){const ids=[...dirty];dirty.clear();try{for(const id of ids){await DB.collection('rec').doc(id).set({f:S[id].f,t:S[id].t,at:new Date().toISOString()})}setStatus('محفوظ','ok')}catch(e){ids.forEach(i=>dirty.add(i));setStatus(e&&e.code==='not_granted'?'عرض فقط — لا تملكين صلاحية التعديل':'تعذر الحفظ، ستعاد المحاولة','busy');if(!(e&&e.code==='not_granted'))sT=setTimeout(flush,4000)}}
+async function flush(){const ids=[...dirty];dirty.clear();try{for(const id of ids){await DB.collection('rec').doc(id).set({f:S[id].f,t:S[id].t,at:new Date().toISOString()})}setStatus('محفوظ','ok')}catch(e){ids.forEach(i=>dirty.add(i));setStatus(e&&e.code==='not_granted'?'التعديل لمديرة المدرسة':'تعذر الحفظ، ستعاد المحاولة','busy');if(!(e&&e.code==='not_granted'))sT=setTimeout(flush,4000)}}
 function applyRemote(docs){let changed=false;docs.forEach(d=>{if(!BYID[d.id]||dirty.has(d.id))return;const x=d.data()||{};const _e=o=>!o||(!Object.keys(o.f||{}).some(k=>k!=='_cur'&&o.f[k]!==''&&o.f[k]!=null)&&!Object.keys(o.t||{}).length);if(_e(x)&&S[d.id]&&!_e(S[d.id]))return;S[d.id]=window.__s67mg(S[d.id],{f:x.f||{},t:x.t||{}});changed=true});
   if(!changed)return;const a=document.activeElement;if(a&&main.contains(a)&&a.matches('input,textarea,select')){clearTimeout(applyRemote.h);applyRemote.h=setTimeout(()=>{if(!(document.activeElement&&main.contains(document.activeElement)))render()},1500);renderNav();return}render()}
 
@@ -1144,15 +1144,15 @@ try{const loc=JSON.parse(localStorage.getItem(LKEY)||'null');if(loc&&!window.s67
 
 const hash=(location.hash||'').slice(1);go(BYID[hash]?hash:'home',false);
 
-(async()=>{try{if(!window.s67h||!window.s67h.use){setStatus('عرض فقط','');return}
+(async()=>{try{if(!window.s67h||!window.s67h.use){setStatus('','');return}
   const [db,dl,u]=await Promise.all([window.s67h.use('db'),window.s67h.use('downloads'),window.s67h.use('user').catch(()=>null)]);DL=dl;
   let own=false;try{own=!!(u&&await u.isOwner())}catch(e){}
   if(own&&db){RO=false;document.body.classList.remove('ro');render()}
-  if(!db){setStatus('عرض فقط','');return}
-  DB=db;setStatus(RO?'عرض فقط':'متصل',RO?'':'ok');
+  if(!db){setStatus('','');return}
+  DB=db;setStatus(RO?'':'متصل',RO?'':'ok');
   db.collection('rec').onSnapshot(q=>applyRemote(q.docs),()=>setStatus('تعذر تحميل البيانات','busy'));
   if(dirty.size)flush();
- }catch(e){setStatus('عرض فقط','')}})();
+ }catch(e){setStatus('','')}})();
 
 /* ============ export ============ */
 async function saveFile(name,data){if(!DL){try{const b=data instanceof Blob?data:new Blob([data],{type:name.endsWith('.json')?'application/json':name.endsWith('.html')?'text/html;charset=utf-8':'text/csv;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast('تم تنزيل الملف')}catch(e){toast('تعذر تنزيل الملف')}return}try{await DL.save({filename:name,data});toast('تم تجهيز الملف')}catch(e){if(e&&e.code==='declined')return;toast('تعذر تنزيل الملف')}}

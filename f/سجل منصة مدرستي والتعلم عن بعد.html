@@ -166,8 +166,8 @@ var ASS={upload:function(b,o){if(!OWN)return deny();return new Promise(function(
 delete:function(id){if(!OWN)return deny();delete AS[id];return iset(KA,J(AS)).catch(function(){})},url:function(id){return Promise.resolve(AS[id]||"")},get:function(id){return Promise.resolve(AS[id]?{id:id,url:AS[id]}:null)}};
 var ART={publish:function(html){if(!OWN)return deny();dl(fname(),new Blob([html],{type:"text/html;charset=utf-8"}));return Promise.resolve({version:String(Date.now())})}};
 var hasSeed=Object.keys(SDB).length>0;
-if(!W.s67h&&!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
-W.claude={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
+if(!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
+W.s67h={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
 /* updated copy */
 function snapshot(){var ls={};Object.keys(TK).forEach(function(k){var v=g(k);if(v!==null)ls[k]=v});Object.keys(SLS).forEach(function(k){if(!(k in ls)&&g(k)===null)ls[k]=SLS[k]});S0();var as={},txt=JSON.stringify(store)+JSON.stringify(ls);Object.keys(AS).forEach(function(id){if(txt.indexOf(id)>-1)as[id]=AS[id]});return{t:Date.now(),db:store,ls:ls,as:as}}
 function saveCopy(btn){var t0=btn.textContent;btn.disabled=true;btn.textContent="جارٍ التجهيز…";READY.then(function(){return fetch(location.href.split("#")[0],{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var sd=snapshot();var js=JSON.stringify(sd).replace(/</g,"\\u003c");h=h.replace(/<script id="s67seed" type="application\/json">[\s\S]*?<\/script>/,"");var tag='<script id="s67seed" type="application/json">'+js+'<\/script>';var i=h.indexOf('<script id="s67own">');if(i<0)throw 0;h=h.slice(0,i)+tag+h.slice(i);dl(fname(),new Blob([h],{type:"text/html;charset=utf-8"}));ST=sd.t;persist();btn.textContent="✓ نُزّلت النسخة"}).catch(function(){btn.textContent="تعذّر التجهيز"}).then(function(){setTimeout(function(){btn.disabled=false;btn.textContent=t0},2500)})}
@@ -988,7 +988,7 @@ function evidenceHTML(){
 function toolsHTML(){
   return`<section class="panel"><h2>النسخ والتصدير</h2><p class="lead">احفظي نسخة كاملة من السجل أو صدّري جداوله إلى Excel.</p>
   <div class="tools" style="margin-top:14px"><button class="btn pri" data-csv="all">تصدير كل السجلات (Excel)</button><button class="btn" id="bk">نسخة احتياطية كاملة (JSON)</button>${canEdit?`<label class="btn" for="imp">استرجاع من نسخة احتياطية</label><input id="imp" type="file" accept=".json,application/json" hidden>`:""}</div>
-  <p class="note" style="margin-top:14px">${canEdit?"أنتِ صاحبة السجل: التعديلات تُحفظ تلقائيًا ويراها من تشاركينه الرابط عرضًا فقط.":"هذه نسخة عرض فقط. التعديل متاح لمديرة المدرسة."}</p></section>`}
+  <p class="note" style="margin-top:14px">${canEdit?"أنتِ صاحبة السجل: التعديلات تُحفظ تلقائيًا ويراها من تشاركينه الرابط عرضًا فقط.":""}</p></section>`}
 
 /* ---------- autofill report ---------- */
 function autofill(){
@@ -1077,13 +1077,13 @@ loadSnap();
 const h0=(location.hash||"").slice(1);if(h0&&(S[h0]||["home","about","profile","kpi","evidence","report","tools"].includes(h0)))cur=h0;
 renderRail();render();
 if(h0==="remote")switchApp("r");
-$("#mode").textContent="عرض فقط";
+$("#mode").textContent="";
 (async()=>{
-  if(!window.s67h){$("#mode").textContent="عرض فقط";return}
+  if(!window.s67h){$("#mode").textContent="";return}
   const [user,dbx,dl]=await Promise.all([s67h.use("user"),s67h.use("db"),s67h.use("downloads")]);
   downloads=dl;db=dbx;
   canEdit=!!(user&&await user.isOwner()&&db);
-  $("#mode").textContent=canEdit?"وضع التحرير · صاحبة السجل":"عرض فقط";
+  $("#mode").textContent=canEdit?"وضع التحرير · صاحبة السجل":"";
   $("#mode").classList.toggle("own",canEdit);
   if(db){
     const subs=[db.collection("sec"),db.collection("meta")];
@@ -1239,7 +1239,7 @@ async function saveSettings(){
 }
 function setMode(){
   const m=$("#r_mode");
-  if(mode==="db")m.textContent=canEdit?"محفوظ في المنصة · صلاحية التعديل للمالكة":"عرض فقط";
+  if(mode==="db")m.textContent=canEdit?"محفوظ في المنصة · صلاحية التعديل للمالكة":"";
   else m.textContent="حفظ على هذا الجهاز";
   document.getElementById("rApp").classList.toggle("ro",!canEdit);
 }
@@ -1493,7 +1493,7 @@ function vFormList(){fresh();
   const f=FM[curForm],list=recsOf(f.id);
   $("#r_view").innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${f.code} · ${f.title}</h2><button class="btn" id="r_back">→ كل النماذج</button></div>
   <div class="panel"><p class="small muted" style="margin-top:0">${f.ref}</p><div class="row edit-only"><button class="btn p" id="r_new">+ سجل جديد</button></div>
-  ${list.length?`<div class="list" style="margin-top:10px">${list.map((r,i)=>`<div class="it"><span class="pill g">${list.length-i}</span><div class="grow"><b>${esc(r.v._date||"")}</b> <span class="small muted">${esc(summary(f,r))}</span></div><button class="btn sm" data-o="${r.id}">فتح</button><button class="btn sm" data-p="${r.id}">طباعة</button><button class="btn sm d edit-only" data-d="${r.id}">حذف</button></div>`).join("")}</div>`:`<p class="muted">لا توجد سجلات لهذا النموذج بعد.${canEdit?"":" (عرض فقط)"}</p>`}</div>`;
+  ${list.length?`<div class="list" style="margin-top:10px">${list.map((r,i)=>`<div class="it"><span class="pill g">${list.length-i}</span><div class="grow"><b>${esc(r.v._date||"")}</b> <span class="small muted">${esc(summary(f,r))}</span></div><button class="btn sm" data-o="${r.id}">فتح</button><button class="btn sm" data-p="${r.id}">طباعة</button><button class="btn sm d edit-only" data-d="${r.id}">حذف</button></div>`).join("")}</div>`:`<p class="muted">لا توجد سجلات لهذا النموذج بعد.</p>`}</div>`;
   $("#r_back").onclick=()=>{curForm=null;vForms();};
   const n=$("#r_new");if(n)n.onclick=()=>openForm(f.id);
   const v=$("#r_view");

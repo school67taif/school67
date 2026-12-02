@@ -166,8 +166,8 @@ var ASS={upload:function(b,o){if(!OWN)return deny();return new Promise(function(
 delete:function(id){if(!OWN)return deny();delete AS[id];return iset(KA,J(AS)).catch(function(){})},url:function(id){return Promise.resolve(AS[id]||"")},get:function(id){return Promise.resolve(AS[id]?{id:id,url:AS[id]}:null)}};
 var ART={publish:function(html){if(!OWN)return deny();dl(fname(),new Blob([html],{type:"text/html;charset=utf-8"}));return Promise.resolve({version:String(Date.now())})}};
 var hasSeed=Object.keys(SDB).length>0;
-if(!W.s67h&&!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
-W.claude={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
+if(!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
+W.s67h={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
 /* updated copy */
 function snapshot(){var ls={};Object.keys(TK).forEach(function(k){var v=g(k);if(v!==null)ls[k]=v});Object.keys(SLS).forEach(function(k){if(!(k in ls)&&g(k)===null)ls[k]=SLS[k]});S0();var as={},txt=JSON.stringify(store)+JSON.stringify(ls);Object.keys(AS).forEach(function(id){if(txt.indexOf(id)>-1)as[id]=AS[id]});return{t:Date.now(),db:store,ls:ls,as:as}}
 function saveCopy(btn){var t0=btn.textContent;btn.disabled=true;btn.textContent="جارٍ التجهيز…";READY.then(function(){return fetch(location.href.split("#")[0],{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var sd=snapshot();var js=JSON.stringify(sd).replace(/</g,"\\u003c");h=h.replace(/<script id="s67seed" type="application\/json">[\s\S]*?<\/script>/,"");var tag='<script id="s67seed" type="application/json">'+js+'<\/script>';var i=h.indexOf('<script id="s67own">');if(i<0)throw 0;h=h.slice(0,i)+tag+h.slice(i);dl(fname(),new Blob([h],{type:"text/html;charset=utf-8"}));ST=sd.t;persist();btn.textContent="✓ نُزّلت النسخة"}).catch(function(){btn.textContent="تعذّر التجهيز"}).then(function(){setTimeout(function(){btn.disabled=false;btn.textContent=t0},2500)})}
@@ -448,7 +448,7 @@ button.chip{cursor:pointer;font:inherit;font-size:12.5px}
   <div class="school">الابتدائية السابعة والستون</div>
   <p class="meta-line">مديرة المدرسة: <b>ناديه عوض الصخيري</b> · الموجهة الطلابية: <b id="hdrCounselor">—</b></p>
   <p class="meta-line">العام الدراسي <b>1448هـ</b> · <span id="hijri"></span></p>
-  <p style="text-align:center;margin:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><span class="mode" id="mode">عرض فقط</span><button type="button" class="printbtn" onclick="window.print()" aria-label="طباعة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>طباعة</button><span class="mode">آخر تحديث: 14/6/1448هـ (24 نوفمبر 2026م)</span></p>
+  <p style="text-align:center;margin:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><span class="mode" id="mode"></span><button type="button" class="printbtn" onclick="window.print()" aria-label="طباعة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>طباعة</button><span class="mode">آخر تحديث: 14/6/1448هـ (24 نوفمبر 2026م)</span></p>
 
   <div class="shell">
     <nav class="rail" id="rail" aria-label="أقسام الملف"></nav>
@@ -977,7 +977,7 @@ try{const hh=(location.hash||"").slice(1);if(/^i([1-9]|1[01])$/.test(hh)||hh==="
   const [d,u,a,dw]=await Promise.all(["db","user","assets","downloads"].map(n=>window.s67h.use(n).catch(()=>null)));
   db=d;downloads=dw;
   canEdit=!!(db&&u&&await u.isOwner());assets=canEdit?a:null;
-  const m=document.getElementById("mode");if(canEdit){m.textContent="وضع التحرير · المالكة";m.classList.add("own")}else{m.textContent="عرض فقط"}
+  const m=document.getElementById("mode");if(canEdit){m.textContent="وضع التحرير · المالكة";m.classList.add("own")}else{m.textContent=""}
   render();renderRail();
   if(!db){logLoadLocal();if(view==="logs")render();return}
   db.collection("log").onSnapshot(qs=>{const o={};qs.docs.forEach(d=>{o[d.id]=Object.assign({},d.data())});LOG=o;if(view==="logs"&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#logForm")))render()},()=>{});

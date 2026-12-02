@@ -166,8 +166,8 @@ var ASS={upload:function(b,o){if(!OWN)return deny();return new Promise(function(
 delete:function(id){if(!OWN)return deny();delete AS[id];return iset(KA,J(AS)).catch(function(){})},url:function(id){return Promise.resolve(AS[id]||"")},get:function(id){return Promise.resolve(AS[id]?{id:id,url:AS[id]}:null)}};
 var ART={publish:function(html){if(!OWN)return deny();dl(fname(),new Blob([html],{type:"text/html;charset=utf-8"}));return Promise.resolve({version:String(Date.now())})}};
 var hasSeed=Object.keys(SDB).length>0;
-if(!W.s67h&&!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
-W.claude={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
+if(!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
+W.s67h={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
 /* updated copy */
 function snapshot(){var ls={};Object.keys(TK).forEach(function(k){var v=g(k);if(v!==null)ls[k]=v});Object.keys(SLS).forEach(function(k){if(!(k in ls)&&g(k)===null)ls[k]=SLS[k]});S0();var as={},txt=JSON.stringify(store)+JSON.stringify(ls);Object.keys(AS).forEach(function(id){if(txt.indexOf(id)>-1)as[id]=AS[id]});return{t:Date.now(),db:store,ls:ls,as:as}}
 function saveCopy(btn){var t0=btn.textContent;btn.disabled=true;btn.textContent="جارٍ التجهيز…";READY.then(function(){return fetch(location.href.split("#")[0],{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var sd=snapshot();var js=JSON.stringify(sd).replace(/</g,"\\u003c");h=h.replace(/<script id="s67seed" type="application\/json">[\s\S]*?<\/script>/,"");var tag='<script id="s67seed" type="application/json">'+js+'<\/script>';var i=h.indexOf('<script id="s67own">');if(i<0)throw 0;h=h.slice(0,i)+tag+h.slice(i);dl(fname(),new Blob([h],{type:"text/html;charset=utf-8"}));ST=sd.t;persist();btn.textContent="✓ نُزّلت النسخة"}).catch(function(){btn.textContent="تعذّر التجهيز"}).then(function(){setTimeout(function(){btn.disabled=false;btn.textContent=t0},2500)})}
@@ -853,7 +853,7 @@ R.attend=()=>`<section class="sec">${sectionHead("حضور برامج ولقاء
  <div class="panel"><h3>الدورات التدريبية وورش العمل لمنسقة الموهوبات</h3>${grid("courses",[{h:"اسم الدورة",w:220},{h:"الجهة المنفذة",w:160},{h:"التاريخ",w:110},{h:"عدد الساعات",w:90}],4)}</div></section>`;
 R.backup=()=>`<section class="sec">${sectionHead("النسخ الاحتياطي والتصدير","")}
  ${OWNER?`<div class="panel"><h3>نسخة احتياطية كاملة</h3><p>تنزيل ملف واحد فيه كل بيانات السجل، بما فيها بيانات الطالبات، لحفظه على جهازك.</p><div class="btns"><button class="btn" data-backup>تنزيل النسخة الاحتياطية</button><button class="btn sec2" data-import>استعادة من نسخة</button></div><p class="small" id="importMsg"></p></div>
- <div class="panel"><h3>صلاحيات المنصة</h3><p>أنتِ وحدك من يعدّل البيانات. من تفتح رابط المنصة تراها للعرض فقط، ولا تظهر لها جداول أسماء الطالبات.</p></div>
+ 
  <div class="panel"><h3>ضوابط سرية بيانات الطالبات</h3><ul class="list"><li>بيانات الطالبات في هذا السجل سرية، ولا يطّلع عليها إلا من يتابع الطالبة فعلًا لدواعي الدعم التربوي.</li><li>الاطلاع الكامل لقائدة المدرسة، والإدخال والتحديث لمنسقة الموهوبات، ولمعلمة المادة ما يخص الاحتياجات التعليمية لطالباتها فقط.</li><li>تُحفظ النماذج الورقية في خزانة مغلقة، والملفات الرقمية لدى المنسقة بكلمة مرور.</li><li>لا تُشارك نتائج المقياس أو التقارير إلا مع ولي الأمر المباشر بصورة فردية ورسمية.</li><li>تُحدّث البيانات دوريًا، وتُتلف النسخ غير الضرورية بطريقة آمنة.</li></ul></div>`
  :`<div class="panel lock"><b>للمديرة فقط</b><span>النسخ الاحتياطي واستعادة البيانات متاحة لمالكة المنصة.</span></div>`}</section>`;
 
@@ -976,7 +976,7 @@ document.getElementById("today").textContent=hijri(new Date());
 let start=(location.hash||"").slice(1); if(!IDS.includes(start)) start="dash";
 show(start);
 const chip=document.getElementById("modeChip");
-chip.textContent="عرض فقط"; chip.className="chip ro";
+chip.textContent=""; chip.className="chip ro";
 (async()=>{
   if(!window.s67h||!window.s67h.use){
     if(location.protocol==="file:"){ LOCAL=true; CAN=true; OWNER=true;
@@ -994,7 +994,7 @@ chip.textContent="عرض فقط"; chip.className="chip ro";
   }
   try{Object.keys(PLANS).forEach(k=>{const d=DEF["plan_"+k],x=ST["plan_"+k];if(!x||!d)return;x.st=x.st||{};for(const i in d.st){if(!x.st[i]||!x.st[i].s)x.st[i]=d.st[i];}});}catch(e){}
   fixSchool();
-  chip.textContent=CAN?"وضع التحرير · تُحفظ التعديلات تلقائيًا":"عرض فقط";
+  chip.textContent=CAN?"وضع التحرير · تُحفظ التعديلات تلقائيًا":"";
   chip.className="chip "+(CAN?"ok":"ro");
   show(cur);
 })();

@@ -195,7 +195,7 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else sca
       <button class="btn" id="goFull">📘 طباعة السجل كاملاً</button>
      </div>
      <div class="timebar" id="timeBar" style="margin-top:8px"></div>
-     <div class="note lockline" style="margin-top:10px">هذه اللوحة للعرض فقط. التعديل والطباعة متاحان لمديرة المدرسة.</div>
+     
     </div>
     <div class="grid4" id="kpis"></div>
     <div class="grid2" style="margin-top:14px">
@@ -453,7 +453,7 @@ var $=function(s){return document.getElementById(s)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function RO(){return document.documentElement.classList.contains("s67lock")}
 function toast(t){var b=$("toast");b.textContent=t;b.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){b.style.display="none"},2600)}
-function guard(){if(RO()){toast("للعرض فقط — التعديل لمديرة المدرسة");return true}return false}
+function guard(){if(RO()){toast("التعديل لمديرة المدرسة");return true}return false}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function def(){return{settings:{year:"1448هـ",deputy:"ثرياء القثامي",title:"شاشة المدرسة التفاعلية",auto:1,secs:12,tick:"m",head:1,tStart:"07:15",tEndA:"13:15",tEndB:"12:30"},sections:[],att:{},duty:{0:{t:[],a:[]},1:{t:[],a:[]},2:{t:[],a:[]},3:{t:[],a:[]},4:{t:[],a:[]}},wait:{},sabs:{},value:{name:"",desc:"",top:[]},word:{title:"كلمة الإدارة",by:PRINCIPAL,text:""},phrases:"العلم نور والجهل ظلام\nبالانضباط نحقق التميز وبالمواظبة نصنع النجاح\nابتسامتك صدقة، وأخلاقك عنوانك\nالنظافة من الإيمان، فلنحافظ على مدرستنا\nاحترامك لمعلمتك احترام للعلم\nالوقت أثمن ما نملك فلنحسن استثماره\nاقرئي كل يوم ولو صفحة واحدة\nحب الوطن عمل وإخلاص\nالصدق طريق النجاة\nكوني إيجابية، فالأمل يصنع المستقبل\nالتعاون يصنع الإنجاز\nمن جدّ وجد ومن زرع حصد\nسلامتك أولاً: التزمي بتعليمات الأمن والسلامة\nحافظي على ممتلكات مدرستك فهي لك ولزميلاتك\nالإتقان سر التميز",pin:{},news:"",ann:""}}
 var S;

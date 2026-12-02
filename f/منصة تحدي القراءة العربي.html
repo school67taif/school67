@@ -165,8 +165,8 @@ var ASS={upload:function(b,o){if(!OWN)return deny();return new Promise(function(
 delete:function(id){if(!OWN)return deny();delete AS[id];return iset(KA,J(AS)).catch(function(){})},url:function(id){return Promise.resolve(AS[id]||"")},get:function(id){return Promise.resolve(AS[id]?{id:id,url:AS[id]}:null)}};
 var ART={publish:function(html){if(!OWN)return deny();dl(fname(),new Blob([html],{type:"text/html;charset=utf-8"}));return Promise.resolve({version:String(Date.now())})}};
 var hasSeed=Object.keys(SDB).length>0;
-if(!W.s67h&&!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
-W.claude={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
+if(!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
+W.s67h={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
 /* updated copy */
 function snapshot(){var ls={};Object.keys(TK).forEach(function(k){var v=g(k);if(v!==null)ls[k]=v});Object.keys(SLS).forEach(function(k){if(!(k in ls)&&g(k)===null)ls[k]=SLS[k]});S0();var as={},txt=JSON.stringify(store)+JSON.stringify(ls);Object.keys(AS).forEach(function(id){if(txt.indexOf(id)>-1)as[id]=AS[id]});return{t:Date.now(),db:store,ls:ls,as:as}}
 function saveCopy(btn){var t0=btn.textContent;btn.disabled=true;btn.textContent="جارٍ التجهيز…";READY.then(function(){return fetch(location.href.split("#")[0],{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var sd=snapshot();var js=JSON.stringify(sd).replace(/</g,"\\u003c");h=h.replace(/<script id="s67seed" type="application\/json">[\s\S]*?<\/script>/,"");var tag='<script id="s67seed" type="application/json">'+js+'<\/script>';var i=h.indexOf('<script id="s67own">');if(i<0)throw 0;h=h.slice(0,i)+tag+h.slice(i);dl(fname(),new Blob([h],{type:"text/html;charset=utf-8"}));ST=sd.t;persist();btn.textContent="✓ نُزّلت النسخة"}).catch(function(){btn.textContent="تعذّر التجهيز"}).then(function(){setTimeout(function(){btn.disabled=false;btn.textContent=t0},2500)})}
@@ -353,7 +353,7 @@ function go(v){state.view=v;try{history.replaceState(null,"","#"+v)}catch(e){}re
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go);}});
 function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2600);}
 function render(){renderNav();$("#main").innerHTML=(VIEWS[state.view]||VIEWS.home)();if(window.afterRender)afterRender();}
-function ownerNote(){return canWrite?`<span class="chip good">وضع التعديل مفعّل لمالكة المنصة</span>`:`<span class="chip">العرض فقط — التعديل لمالكة المنصة</span>`}
+function ownerNote(){return canWrite?`<span class="chip good">وضع التعديل مفعّل لمالكة المنصة</span>`:``}
 function filesView(){
   return `<h2 class="sec">الملفات</h2><div class="panel"><p class="muted" style="margin:0 0 10px">النسخ المنشورة هنا للعرض العام، والنسخ الموقّعة بالأسماء عند مديرة المدرسة.</p><div class="files">${D.files.map(f=>`<div class="file"><div><div class="fn">${esc(f.title)}</div><span class="muted" style="font-size:13px">PDF${f.pages?` · ${f.pages} صفحة`:""}</span></div><div class="chips">${f.url?`<a class="btn" href="${f.url}" target="_blank" rel="noopener">فتح</a>`:`<a class="btn ghost" href="pdf/${f.id}.pdf" target="_blank" rel="noopener">فتح في نافذة</a><button class="btn" data-dl="${f.id}">تنزيل</button>`}</div></div>`).join("")}</div></div>`;
 }

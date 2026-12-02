@@ -165,8 +165,8 @@ var ASS={upload:function(b,o){if(!OWN)return deny();return new Promise(function(
 delete:function(id){if(!OWN)return deny();delete AS[id];return iset(KA,J(AS)).catch(function(){})},url:function(id){return Promise.resolve(AS[id]||"")},get:function(id){return Promise.resolve(AS[id]?{id:id,url:AS[id]}:null)}};
 var ART={publish:function(html){if(!OWN)return deny();dl(fname(),new Blob([html],{type:"text/html;charset=utf-8"}));return Promise.resolve({version:String(Date.now())})}};
 var hasSeed=Object.keys(SDB).length>0;
-if(!W.s67h&&!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
-W.claude={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
+if(!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
+W.s67h={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
 /* updated copy */
 function snapshot(){var ls={};Object.keys(TK).forEach(function(k){var v=g(k);if(v!==null)ls[k]=v});Object.keys(SLS).forEach(function(k){if(!(k in ls)&&g(k)===null)ls[k]=SLS[k]});S0();var as={},txt=JSON.stringify(store)+JSON.stringify(ls);Object.keys(AS).forEach(function(id){if(txt.indexOf(id)>-1)as[id]=AS[id]});return{t:Date.now(),db:store,ls:ls,as:as}}
 function saveCopy(btn){var t0=btn.textContent;btn.disabled=true;btn.textContent="جارٍ التجهيز…";READY.then(function(){return fetch(location.href.split("#")[0],{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var sd=snapshot();var js=JSON.stringify(sd).replace(/</g,"\\u003c");h=h.replace(/<script id="s67seed" type="application\/json">[\s\S]*?<\/script>/,"");var tag='<script id="s67seed" type="application/json">'+js+'<\/script>';var i=h.indexOf('<script id="s67own">');if(i<0)throw 0;h=h.slice(0,i)+tag+h.slice(i);dl(fname(),new Blob([h],{type:"text/html;charset=utf-8"}));ST=sd.t;persist();btn.textContent="✓ نُزّلت النسخة"}).catch(function(){btn.textContent="تعذّر التجهيز"}).then(function(){setTimeout(function(){btn.disabled=false;btn.textContent=t0},2500)})}
@@ -329,7 +329,7 @@ table.bl td{height:34px}
   <div class="meta">
     <div>مديرة المدرسة: <b>ناديه عوض الصخيري</b> · الموجهة الطلابية: <b>هند العتيبي</b> · رائدة النشاط: <b>عيشه الحارثي</b></div>
     <div>العام الدراسي 1448هـ · <span id="today"></span></div>
-    <div><span class="mode" id="mode">عرض فقط</span></div>
+    <div><span class="mode" id="mode"></span></div>
   </div>
   <div class="meta" style="margin-top:6px"><button type="button" class="pr67" onclick="print67()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/></svg>طباعة</button> · آخر تحديث: 3/6/1448هـ</div>
   <div class="vm67" dir="rtl" style="margin:10px 0;padding:10px 14px;border:1px solid #DDE5E5;border-inline-start:4px solid #009999;border-radius:10px;background:#F7FBFB;font-size:13px;line-height:1.9;color:#1B2A2D"><div><b style="color:#660033">الرؤية:</b> مدرسة متميزة تُخرج متعلمة مبدعة قادرة على المنافسة والريادة</div><div><b style="color:#660033">الرسالة:</b> بيئة تعليمية آمنة ومحفزة تنمي الطالبة معرفياً ووجدانياً وجسدياً</div><div><b style="color:#660033">القيم:</b> الإتقان · الابتكار · التعاون · المسؤولية · الانتماء · التميز</div></div>
@@ -471,7 +471,7 @@ function exportCSV(id){const s=SEC[id];const r=ROWS.filter(x=>x.sec===id);const 
 async function importFile(f){if(!f)return;try{const d=JSON.parse(await f.text());const rs=(d.rows||[]).filter(x=>x&&x.id&&SEC[x.sec]);for(const r of rs)await saveRow(r);render();toast('استُرجع '+rs.length+' سجل')}catch(e){toast('الملف غير صالح')}}
 function print67(){if(cur==='home'||cur==='backup'){go('report')}document.body.classList.toggle('pr-sig',!$('#main .sig67'));window.print()}
 function fillAppr(){const b=document.getElementById('appr67b');if(b)b.innerHTML=sigBlock(prepTxt())}
-function setMode(){fillAppr();const m=$('#mode');m.textContent=canEdit?'وضع التعديل · لك وحدك':'عرض فقط';m.className='mode'+(canEdit?' own':'')}
+function setMode(){fillAppr();const m=$('#mode');m.textContent=canEdit?'وضع التعديل · لك وحدك':'';m.className='mode'+(canEdit?' own':'')}
 const hs=(location.hash||'').slice(1);cur=SEC[hs]?hs:'home';
 renderNav();render();setMode();
 (async()=>{if(!window.s67h||!s67h.use)return;const [d,u,dl]=await Promise.all([s67h.use('db'),s67h.use('user'),s67h.use('downloads')]);downloads=dl;

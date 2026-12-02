@@ -165,8 +165,8 @@ var ASS={upload:function(b,o){if(!OWN)return deny();return new Promise(function(
 delete:function(id){if(!OWN)return deny();delete AS[id];return iset(KA,J(AS)).catch(function(){})},url:function(id){return Promise.resolve(AS[id]||"")},get:function(id){return Promise.resolve(AS[id]?{id:id,url:AS[id]}:null)}};
 var ART={publish:function(html){if(!OWN)return deny();dl(fname(),new Blob([html],{type:"text/html;charset=utf-8"}));return Promise.resolve({version:String(Date.now())})}};
 var hasSeed=Object.keys(SDB).length>0;
-if(!W.s67h&&!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
-W.claude={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
+if(!NODB&&(OWN||hasSeed)){var M={db:(OWN||hasSeed)?DB:null,user:U,downloads:OWN?DLS:null,assets:OWN?ASS:null,artifact:OWN?ART:null};
+W.s67h={use:function(n){return READY.then(function(){return Object.prototype.hasOwnProperty.call(M,n)?M[n]:null})}}}
 /* updated copy */
 function snapshot(){var ls={};Object.keys(TK).forEach(function(k){var v=g(k);if(v!==null)ls[k]=v});Object.keys(SLS).forEach(function(k){if(!(k in ls)&&g(k)===null)ls[k]=SLS[k]});S0();var as={},txt=JSON.stringify(store)+JSON.stringify(ls);Object.keys(AS).forEach(function(id){if(txt.indexOf(id)>-1)as[id]=AS[id]});return{t:Date.now(),db:store,ls:ls,as:as}}
 function saveCopy(btn){var t0=btn.textContent;btn.disabled=true;btn.textContent="جارٍ التجهيز…";READY.then(function(){return fetch(location.href.split("#")[0],{cache:"no-store"})}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){var sd=snapshot();var js=JSON.stringify(sd).replace(/</g,"\\u003c");h=h.replace(/<script id="s67seed" type="application\/json">[\s\S]*?<\/script>/,"");var tag='<script id="s67seed" type="application/json">'+js+'<\/script>';var i=h.indexOf('<script id="s67own">');if(i<0)throw 0;h=h.slice(0,i)+tag+h.slice(i);dl(fname(),new Blob([h],{type:"text/html;charset=utf-8"}));ST=sd.t;persist();btn.textContent="✓ نُزّلت النسخة"}).catch(function(){btn.textContent="تعذّر التجهيز"}).then(function(){setTimeout(function(){btn.disabled=false;btn.textContent=t0},2500)})}
@@ -823,7 +823,7 @@ V.backup=()=>'<form class="panel" id="setForm" style="display:flex;flex-directio
  '<div class="row"><button class="btn" type="button" id="b_csv">كشف Excel للدرجات</button><button class="btn ghost" type="button" id="b_csv2">كشف Excel لكل الممارسات</button><button class="btn ghost" type="button" id="b_csv3">كشف Excel لتقارير القيم</button><button class="btn ghost" type="button" id="b_json">نسخة احتياطية كاملة</button></div>'+
  '<label class="f">استعادة من نسخة احتياطية (ملف JSON)<input type="file" id="b_file" accept=".json,application/json"></label>'+
  (S.pendingRestore?'<div class="confirm"><span>استعادة '+S.pendingRestore.students.length+' طالبة؟ ستُستبدل البيانات الحالية بالكامل.</span><button class="btn warnb sm" id="rs_yes" type="button">نعم، استعيدي</button><button class="btn ghost sm" id="rs_no" type="button">إلغاء</button></div>':'')+
- '<p class="ro">الرابط المشترك يعرض للاطلاع فقط: الإحصاءات والدليل دون أسماء الطالبات. التعديل والرصد لمالكة السجل فقط.</p></section>';
+ '</section>';
 A.backup=()=>{
   $("#setForm").onsubmit=async e=>{e.preventDefault();const p={};PRACTICES.forEach(x=>{const v=Number($("#st_p"+x.id).value);if(!isNaN(v)&&v!==x.p)p[x.id]=v});
     const st={recorder:$("#st_rec").value.trim(),guide:$("#st_guide").value.trim(),vision:$("#st_v").value.trim()||DEF_SET.vision,mission:$("#st_m").value.trim()||DEF_SET.mission,pts:p};
