@@ -227,12 +227,12 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else sca
 <div class="row"><button class="sgb" id="sgSend">إرسال</button><button class="sgb l" id="sgRedo">إعادة الرسم</button><button class="sgb l" id="sgX">إغلاق</button></div></div></div>
 <script>
 (function(){
-var API="__API__";
+var API="https://script.google.com/macros/s/AKfycby7qz3waZtePIuJiUbslimSem7cKZDKcr2ZbhCblTVEjG536GIRwoMWPSDlgqrDJGkgFA/exec";
 var $=function(i){return document.getElementById(i)},cur=null,me=null;
 var id=(new URLSearchParams(location.search).get("k")||location.hash.slice(1)||"");
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function hij(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).format(new Date())}catch(e){return ""}}
-function jsonp(q){return new Promise(function(res,rej){var cb="sgcb"+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement("script");window[cb]=function(o){res(o);delete window[cb];s.remove()};s.onerror=function(){rej();s.remove()};s.src=API+"?"+q+"&cb="+cb;document.body.appendChild(s)})}
+function jsonp(q){return fetch(API+"?"+q,{credentials:"omit",cache:"no-store"}).then(function(r){return r.json()})}
 function lists(){if(!/^https?:/.test(API)){$("sgBody").innerHTML='<tr><td colspan="6">المنصة قيد التفعيل.</td></tr>';return}
  jsonp("action=lists").then(function(o){var L=(o.lists||[]);if(!id&&L.length)id=L[L.length-1].id;$("sgLists").innerHTML=L.map(function(l){return '<a href="?k='+encodeURIComponent(l.id)+'" class="'+(l.id===id?"on":"")+'">'+esc(l.title)+'</a>'}).join("");load()}).catch(function(){$("sgBody").innerHTML='<tr><td colspan="6">تعذّر الاتصال، حدّثي الصفحة.</td></tr>'})}
 function load(){if(!id)return;jsonp("id="+encodeURIComponent(id)).then(function(o){if(!o.ok){$("sgBody").innerHTML='<tr><td colspan="6">'+esc(o.err)+'</td></tr>';return}cur=o;$("sgTitle").textContent=o.list.title;$("sgDesc").textContent=o.list.desc;var n=o.members.filter(function(m){return m.img}).length;
@@ -249,7 +249,7 @@ $("sgRedo").onclick=clr;$("sgX").onclick=function(){$("sgPad").classList.remove(
 function small(){var c=document.createElement("canvas");c.width=360;c.height=120;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,360,120);x.drawImage(cv,0,0,360,120);var q=.7,u=c.toDataURL("image/jpeg",q);while(u.length>45000&&q>.2){q-=.15;u=c.toDataURL("image/jpeg",q)}return u}
 $("sgSend").onclick=function(){var code=$("sgCode").value.trim();if(me.nc&&!/^\d{6}$/.test(code)){$("sgErr").textContent="اكتبي رمز الدخول (6 أرقام)";return}if(!has){$("sgErr").textContent="ارسمي توقيعك أولاً";return}
  var b=$("sgSend");b.disabled=true;b.textContent="جارٍ الإرسال…";
- fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:cur.list.id,k:me.k,code:code,img:small(),h:hij()})}).then(function(r){return r.json()}).then(function(o){b.disabled=false;b.textContent="إرسال";if(o.ok){$("sgPad").classList.remove("on");load()}else $("sgErr").textContent=o.err||"لم يتم"}).catch(function(){b.disabled=false;b.textContent="إرسال";$("sgErr").textContent="تعذّر الإرسال، حاولي مرة ثانية"})};
+ fetch(API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:cur.list.id,k:me.k,code:code,img:small(),h:hij()})}).then(function(r){return r.json()}).then(function(o){b.disabled=false;b.textContent="إرسال";if(o.ok){$("sgPad").classList.remove("on");load()}else $("sgErr").textContent=o.err||"لم يتم"}).catch(function(){b.disabled=false;b.textContent="إرسال";$("sgErr").textContent="تعذّر الإرسال، حاولي مرة ثانية"})};
 lists();
 })();
 </script>
