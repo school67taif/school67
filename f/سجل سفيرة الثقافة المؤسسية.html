@@ -685,7 +685,7 @@ function isLate(a){const d=dueOf(a);const s=stOf(a.id);return !!d&&d<today()&&s!
 function progName(id){const p=PROGS.find(x=>x.id===id)||CATS.find(x=>x.id===id);return p?p.name:id}
 function blobUrl(id){return (window.EMB&&window.EMB[id])||'/_blob/'+encodeURIComponent(id)}
 function toast(m){const r=document.getElementById('toast-root');r.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(()=>{r.innerHTML=''},2600)}
-function guard(){if(!S.canWrite){toast(S.live?'هذه نسخة للاطلاع فقط':'للحفظ افتحي السجل الحيّ من الزر في الشريط الأصفر');return false}return true}
+function guard(){if(!S.canWrite){toast(S.live?'التعديل لمديرة المدرسة':'للحفظ افتحي السجل الحيّ من الزر في الشريط الأصفر');return false}return true}
 const queues={};
 function queued(path,fn){queues[path]=(queues[path]||Promise.resolve()).then(fn).catch(e=>{console.warn(e);toast('تعذّر الحفظ، حاولي مرة أخرى')});return queues[path]}
 function uid(){return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}

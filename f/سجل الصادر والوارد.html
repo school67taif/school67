@@ -399,7 +399,7 @@ function render(){
  $("#cW").textContent=W.length;$("#cS").textContent=SD.length;
  const pend=W.filter(r=>!["تم الرد","منجزة","للحفظ"].includes(r.status));$("#cF").textContent=pend.length+list("sader").filter(r=>["أُرسلت","مُصعّدة"].includes(r.status)).length;
  const m=$("#main");
- const ro=canWrite?"":`<div class="note">🔒 هذه نسخة للاطلاع فقط — الإضافة والتعديل لمالكة السجل.</div>`;
+ const ro="";
  if(view==="home")m.innerHTML=ro+home(W,SD,pend);
  else if(view==="wared"||view==="sader")m.innerHTML=ro+table(view);
  else if(view==="follow")m.innerHTML=ro+follow(pend);

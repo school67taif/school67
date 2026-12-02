@@ -946,7 +946,7 @@ function onWriteErr(e){const c=e&&e.code;
   if(c==='invalid_argument'||c==='permission_denied'||c==='not_granted'){S.canWrite=false;render();toast('لا تملكين صلاحية التعديل على هذا السجل')}
   else if(c==='quota_exceeded')toast('امتلأت سعة السجل؛ احذفي سجلات قديمة ثم أعيدي المحاولة');
   else toast('تعذّر الحفظ، تحققي من الاتصال وأعيدي المحاولة')}
-function guard(){if(!S.canWrite){toast('هذه نسخة للاطلاع فقط');return false}return true}
+function guard(){if(!S.canWrite){toast('التعديل لمديرة المدرسة');return false}return true}
 
 function FIX67(r){let ch=false;const R=[["مساعدة إدارية — منسقة الشراكة المجتمعية، والموجهة الصحية ومنسقة الأمن والسلامة","مساعدة إدارية — منسقة الشراكة المجتمعية ومنسقة الأمن والسلامة"],["نفذته الموجهة الصحية أ. صالحه السهيمي","نفذته منسقة الأمن والسلامة أ. صالحه السهيمي"],["فاطمه مبارك عوض الحارثي","فاطمه مبارك عوض الحارثي"],["(فاطمه الحارثي)","(فاطمه الحارثي)"],["رفعة العتيبي","رفعه العتيبي"]];for(const k in r){if(typeof r[k]==="string"){let v=r[k];R.forEach(([a,b])=>{v=v.split(a).join(b)});if(v!==r[k]){r[k]=v;ch=true}}}return ch}
 function FIX67W(path,obj){if(S.canWrite&&S.db&&!S.db.local){const b=Object.assign({},obj);delete b.id;queued(path,()=>S.db.doc(path).set(b))}}

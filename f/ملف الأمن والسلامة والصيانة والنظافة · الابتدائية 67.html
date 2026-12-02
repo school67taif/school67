@@ -524,7 +524,7 @@ const DAY=iso=>iso?wd(iso)+' '+H(iso):'—';
 const chip=(t,k)=>`<span class="chip ${k}">${esc(t)}</span>`;
 const list=c=>Object.entries(S.data[c]||{}).map(([id,v])=>Object.assign({id},v));
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
-function canWrite(){if(S.readOnly){toast('هذه نسخة للاطلاع فقط');return false}return true}
+function canWrite(){if(S.readOnly){toast('التعديل لمديرة المدرسة');return false}return true}
 const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* ---------- school calendar (in-person days only) ---------- */
