@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><script src="/school67/s67bg.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>سجل الاختبارات 1448هـ — الابتدائية السابعة والستون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{
+  direction:rtl;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  background:#f4f7f7;color:#1B2A2D;font-size:15px;line-height:1.75;
+}
+
+/* ══ ترويسة ══ */
+.letterhead{display:block;width:100%;max-width:1100px;margin:0 auto 0;padding:0 12px}
+.letterhead img{width:100%;height:auto;display:block}
+
+/* ══ شريط العنوان ══ */
+.titlebar-wrap{background:#fff;padding:0 16px 0}
+.titlebar{
+  max-width:1100px;margin:0 auto;
+  background:#660033;border-radius:12px;
+  outline:2px solid #660033;outline-offset:3px;
+  padding:14px 24px;text-align:center;
+  margin-bottom:4px;
+}
+.titlebar h1{
+  font-family:"Noto Kufi Arabic",Tahoma,sans-serif;
+  font-size:clamp(16px,3vw,22px);font-weight:700;color:#fff;
+  text-wrap:balance;line-height:1.4;
+}
+
+/* ══ شريط اسم المدرسة ══ */
+.school-strip{
+  max-width:1100px;margin:6px auto 0;
+  display:flex;align-items:center;gap:10px;
+  padding:0 4px;
+}
+.school-strip hr{flex:1;border:none;border-top:1px solid #DDE5E5}
+.school-strip span{
+  font-family:"Noto Kufi Arabic",Tahoma,sans-serif;
+  font-weight:700;font-size:14px;color:#1B2A2D;white-space:nowrap;
+}
+
+/* ══ شريط المعلومات ══ */
+.meta-strip{
+  max-width:1100px;margin:6px auto 16px;
+  display:flex;flex-wrap:wrap;gap:6px 20px;
+  padding:0 4px;font-size:13px;color:#5D6D70;
+}
+.meta-strip b{color:#1B2A2D}
+
+/* ══ المحتوى ══ */
+main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+
+/* ══ أزرار طباعة (للمديرة فقط) ══ */
+.print-bar{
+  display:none;justify-content:flex-end;gap:10px;margin-bottom:16px;
+}
+.print-bar.visible{display:flex}
+.print-bar button{
+  font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  background:#007575;color:#fff;border:none;cursor:pointer;
+  padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:6px;
+}
+.print-bar button:hover{background:#005f5f}
+@media print{.print-bar{display:none!important}}
+
+/* ══ قسم ══ */
+section{margin-bottom:22px}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-head::before{
+  content:"";width:5px;height:24px;border-radius:3px;
+  background:#009999;flex-shrink:0;
+}
+.sec-head h2{
+  font-family:"Noto Kufi Arabic",Tahoma,sans-serif;
+  font-size:15.5px;font-weight:700;color:#660033;
+}
+
+/* ══ بطاقة ══ */
+.card{
+  background:#fff;border:1px solid #DDE5E5;border-radius:14px;
+  padding:18px 20px;
+}
+.card+.card{margin-top:12px}
+
+/* ══ شبكة بيانات ══ */
+.info-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;
+}
+.info-item .lbl{font-size:12px;color:#5D6D70;margin-bottom:2px}
+.info-item .val{font-weight:600;font-size:14px}
+
+/* ══ إحصائيات ══ */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{
+  display:flex;align-items:center;gap:10px;
+  background:#DCF1F1;border:1px solid #DDE5E5;
+  border-radius:10px;padding:10px 16px;
+}
+.chip .num{
+  font-family:"Noto Kufi Arabic",Tahoma,sans-serif;
+  font-size:24px;font-weight:700;color:#007575;line-height:1;
+}
+.chip .txt{font-size:12px;color:#5D6D70}
+
+/* ══ حقل الحاضرات ══ */
+.attend-wrap{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.attend-wrap label{font-size:13px;color:#5D6D70}
+.attend-wrap input{
+  padding:7px 12px;border:1px solid #DDE5E5;border-radius:8px;
+  font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:14px;
+  width:160px;direction:rtl;background:#fff;color:#1B2A2D;
+}
+.attend-wrap input:focus{outline:2px solid #009999;border-color:#009999}
+
+/* ══ قوائم ══ */
+.out-list,.rec-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.out-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 14px;background:#DCF1F1;
+  border-radius:10px;border-inline-start:4px solid #009999;
+  font-size:14px;
+}
+.out-list li::before{content:"✓";color:#007575;font-weight:700;flex-shrink:0;margin-top:1px}
+.rec-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 14px;background:#fdf5e4;
+  border-radius:10px;border-inline-start:4px solid #A8832B;
+  font-size:14px;
+}
+.rec-list li::before{content:"←";color:#A8832B;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* ══ جدول ══ */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead tr{background:#009999;color:#fff}
+thead th{padding:10px 12px;font-weight:600;text-align:right;white-space:nowrap}
+thead th:not(:last-child){border-left:1px solid rgba(255,255,255,.25)}
+tbody tr:nth-child(even){background:#f4f7f7}
+tbody td{padding:9px 12px;border-bottom:1px solid #DDE5E5;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+
+/* ══ توقيعات ══ */
+.sig-row{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px;
+  margin-top:10px;
+}
+.sig-box{text-align:center}
+.sig-box .role{font-size:12px;color:#5D6D70;margin-bottom:4px}
+.sig-box .name{font-weight:700;font-size:14px;color:#1B2A2D}
+.sig-box .line{
+  margin-top:36px;border-top:1.5px dashed #DDE5E5;
+  padding-top:6px;font-size:12px;color:#5D6D70;
+}
+
+/* ══ ذيل ══ */
+footer{
+  background:linear-gradient(90deg,#3d7eb9,#2891b1,#13a4a8,#0ba98d,#07a86c);
+  color:rgba(255,255,255,.9);text-align:center;
+  padding:12px 20px;font-size:12.5px;margin-top:32px;
+}
+
+/* ══ شاشات صغيرة ══ */
+@media(max-width:600px){
+  .info-grid{grid-template-columns:1fr 1fr}
+  .chips{flex-direction:column}
+  .chip{width:100%}
+}
+@media print{
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #ccc}
+  section{break-inside:avoid}
+  footer,thead tr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:6px 0 18px}.kpi{background:#fff;border:1px solid #DDE5E5;border-radius:14px;padding:12px;text-align:center}.kpi b{display:block;font:700 26px "Noto Kufi Arabic",Tahoma;color:#007575}.kpi span{font-size:13px;color:#5D6D70}
+.ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.ps figure{background:#fff;border:1px solid #DDE5E5;border-radius:14px;padding:10px;text-align:center}.ps img{width:100%;max-width:460px;height:auto;border-radius:10px}.ps figcaption{font-size:13px;margin-top:6px;font-weight:600}
+.names{display:flex;flex-wrap:wrap;gap:8px}.names span{background:#DCF1F1;border-radius:999px;padding:3px 12px;font-weight:600;font-size:13.5px}
+.rel a{display:inline-block;margin:3px 0 3px 12px;color:#007575;font-weight:700}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:6px 0 18px}.kpi{background:#fff;border:1px solid #DDE5E5;border-radius:14px;padding:12px;text-align:center}.kpi b{display:block;font:700 26px/1.3 'Noto Kufi Arabic',Tahoma;color:#660033}.kpi span{font-size:13px;color:#5D6D70}
+table.chk{width:100%;border-collapse:collapse;font-size:14px}table.chk th{background:#009999;color:#fff;padding:7px 8px;font-weight:700}table.chk td{border:1px solid #DDE5E5;padding:7px 9px;text-align:center}table.chk td.q{text-align:right}table.chk td.cat{font-weight:700;color:#660033;text-align:right}table.chk tbody tr:nth-child(even){background:#F7FBFB}
+.bar{height:16px;border-radius:999px;background:#009999;display:inline-block;vertical-align:middle;min-width:2px}
+.ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.ps figure{background:#fff;border:1px solid #DDE5E5;border-radius:14px;padding:10px;text-align:center;margin:0}.ps img{width:100%;border-radius:8px}.ps figcaption{font-size:13px;color:#5D6D70;margin-top:6px}
+.rel a{display:inline-block;margin:3px 0 3px 12px;color:#007575;font-weight:700}.tbl-wrap{overflow-x:auto}.card p{margin:6px 0;line-height:1.9}.card ul{margin:4px 18px;line-height:1.9}
+.cards5{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.cards5 .card h3{font:700 15px/1.6 'Noto Kufi Arabic',Tahoma;color:#660033;margin:0 0 4px}</style><script id="s67digits">(function(){var d=document;function isCode(e){return e&&e.tagName==="INPUT"&&(e.type==="tel"||e.type==="password"||e.hasAttribute("data-1p-ignore")||/^(code|c|pin|pass|s67c)$/i.test(e.id||"")||e.getAttribute("inputmode")==="numeric")}
+function norm(v){return String(v||"").replace(/[\u0660-\u0669]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(x){return x.charCodeAt(0)-1776}).replace(/\D/g,"").slice(0,6)}
+function prep(e){if(!isCode(e)||e.__s67d)return;e.__s67d=1;e.removeAttribute("maxlength");e.setAttribute("autocomplete","off");e.addEventListener("input",function(){var n=norm(e.value);if(n!==e.value)e.value=n},true)}
+function scan(){[].slice.call(d.querySelectorAll("input")).forEach(prep)}
+d.addEventListener("focusin",function(e){prep(e.target)},true);
+d.addEventListener("submit",function(){scan();[].slice.call(d.querySelectorAll("input")).forEach(function(e){if(e.__s67d)e.value=norm(e.value)})},true);
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else scan();setTimeout(scan,1000)})();</script><style id="s67nvfix">body:has(#s67nv) .bk67,body:has(#s67nv) #s67bk,body:has(#s67nv) #bk67{display:none!important}</style><style>
+.pg{background:#fff;border:1px solid #DDE5E5;border-radius:14px;padding:18px 20px;margin-bottom:22px}
+.pg h2.t{font:700 17px/1.6 'Noto Kufi Arabic',Tahoma;color:#fff;background:#660033;border-radius:10px;padding:8px 14px;text-align:center;margin:0 0 6px}
+.ref{font-size:12px;color:#5D6D70;text-align:center;margin-bottom:10px}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;margin:6px 0 10px;padding:8px 12px;background:#F4F7F7;border-radius:10px}
+.dmeta b{color:#660033}
+.pg p{margin:6px 0;line-height:1.9}
+.pg ul,.pg ol{margin:4px 20px;line-height:1.9}
+.sgi{display:block;margin:0 auto;max-width:120px;object-fit:contain}
+td .sgi{height:28px!important}
+.sigs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px;text-align:center;align-items:end}
+.sigs .r{font-size:12.5px;color:#5D6D70}.sigs .n{font-weight:700}
+.sigs .stamp img{width:120px;max-width:100%}
+.idx td:first-child{text-align:right}
+@media print{.pg{border:none;padding:0;break-inside:avoid}.pg.brk{break-after:page}.pg.brk:last-of-type{break-after:auto}}
+</style></head><body>
+<div class="letterhead"><img src="../f/img/letterhead.png" alt="وزارة التعليم — الابتدائية السابعة والستون"></div>
+<div class="titlebar-wrap"><div class="titlebar"><h1>سجل الاختبارات 1448هـ</h1></div><div class="school-strip"><hr><span>الابتدائية السابعة والستون</span><hr></div>
+<div class="meta-strip"><span>مديرة المدرسة: <b>ناديه عوض الصخيري</b></span><span>العام الدراسي: <b>1448هـ</b></span><span>المرجع: <b>دليل الاختبارات 2025م</b></span><span>المراجعة: <b>شهرية مع اجتماع لجنة التحصيل الدراسي</b></span></div></div>
+<main><section><div class="sec-head"><h2>الرؤية والرسالة والقيم</h2></div><div class="kpis"><div class="kpi" style="flex:2"><b style="font-size:15px">الرؤية</b><span style="font-size:14px;color:#1B2A2D">مدرسة متميزة تُخرج متعلمة مبدعة قادرة على المنافسة والريادة</span></div><div class="kpi" style="flex:2"><b style="font-size:15px">الرسالة</b><span style="font-size:14px;color:#1B2A2D">بيئة تعليمية آمنة ومحفزة تنمي الطالبة معرفياً ووجدانياً وجسدياً</span></div></div><div class="card" style="text-align:center;font-weight:700;color:#007575">القيم: الإتقان · الابتكار · التعاون · المسؤولية · الانتماء · التميز</div></section><section><div class="sec-head"><h2>أهداف السجل</h2></div><div class="card"><ul><li>توثيق جميع الاختبارات في المدرسة لعام 1448هـ: التشخيصية والفترية والنهائية، والاختبارات الوطنية (نافس) والمعيارية.</li><li>ضبط التقويم الزمني للاختبارات ومواءمته مع أيام الحضور في المدرسة.</li><li>ربط قرارات اللجان والتكليفات والمحاضر والنتائج وتحليلها في مكان واحد.</li><li>متابعة دخول الطالبات للاختبارات الإلكترونية ومعالجة نتائجها.</li></ul></div></section><section><div class="sec-head"><h2>المسؤولية والمراجعة</h2></div><div class="card tbl-wrap"><table class="chk"><thead><tr><th>البند</th><th>التفصيل</th></tr></thead><tbody><tr><td class="cat">المسؤولة عن السجل</td><td>مديرة المدرسة ناديه عوض الصخيري</td></tr><tr><td class="cat">المتابعة والتنفيذ</td><td>وكيلة المدرسة ثرياء القثامي · منسقة نافس غزيل العتيبي</td></tr><tr><td class="cat">المرجع</td><td>دليل الاختبارات 2025م · خطة الاختبارات المعيارية 1448هـ (الإدارة العامة لتقويم الأداء المعرفي والمهاري)</td></tr><tr><td class="cat">دورية المراجعة</td><td>شهريًا مع اجتماع لجنة التحصيل الدراسي</td></tr><tr><td class="cat">مدة الحفظ</td><td>أوراق الإجابة وكشوف الرصد وفق دليل مدة حفظ السجلات، والكشوف بأسماء الطالبات في درايف المدرسة</td></tr></tbody></table></div></section><section class="pg"><h2 class="t">أولاً: التقويم الزمني لاختبارات 1448هـ</h2><div class="ref">الأيام المحددة للاختبارات توافق أيام الحضور في المدرسة</div><div class="tbl-wrap"><table class="chk"><thead><tr><th>الاختبار</th><th>الصف / المادة</th><th>الموعد</th><th>الحالة</th><th>الشاهد</th></tr></thead><tbody><tr><td class=q>الاختبارات التشخيصية بداية العام</td><td>جميع الصفوف والمواد</td><td>بداية الفصل الأول</td><td>منفّذ</td><td>ملفات المعلمات في درايف المدرسة</td></tr><tr><td class=q>نافس — القياس القبلي</td><td>الثالث والسادس: الرياضيات ولغتي والعلوم</td><td>الفصل الأول</td><td>منفّذ</td><td><a href="./%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%20%D8%A7%D9%84%D9%82%D8%A8%D9%84%D9%8A%20%D9%84%D9%86%D8%A7%D9%81%D8%B3%20%E2%80%94%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%20%E2%80%94%20%D8%B1%D9%81%D8%B9%D9%87%20%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D8%A8%D9%8A%201448%D9%87%D9%80.pdf" style="color:#007575;font-weight:700">تحليل القبلي — رياضيات السادس</a></td></tr><tr><td class=q>نافس — القياس البعدي</td><td>الثالث والسادس</td><td>الفصل الأول</td><td>منفّذ</td><td><a href="./%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%20%D8%A7%D9%84%D8%A8%D8%B9%D8%AF%D9%8A%20%D9%84%D9%86%D8%A7%D9%81%D8%B3%20%E2%80%94%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%E2%80%94%20%D8%BA%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D8%A8%D9%8A%201448%D9%87%D9%80.pdf" style="color:#007575;font-weight:700">البعدي — رياضيات الثالث</a> · <a href="./%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%20%D8%A7%D9%84%D8%A8%D8%B9%D8%AF%D9%8A%20%D9%84%D9%86%D8%A7%D9%81%D8%B3%20%E2%80%94%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%20%E2%80%94%20%D8%B1%D9%81%D8%B9%D9%87%20%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D8%A8%D9%8A%201448%D9%87%D9%80.pdf" style="color:#007575;font-weight:700">البعدي — رياضيات السادس</a></td></tr><tr><td class=q>تحدي نافس الأسبوعي (اختبارات محاكية عبر منصة مدرستي)</td><td>الثالث والسادس</td><td>أسبوعيًا</td><td>مستمر</td><td><a href="./%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%AA%D8%AD%D8%AF%D9%8A%20%D9%86%D8%A7%D9%81%D8%B3%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%E2%80%94%20%D8%BA%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D8%A8%D9%8A%201448%D9%87%D9%80.pdf" style="color:#007575;font-weight:700">تقرير الثالث</a> · <a href="./%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20%D8%AA%D8%AD%D8%AF%D9%8A%20%D9%86%D8%A7%D9%81%D8%B3%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D9%8A%20%E2%80%94%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%20%E2%80%94%20%D8%B1%D9%81%D8%B9%D9%87%20%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D8%A8%D9%8A%201448%D9%87%D9%80.pdf" style="color:#007575;font-weight:700">تقرير السادس</a></td></tr><tr><td class=q>المعيارية — القياس التشخيصي (الحلقة الأولى)</td><td>الرابع: الرياضيات والعلوم</td><td>الثلاثاء 21/6/1448هـ (حضوري)</td><td>منفّذ — يُرصد الدخول</td><td><a href="./%D8%AE%D8%B7%D8%A9%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85%20%E2%80%94%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%201448%D9%87%D9%80.pdf" style="color:#007575;font-weight:700">خطة التطبيق</a></td></tr><tr><td class=q>المعيارية — قياس التقدم</td><td>الرابع</td><td>الثلاثاء 6/7/1448هـ</td><td>قادم</td><td>—</td></tr><tr><td class=q>المعيارية — قياس الأثر</td><td>الرابع</td><td>الثلاثاء 20/7/1448هـ</td><td>قادم</td><td>—</td></tr><tr><td class=q>المعيارية — التحليل والتحسين</td><td>الرابع</td><td>21–22/7/1448هـ</td><td>قادم</td><td>—</td></tr><tr><td class=q>اختبارات نهاية الفصل الدراسي الأول</td><td>الرابع إلى السادس (اختبارات قصيرة وتحريرية)</td><td>قبل نهاية الفصل الأول وفق التقويم الدراسي</td><td>قادم</td><td><a href="./%D9%84%D8%AC%D8%A7%D9%86%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%83%D9%84%D9%8A%D9%81%201448%D9%87%D9%80.html" style="color:#007575;font-weight:700">قرارات اللجان والتكليفات</a></td></tr><tr><td class=q>المعيارية — الحلقة الثانية</td><td>الرابع</td><td>11/8 · 25/8 · 9/9/1448هـ</td><td>قادم</td><td>—</td></tr><tr><td class=q>المعيارية — المرحلة التراكمية (8 اختبارات)</td><td>الرابع</td><td>كل ثلاثاء من 8/10 إلى 27/11/1448هـ</td><td>قادم</td><td>—</td></tr><tr><td class=q>نافس — القياس الختامي ثم الاختبار الوطني</td><td>الثالث والسادس</td><td>الفصل الثاني</td><td>قادم</td><td><a href="./%D8%AE%D8%B7%D8%A9%20%D9%86%D8%A7%D9%81%D8%B3%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%201448%D9%87%D9%80.html" style="color:#007575;font-weight:700">خطة نافس التنفيذية</a></td></tr></tbody></table></div></section><section class="pg"><h2 class="t">ثانياً: نتائج الاختبارات وتحليلها</h2><div class="tbl-wrap"><table class="chk"><thead><tr><th>الاختبار</th><th>المعلمة</th><th>النتيجة</th><th>الملف</th></tr></thead><tbody><tr><td class=q>القياس البعدي لنافس — رياضيات الثالث</td><td>غزيل العتيبي</td><td>41 طالبة · المتوسط 14.3 من 20 (القبلي 8.8) · النجاح 97.6%</td><td><a href="./%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%20%D8%A7%D9%84%D8%A8%D8%B9%D8%AF%D9%8A%20%D9%84%D9%86%D8%A7%D9%81%D8%B3%20%E2%80%94%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%E2%80%94%20%D8%BA%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D8%A8%D9%8A%201448%D9%87%D9%80.pdf" style="color:#007575;font-weight:700">فتح</a></td></tr><tr><td class=q>القياس البعدي لنافس — رياضيات السادس</td><td>رفعه العتيبي</td><td>37 طالبة · التحصيل 73.38% (القبلي 52.57%)</td><td><a href="./%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%20%D8%A7%D9%84%D8%A8%D8%B9%D8%AF%D9%8A%20%D9%84%D9%86%D8%A7%D9%81%D8%B3%20%E2%80%94%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%20%E2%80%94%20%D8%B1%D9%81%D8%B9%D9%87%20%D8%A7%D9%84%D8%B9%D8%AA%D9%8A%D8%A8%D9%8A%201448%D9%87%D9%80.pdf" style="color:#007575;font-weight:700">فتح</a></td></tr><tr><td class=q>اختبار لغتي — الثالث</td><td>عيشه الحارثي</td><td>41 طالبة · 27 في ممتاز وجيد جدًا · لا ضعيف</td><td><a href="./%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D9%86%D8%AA%D8%A7%D8%A6%D8%AC%20%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D9%85%D8%A7%D8%AF%D8%A9%20%D9%84%D8%BA%D8%AA%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%201448%D9%87%D9%80.html" style="color:#007575;font-weight:700">فتح</a></td></tr><tr><td class=q>اختبار لغتي — السادس (الفصل الأول)</td><td>معلمة لغتي السادس</td><td>85.3% في القياس الثاني (من 79.4%)</td><td><a href="./%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D9%86%D8%AA%D8%A7%D8%A6%D8%AC%20%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D9%85%D8%A7%D8%AF%D8%A9%20%D9%84%D8%BA%D8%AA%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%D8%8C%20%D8%A7%D9%84%D9%81%D8%B5%D9%84%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%201448%D9%87%D9%80%20%28%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1%D8%A7%D8%AA%29.pdf" style="color:#007575;font-weight:700">فتح</a></td></tr><tr><td class=q>اختبار نافس العلوم — السادس</td><td>نوره القثامي</td><td>34 طالبة · المتوسط 92.4% · النجاح 94.1%</td><td><a href="./%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D9%86%D8%AA%D8%A7%D8%A6%D8%AC%20%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D9%86%D8%A7%D9%81%D8%B3%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85%20%E2%80%94%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%201448%D9%87%D9%80.html" style="color:#007575;font-weight:700">فتح</a></td></tr></tbody></table></div></section><section class="pg"><h2 class="t">ثالثاً: متابعة دخول طالبات الرابع للاختبارات المعيارية</h2><p>يُرصد دخول كل طالبة من طالبات الرابع لكل اختبار معياري (14 اختبارًا في العام) في سجل المتابعة الإلكتروني بالأسماء، ويُحفظ في درايف المدرسة دون نشر الأسماء، وتتابع المعلمتان من لم تدخل خلال مدة الإتاحة (24 ساعة).</p><div class="tbl-wrap"><table class="chk"><thead><tr><th>المادة</th><th>المعلمة</th><th>عدد الطالبات</th><th>سجل المتابعة</th></tr></thead><tbody><tr><td class=q>الرياضيات</td><td>عزه الزهراني</td><td>35</td><td><a href="https://docs.google.com/spreadsheets/d/11YJIpKiQkUdvLsd_u-Y4hPePSOA7MBWpN10y-iw0Jgk/edit" target="_blank" style="color:#007575;font-weight:700">فتح (درايف المدرسة)</a></td></tr><tr><td class=q>العلوم</td><td>نوره القثامي</td><td>35</td><td>نفس السجل — ورقة العلوم</td></tr></tbody></table></div></section><section class="pg"><h2 class="t">رابعاً: اللجان والنماذج والملفات المرتبطة</h2><ul><li><a href="./%D9%84%D8%AC%D8%A7%D9%86%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%83%D9%84%D9%8A%D9%81%201448%D9%87%D9%80.html" style="color:#007575;font-weight:700">لجان الاختبارات وقرارات التكليف 1448هـ</a> — قرارات تشكيل اللجان الخمس، والتكليفات، وبطاقات المتابعة قبل الاختبارات وأثناءها وبعدها.</li><li><a href="./%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85%20%D9%88%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA.html" style="color:#007575;font-weight:700">ملف التقويم والاختبارات</a> — محاضر فتح المظاريف والمخالفات، وكشوف الغياب وتسليم أوراق الإجابة، وتعديل الدرجة، وتحليل الفقرات.</li><li><a href="./%D9%85%D9%86%D8%B5%D8%A9%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D9%86%D8%AA%D8%A7%D8%A6%D8%AC%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA%201448%D9%87%D9%80.html" style="color:#007575;font-weight:700">منصة تحليل نتائج الاختبارات 1448هـ</a></li><li><a href="./%D8%B3%D8%AC%D9%84%20%D8%A7%D9%84%D8%AA%D8%AD%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D9%8A.html" style="color:#007575;font-weight:700">سجل التحصيل الدراسي</a></li><li><a href="./%D9%85%D9%86%D8%B5%D8%A9%20%D9%86%D8%A7%D9%81%D8%B3%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9.html" style="color:#007575;font-weight:700">منصة نافس الرقمية</a></li><li><a href="./%D8%AE%D8%B7%D8%A9%20%D9%86%D8%A7%D9%81%D8%B3%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%201448%D9%87%D9%80.html" style="color:#007575;font-weight:700">خطة نافس التنفيذية 1448هـ</a></li></ul><div class="sigs"><div><div class="r">وكيلة المدرسة</div><div class="n">ثرياء مغزي حمود القثامي</div></div><div class="stamp"><div class="r">الختم</div><div style="height:60px"></div></div><div><div class="r">مديرة المدرسة</div><div class="n">ناديه عوض الصخيري</div></div></div></section></main>
+<footer>الابتدائية السابعة والستون &nbsp;·&nbsp; الإدارة العامة للتعليم بمحافظة الطائف &nbsp;·&nbsp; هاتف المدرسة <bdi dir="ltr">0559752844</bdi> &nbsp;·&nbsp; <bdi dir="ltr">30800@mkhg.moe.gov.sa</bdi></footer>
+<script>
+/* ═══ حماية الهوية ═══ */
+(function(){
+  var LOCKED=["ناديه عوض الصخيري","الابتدائية السابعة والستون","الإدارة العامة للتعليم بمحافظة الطائف"];
+  document.querySelectorAll("input,textarea").forEach(function(el){
+    if(LOCKED.some(function(n){return (el.value||"").includes(n)})){
+      el.readOnly=true; el.style.cursor="not-allowed";
+    }
+  });
+})();
+
+
+
+/* ═══ زر طباعة للمديرة (رمز بسيط) ═══ */
+(function(){
+  /* تظهر الأزرار فقط لمن يفتح مع ?print=1 أو من Edge */
+  try{
+    var ua=navigator.userAgent||"";
+    var params=new URLSearchParams(location.search);
+    if(params.get("print")==="1" || /Edg\//.test(ua)){
+      document.getElementById("printBar").classList.add("visible");
+    }
+  }catch(e){}
+})();
+</script>
+<script id="s67back">(function(){var d=document,w=window;
+function home(){var p=location.pathname,i=p.indexOf("/school67/");return location.origin+(i>=0?p.slice(0,i+10):"/")+"n/"}
+function go(){var here=location.href.split("#")[0],r=d.referrer||"",t=home();try{if(r&&new URL(r).origin===location.origin&&r.split("#")[0]!==here)t=r}catch(e){}try{w.location.assign(t)}catch(e){w.location.href=t}}
+function other(){return [].slice.call(d.querySelectorAll("button,a,[role=button]")).some(function(e){if(e.id==="s67bk")return false;var t=(e.textContent||"");if(t.length>24||t.replace(/[^\u0621-\u064A]/g,"")!=="رجوع")return false;var s=getComputedStyle(e);return s.position==="fixed"&&e.offsetWidth>0&&s.visibility!=="hidden"})}
+function sync(){var b=d.getElementById("s67bk");if(b)b.style.display=other()?"none":"inline-flex"}
+function init(){if(!d.getElementById("s67bk")){var s=d.createElement("style");s.textContent="#s67bk{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:999px;border:0;background:#007575;color:#fff;font:700 14px 'IBM Plex Sans Arabic',Tahoma,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer;direction:rtl;text-decoration:none}#s67bk:active{background:#009999}@media print{#s67bk{display:none!important}}";d.head.appendChild(s);var b=d.createElement("button");b.id="s67bk";b.type="button";b.setAttribute("aria-label","رجوع");b.textContent="رجوع ›";d.body.appendChild(b)}sync();[1500,4000,9000].forEach(function(x){setTimeout(sync,x)})}
+w.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest("#s67bk")){e.preventDefault();e.stopImmediatePropagation();go()}else setTimeout(sync,400)},true);
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",function(){setTimeout(init,600)});else setTimeout(init,600)})();</script><script id="s67fresh">(function(){try{var u=location.href.split("#")[0];if(!/^https?:/.test(u)||sessionStorage.getItem("s67f:"+u))return;sessionStorage.setItem("s67f:"+u,"1");Promise.all([fetch(u,{method:"HEAD",cache:"force-cache"}),fetch(u,{method:"HEAD",cache:"reload"})]).then(function(r){var a=r[0].headers.get("etag")||r[0].headers.get("last-modified"),b=r[1].headers.get("etag")||r[1].headers.get("last-modified");if(a&&b&&a!==b)location.reload()}).catch(function(){})}catch(e){}})();</script><script id="s67guard">(function(){var H="0f2fa8a8f4c5aed3136af8e410b1f45bf7ac21db2a573eded66974c5d9a288a4",d=document,de=d.documentElement,L="s67lock";
+var st=d.createElement("style");st.textContent="html.s67lock body,html.s67lock body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}html.s67lock .s67hide{display:none!important}@media print{html.s67lock body>*{display:none!important}html.s67lock body:after{content:'الطباعة وحفظ PDF متاحان لمديرة المدرسة فقط';display:block;text-align:center;font:700 22px Tahoma,sans-serif;margin-top:35vh;color:#660033}}#s67key{position:fixed;left:8px;bottom:8px;z-index:2147483646;border:1px solid #DDE5E5;background:#fff;border-radius:50%;width:32px;height:32px;font-size:15px;opacity:.6;cursor:pointer;padding:0}html:not(.s67lock) #s67key{display:none}#s67rl{position:fixed;left:8px;bottom:8px;z-index:2147483646;border:1px solid #DDE5E5;background:#fff;border-radius:50%;width:32px;height:32px;padding:0;font:0/0 Tahoma;opacity:.7;cursor:pointer;overflow:hidden}#s67rl:before{content:'🔒';font:15px/30px sans-serif;display:block;text-align:center}html.s67lock #s67rl{display:none}@media print{#s67rl,#s67key{display:none!important}}#s67dlg{position:fixed;inset:0;background:rgba(27,42,45,.45);z-index:2147483647;display:flex;align-items:center;justify-content:center}#s67dlg>div{background:#fff;border-radius:14px;padding:16px;width:min(320px,90vw);font-family:Tahoma,sans-serif;direction:rtl;text-align:center}#s67dlg input{width:100%;font-size:22px;letter-spacing:6px;text-align:center;direction:ltr;border:1px solid #DDE5E5;border-radius:10px;padding:8px;margin:10px 0;-webkit-user-select:text!important;user-select:text!important}#s67dlg button{border:0;border-radius:10px;padding:8px 16px;margin:2px;cursor:pointer;font:inherit}";
+st.textContent+="#s67wm{position:fixed;inset:0;pointer-events:none;z-index:2147483640;overflow:hidden;display:none}html.s67lock #s67wm{display:block}#s67wm div{position:absolute;white-space:nowrap;text-align:center;line-height:1.7;transform:rotate(-28deg);color:rgba(102,0,51,.11);font:700 20px 'Noto Kufi Arabic',Tahoma,sans-serif}@media print{#s67wm{display:none!important}}";(d.head||de).appendChild(st);
+var own=false;try{own=sessionStorage.getItem("s67own")==="1";var t=+localStorage.getItem("s67ownT")||0;if(!own&&t&&Date.now()-t<2592000000)own=true}catch(e){}
+function locked(){return de.classList.contains(L)}
+function unlock(){de.classList.remove(L);d.querySelectorAll(".s67hide").forEach(function(b){b.classList.remove("s67hide")});d.querySelectorAll("[data-s67ro]").forEach(function(x){var m=x.getAttribute("data-s67ro");if(m==="1")x.readOnly=false;else if(m==="2")x.disabled=false;else x.setAttribute("contenteditable","true");x.removeAttribute("data-s67ro")})}
+if(!own)de.classList.add(L);
+try{if(window.s67h&&s67h.use){s67h.use("user").then(function(u){return u&&u.isOwner?u.isOwner():false}).then(function(o){if(o)unlock()}).catch(function(){})}}catch(e){}
+["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(t){d.addEventListener(t,function(e){if(locked()&&!(e.target&&e.target.closest&&e.target.closest("#s67dlg")))e.preventDefault()},true)});
+d.addEventListener("click",function(e){if(!locked())return;var a=e.target&&e.target.closest&&e.target.closest("a[href],a[download]");if(a&&(a.hasAttribute("download")||/\.(pdf|xlsx?|docx?|pptx?|zip)(\b|#|\?|$)/i.test(a.getAttribute("href")||"")||/^(blob:|data:)/i.test(a.getAttribute("href")||""))){e.preventDefault();e.stopPropagation()}},true);
+d.addEventListener("keydown",function(e){if(!locked())return;var k=(e.key||"").toLowerCase();if(((e.ctrlKey||e.metaKey)&&"cpsxu".indexOf(k)>-1)||k==="f12"){e.preventDefault()}},true);
+var RXP=/طباع|طبع|PDF|بي دي اف|تنزيل|تحميل|تصدير|Excel|إكسل|اكسل|نسخة احتياطية|نسخ احتياطي|استيراد|استرجاع|استعادة|🖨|📦|💾|🗑|➕/i,RX=/حفظ|حذف|مسح|إضافة|اضافة|أضيفي|إدخال|رفع|توقيع|اعتماد|تعديل|➕|💾|🗑/i,q=0;
+function scan(){q=0;if(!locked())return;d.querySelectorAll("button,a,[role=button],label,input[type=button],input[type=submit]").forEach(function(b){if(b.id==="s67key"||b.classList.contains("s67hide")||(b.closest&&b.closest("#s67dlg")))return;var t=(b.textContent||"")+" "+(b.title||"")+" "+(b.value||"")+" "+(b.getAttribute("aria-label")||"");if(RXP.test(t)||(RX.test(t)&&!(b.closest&&b.closest("nav,[role=tablist],.tabs,.nav,.rail,.side,aside,header nav,[data-tab],[data-s],[data-v]"))))b.classList.add("s67hide")});d.querySelectorAll("input:not([type=search]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea").forEach(function(x){if(x.closest&&x.closest("#s67dlg"))return;if(x.hasAttribute&&x.hasAttribute("data-1p-ignore"))return;if(!x.readOnly){x.readOnly=true;x.setAttribute("data-s67ro","1")}});d.querySelectorAll("select").forEach(function(x){if(x.closest&&x.closest("#s67dlg"))return;if(x.disabled||x.hasAttribute("data-s67v"))return;var n=(x.id||"")+" "+(typeof x.className==="string"?x.className:"");var dat=/save|upd|store|persist|commit/i.test(x.getAttribute("onchange")||"")||!!(x.closest&&x.closest("td,form,dialog,[id*=form i],[id*=add i],[class*=form i],[class*=modal i],.fld,.field"));var vw=/(^|[\s_-])(flt|filter|filt)|Filter|search|^(f?st|fst|pf|sf|who|mon|mosel|wksel|wkPick|dvPick|schedSel|gradeSel|fltGrade|sel-month|sel-year|ttClass|ttTeacher|prSec|kfDomain|kfPeriod|kfStatus|kfType|kpiTrendSel|kpiSecs|pMonth|qType|qSt|dSel|dsel|lCat|multi|rl|role_pick|form_pick|cpick|ap-sem|beh-period)(\s|$)/.test(n)||(!dat&&/^(f[A-Z_-]|q[A-Z]|s-grade)|pick|Sel(\s|$)|sel(\s|$)/.test(x.id||""));if(!vw){x.disabled=true;x.setAttribute("data-s67ro","2")}});d.querySelectorAll("input[type=checkbox],input[type=radio],input[type=file]").forEach(function(x){if(x.closest&&x.closest("#s67dlg"))return;if(!x.disabled){x.disabled=true;x.setAttribute("data-s67ro","2")}});d.querySelectorAll("[contenteditable=true],[contenteditable=\"\"]").forEach(function(x){x.setAttribute("contenteditable","false");x.setAttribute("data-s67ro","3")})}
+function later(){if(!q){q=1;(window.requestAnimationFrame||setTimeout)(scan)}}
+var op=window.print;window.print=function(){if(locked())return;return op&&op.apply(window,arguments)};
+var ow=window.open;window.open=function(){if(locked())return null;return ow&&ow.apply(window,arguments)};
+window.addEventListener("beforeprint",scan);
+try{new MutationObserver(later).observe(de,{childList:true,subtree:true})}catch(e){}
+function s67sys(c){var R=location.href.indexOf("/school67/")>-1?location.href.slice(0,location.href.indexOf("/school67/")+10):"https://school67taif.github.io/school67/";var u=function(x){return Uint8Array.from(atob(x),function(ch){return ch.charCodeAt(0)})};return fetch(R+"index.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/);var s=JSON.parse(m[1]);return crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]).then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",salt:u(s.salt),iterations:s.iter,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:u(s.owner.iv)},k,u(s.owner.ct))})}).then(function(){return true},function(){return false})}
+function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#660033">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#B03F35;font-size:13px;min-height:18px"></div><button style="background:#007575;color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
+function go(){var c=String(i.value).replace(/[٠-٩]/g,function(x){return "٠١٢٣٤٥٦٧٨٩".indexOf(x)}).replace(/\D/g,"");crypto.subtle.digest("SHA-256",new TextEncoder().encode("s67|"+c)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("");var ok=function(){try{sessionStorage.setItem("s67own","1");localStorage.setItem("s67ownT",String(Date.now()))}catch(e){}unlock();w.remove()};if(h===H)ok();else{w.querySelector("#s67err").textContent="جارٍ التحقق…";s67sys(c).then(function(r){if(r)ok();else w.querySelector("#s67err").textContent="الرمز غير صحيح"})}})}
+bs[0].onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
+function relock(){try{sessionStorage.removeItem("s67own");localStorage.removeItem("s67ownT")}catch(e){}location.reload()}
+function init(){scan();if(!d.getElementById("s67wm")){var w=d.createElement("div");w.id="s67wm";w.setAttribute("aria-hidden","true");var hh="";for(var y=-1;y<14;y++)for(var x=-1;x<7;x++)hh+='<div style="top:'+(y*140)+'px;left:'+(x*300+(y%2)*150)+'px">ناديه عوض الصخيري<br>الابتدائية السابعة والستون</div>';w.innerHTML=hh;d.body.appendChild(w)}if(!d.getElementById("s67rl")){var r=d.createElement("button");r.id="s67rl";r.type="button";r.textContent="🔒 قفل";r.title="إعادة القفل (للأجهزة المشتركة)";r.onclick=relock;d.body.appendChild(r)}if(!d.getElementById("s67key")){var k=d.createElement("button");k.id="s67key";k.type="button";k.textContent="🔑";k.title="دخول المديرة";k.setAttribute("aria-label","دخول المديرة");k.onclick=ask;d.body.appendChild(k)}}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else init();
+})();</script><style id="s67apprfx">@media screen and (max-width:600px){#s67appr{margin-left:8px!important;margin-right:8px!important;padding:12px!important;max-width:calc(100vw - 16px)!important;overflow:hidden}#s67appr>div{justify-content:center!important;text-align:center}#s67appr div{flex-wrap:wrap!important;justify-content:center;max-width:100%}#s67appr img{max-width:56%!important;height:auto!important;max-height:64px}}</style><script id="s67nosave">(function(){var d=document,R=/نسخ|حفظ|تصدير|طباعة|اطبع|تنزيل|تحميل|PDF|Excel|Word|إكسل|وورد|📋|💾|🖨|⬇/i,K=/رجوع|فتح السجل|الأرشيف|البروشور|دخول|خروج/;
+function locked(){return d.documentElement.classList.contains("s67lock")}
+function sweep(){if(!locked())return;[].slice.call(d.querySelectorAll("button,a,[role=button],input[type=button],input[type=submit]")).forEach(function(e){if(e.__s67ns||e.closest("#s67dlg,#s67bk"))return;var t=(e.textContent||e.value||"")+" "+(e.title||"")+" "+(e.getAttribute("aria-label")||"");if(e.hasAttribute&&e.hasAttribute("download")||(R.test(t)&&!K.test(t))){e.__s67ns=1;e.style.setProperty("display","none","important")}})}
+d.addEventListener("keydown",function(e){if(!locked())return;var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="s"||k==="p"||k==="c"||k==="u")){e.preventDefault();e.stopPropagation()}},true);
+d.addEventListener("copy",function(e){if(locked()){e.preventDefault()}},true);
+function init(){sweep();try{new MutationObserver(function(){clearTimeout(init.t);init.t=setTimeout(sweep,150)}).observe(d.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]})}catch(e){}}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else init()})();</script><style id="s67srch">input[type=search],input[type=text][placeholder*="بحث"],input[placeholder*="ابحث"],input[placeholder*="بحث"],input[placeholder*="Search"],#q,#search,#srch,#searchBox{color:#000!important;-webkit-text-fill-color:#000!important;caret-color:#000!important}input[type=search]::placeholder,input[placeholder*="بحث"]::placeholder,input[placeholder*="ابحث"]::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;opacity:1!important}</style><script id="s67nav2">(function(){var d=document,w=window;if(w.__s67nav2&&w.__s67nav2===d.body)return;w.__s67nav2=d.body||1;
+function homeU(){var p=location.pathname,i=p.indexOf("/school67/");return location.origin+(i>=0?p.slice(0,i+10):"/")}
+var ST=[],busy=0;
+var NAVSEL='[data-go],[data-view],[data-v],[data-tab],[data-sec],[data-page],[data-s],[role=tab],nav button,nav a[href^="#"],.rail button,.tabs button,.tabs a,.tab,.nav button,.nav a[href^="#"],.side button,.side a[href^="#"],.menu button,.secs button,.secs a,a[href^="#"]';
+var ACT='.on,.active,.sel,.cur,.current,.is-active,[aria-selected="true"],[aria-current]';
+function key(el){var a=["data-go","data-view","data-v","data-tab","data-sec","data-page","data-s","href"];for(var i=0;i<a.length;i++){var v=el.getAttribute&&el.getAttribute(a[i]);if(v!==null&&v!==undefined&&!(a[i]==="href"&&v==="#"))return [a[i],v]}return null}
+function find(k,t){if(k){try{var l=d.querySelectorAll("["+k[0]+'="'+String(k[1]).replace(/"/g,'\\"')+'"]');if(l.length)return l[0]}catch(e){}}if(t){var c=[].slice.call(d.querySelectorAll(NAVSEL));for(var i=0;i<c.length;i++)if((c[i].textContent||"").trim()===t)return c[i]}return null}
+function own(el){return el.closest&&el.closest("#s67nv,#s67bk,#s67back,#s67sv,#s67dlg")}
+d.addEventListener("click",function(e){if(busy)return;var el=e.target&&e.target.closest&&e.target.closest(NAVSEL);if(!el||own(el))return;
+ var h=el.getAttribute("href");if(h&&h!=="#"&&h.charAt(0)!=="#")return;
+ var box=el.parentElement,act=null;for(var i=0;i<5&&box&&!act;i++){act=box.querySelector(ACT);if(act&&!act.matches(NAVSEL)&&!act.closest(NAVSEL))act=null;box=box.parentElement}
+ var prev=act?(act.closest(NAVSEL)||act):null;if(prev===el)return;
+ ST.push({k:prev?key(prev):null,t:prev?(prev.textContent||"").trim():"",h:location.hash,y:w.scrollY});if(ST.length>60)ST.shift()},true);
+function back(){while(ST.length){var s=ST.pop();var el=(s.k||s.t)?find(s.k,s.t):null;if(el){busy=1;try{el.click()}catch(e){}busy=0;setTimeout(function(){w.scrollTo(0,s.y)},250);return}if(s.h!==location.hash){busy=1;location.hash=s.h||"";busy=0;setTimeout(function(){w.scrollTo(0,s.y)},250);return}}
+ var r=d.referrer||"",here=location.href.split("#")[0];try{if(r&&new URL(r).origin===location.origin&&r.split("#")[0]!==here){if(history.length>1){history.back();return}location.href=r;return}}catch(e){}
+ if(history.length>1){var u=location.href;history.back();setTimeout(function(){if(location.href===u)location.href=homeU()},700);return}
+ location.href=homeU()}
+function init(){if(d.getElementById("s67nv"))return;var s=d.createElement("style");s.textContent="#s67back,#s67bk{display:none!important}#s67nv{position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:6px;direction:rtl}#s67nv button{border:0;border-radius:999px;padding:7px 13px;font:700 13px 'IBM Plex Sans Arabic',Tahoma,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer;color:#fff;background:#007575}#s67nv button.h{background:#660033}@media print{#s67nv{display:none!important}}";d.head.appendChild(s);
+ var n=d.createElement("div");n.id="s67nv";var b=d.createElement("button");b.type="button";b.textContent="› رجوع";b.title="الرجوع للصفحة أو القسم السابق";b.onclick=function(e){e.preventDefault();e.stopPropagation();back()};n.appendChild(b);
+ var h=d.createElement("button");h.type="button";h.className="h";h.textContent="⌂ الرئيسية";h.title="النظام المتكامل";h.onclick=function(e){e.preventDefault();e.stopPropagation();location.href=homeU()};n.appendChild(h);d.body.appendChild(n)}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else init()})();
+</script><style id="s67navfix">#s67nv{left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:flex!important;align-items:center;gap:6px!important;padding:5px!important;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(0,0,0,.16);border:1px solid rgba(0,0,0,.06);direction:rtl;max-width:calc(100vw - 24px);box-sizing:border-box;flex-wrap:nowrap}
+#s67nv>button,#s67nv>#s67broch{box-shadow:none!important;height:36px!important;min-width:0!important;padding:0 14px!important;font-size:13px!important;border-radius:999px!important;white-space:nowrap}
+body:has(#s67nv) #s67broch:not(#s67nv>#s67broch){display:none!important}
+@media (max-width:420px){#s67nv>button,#s67nv>#s67broch{padding:0 11px!important;font-size:12.5px!important;height:34px!important}}
+@media print{#s67nv{display:none!important}}</style><script id="s67navfixjs">(function(){function mv(){var n=document.getElementById("s67nv"),b=document.getElementById("s67broch");if(n&&b&&b.parentNode!==n)n.appendChild(b)}var k=0,t=setInterval(function(){mv();if(++k>40)clearInterval(t)},500);try{new MutationObserver(mv).observe(document.documentElement,{childList:true,subtree:false})}catch(e){}document.addEventListener("DOMContentLoaded",mv)})();</script></body>
+</html>
