@@ -14,7 +14,7 @@ for f in glob.glob('f/**/*.html',recursive=True):
     t=open(f,encoding='utf-8',errors='surrogateescape').read();o=t
     if redirect(t): continue
     top=os.path.dirname(f)=='f' and not os.path.basename(f).startswith('_')
-    if top and 's67appr' not in t and 's67sigs' not in t and not (P and P in t):
+    if top and 'name="s67public"' not in t and 's67appr' not in t and 's67sigs' not in t and not (P and P in t):
         c=[x for x in (t.rfind(k) for k in ('<script id="s67guard">','<script id="s67archive">','<script id="s67photo">','<script id="s67back">')) if x>0]
         i=min(c) if c else t.rfind('</body>'); t=t[:i]+A+t[i:] if i>=0 else t+A
     if 'id="s67back"' not in t:
