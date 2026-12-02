@@ -1575,7 +1575,7 @@ table th{background:#009999;color:#fff;font-weight:700}
   function localSaveVisits(){ try{ localStorage.setItem("nakhil_visits", JSON.stringify(state.visits)); }catch(e){} }
 
   async function initData(){
-    localLoad();
+    localLoad(); try{paperFix()}catch(e){}
     try{
       if(window.s67h && window.s67h.use){
         db = await window.s67h.use("db");
@@ -1604,7 +1604,7 @@ table th{background:#009999;color:#fff;font-weight:700}
       try{
         var vRes = await db.collection("visits").get();
         var visitDocs = (vRes && vRes.docs) || [];
-        state.visits = visitDocs.map(function(d){ var v=Object.assign({id:d.id}, d.data); return v; });
+        state.visits = visitDocs.map(function(d){ var v=Object.assign({id:d.id}, d.data); return v; }); try{paperFix()}catch(e){}
       }catch(e){}
 
       try{
@@ -1664,6 +1664,7 @@ table th{background:#009999;color:#fff;font-weight:700}
     state.teachers.push(t); localSaveTeachers();
   }
 
+  var PAPER_FIX={"v-vice-t-amal": {"date": "2026-10-05", "period": "الثانية", "klass": "الخامس", "subject": "الدراسات الإسلامية", "supportJob": "وكيلة المدرسة", "paperLink": "https://school67taif.github.io/school67/f/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D9%83%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B5%D9%81%D9%8A%D8%A9%20%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%D9%87%D8%A7%20%D8%A8%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A7%D8%AA%201448%D9%87%D9%80.html", "prevRec": "تتقبل وتنفذ التوصيات الموجهة إليها", "support": "لقاءات · ورش تدريبية", "overallFeedback": "أشكر المعلمة على جهودها المبذولة.", "totalStudents": "38"}, "v-vice-t-noura": {"date": "2026-10-22", "period": "الخامسة", "klass": "السادس", "subject": "العلوم", "supportJob": "وكيلة المدرسة", "paperLink": "https://school67taif.github.io/school67/f/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D9%83%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B5%D9%81%D9%8A%D8%A9%20%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%D9%87%D8%A7%20%D8%A8%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A7%D8%AA%201448%D9%87%D9%80.html", "prevRec": "تتقبل وتنفذ التوصيات الموجهة إليها", "support": "لقاءات · ورش تدريبية", "overallFeedback": "أشكر المعلمة على الحصة المتميزة.", "strengths": "اللغة وطريقة عرضها للدرس وإيصال المعلومة بشكل سهل.", "totalStudents": "36"}, "v-vice-t-najlaa": {"date": "2026-10-27", "period": "الثانية", "klass": "الثالث", "subject": "الدراسات الإسلامية", "supportJob": "وكيلة المدرسة", "paperLink": "https://school67taif.github.io/school67/f/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D9%83%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B5%D9%81%D9%8A%D8%A9%20%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%D9%87%D8%A7%20%D8%A8%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A7%D8%AA%201448%D9%87%D9%80.html", "prevRec": "تتقبل وتنفذ التوصيات الموجهة إليها", "support": "لقاءات · ورش تدريبية", "overallFeedback": "أشكر المعلمة على جهودها.", "lesson": "الشيم", "totalStudents": "41"}, "v-vice-t-badriya": {"date": "2026-11-02", "period": "الخامسة", "klass": "الرابع", "subject": "الدراسات الإسلامية (فقه)", "supportJob": "وكيلة المدرسة", "paperLink": "https://school67taif.github.io/school67/f/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D9%83%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B5%D9%81%D9%8A%D8%A9%20%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%D9%87%D8%A7%20%D8%A8%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A7%D8%AA%201448%D9%87%D9%80.html", "prevRec": "تتقبل وتنفذ التوصيات الموجهة إليها", "support": "لقاءات · ورش تدريبية", "overallFeedback": "أشكر المعلمة على جهودها وتميزها.", "strengths": "تميزت بقوة العرض والسرد الجميل.", "lesson": "شروط الطهور", "totalStudents": "36", "present": "33"}, "v-vice-t-azza": {"date": "2026-11-02", "period": "السابعة", "klass": "الرابع", "subject": "الرياضيات", "supportJob": "وكيلة المدرسة", "paperLink": "https://school67taif.github.io/school67/f/%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D9%83%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%20%D8%A7%D9%84%D8%B5%D9%81%D9%8A%D8%A9%20%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%D9%87%D8%A7%20%D8%A8%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85%D8%A7%D8%AA%201448%D9%87%D9%80.html", "prevRec": "تتقبل وتنفذ التوصيات الموجهة إليها", "support": "لقاءات · ورش تدريبية", "overallFeedback": "أشكر المعلمة على جهودها وتميزها.", "totalStudents": "36"}};function paperFix(){var ch=[];Object.keys(PAPER_FIX).forEach(function(id){var fk="s67paper1_"+id;try{if(localStorage.getItem(fk))return}catch(e){return}var x=state.visits.find(function(v){return v.id===id});if(!x)return;Object.assign(x,PAPER_FIX[id]);ch.push(x);try{localStorage.setItem(fk,"1")}catch(e){}});if(ch.length){try{localStorage.setItem("nakhil_visits",JSON.stringify(state.visits))}catch(e){}if(db){ch.forEach(function(x){try{db.doc("visits/"+x.id).set(x)}catch(e){}})}}}
   var editingId=null, editingOld=null, draftMode=false;
   async function saveVisit(visit){
     if(db){
