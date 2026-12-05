@@ -3572,6 +3572,22 @@ table th{background:#009999;color:#fff;font-weight:700}
     Object.assign(v,patch); localSaveVisits(); renderRecords(); renderOverview();
     showToast("تم تسجيل توقيع "+v.teacherName); return true;
   }
+  async function syncEsign(){
+    try{
+      if(!window.__s67owner||!state.visits||!state.visits.length) return;
+      var API="https://script.google.com/macros/s/AKfycby7qz3waZtePIuJiUbslimSem7cKZDKcr2ZbhCblTVEjG536GIRwoMWPSDlgqrDJGkgFA/exec";
+      var r=await fetch(API+"?id=ziyarat-mudira-1448",{credentials:"omit",cache:"no-store"}); var o=await r.json(); if(!o||!o.ok) return;
+      var nz=function(t){ return String(t||"").replace(/[\s\u0640]/g,"").replace(/[\u0623\u0625\u0622]/g,"\u0627").replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064a"); };
+      var lim=Date.UTC(2026,11,5,21,0,0), n=0, mm=(o.members||[]);
+      for(var a=0;a<mm.length;a++){ var m=mm[a]; if(!m.img) continue; var key=nz(m.name);
+        for(var b=0;b<state.visits.length;b++){ var v=state.visits[b]; if(v.draft||v.sigTeacher||v.ackSig) continue; if(nz(v.teacherName)!==key) continue; if(v.createdAt&&v.createdAt>lim) continue;
+          var patch={ackAt:Date.now(),ackBy:v.teacherName,ackSig:m.img,sigTeacher:m.img};
+          if(db){ try{ await db.doc("visits/"+v.id).update(patch); }catch(e){ continue; } }
+          Object.assign(v,patch); n++; } }
+      if(n){ localSaveVisits(); renderRecords(); renderOverview(); showToast("\u0623\u064f\u0636\u064a\u0641 \u062a\u0648\u0642\u064a\u0639 \u0627\u0644\u0645\u0639\u0644\u0645\u0627\u062a \u0639\u0644\u0649 "+n+" \u0632\u064a\u0627\u0631\u0629"); }
+    }catch(e){}
+  }
+  setTimeout(syncEsign,4000); setTimeout(syncEsign,16000);
   (function(){
     var host=document.querySelector("#view-records .topbar"); if(!host) return;
     var card=document.createElement("div"); card.className="card no-print"; card.style.margin="12px 0";
