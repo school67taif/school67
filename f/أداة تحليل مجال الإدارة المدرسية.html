@@ -498,7 +498,7 @@ render();
 </script>
 
 
-<!-- back-nav67: «رجوع» returns to the previous view -->
+
 <style>
 #bk67{position:fixed;z-index:120;display:none;align-items:center;gap:6px;height:40px;padding:0 16px;border:1.5px solid #009999;background:#fff;color:#007575;border-radius:12px;font:600 15px "Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(27,42,45,.14);direction:rtl;white-space:nowrap}
 #bk67.show{display:inline-flex}
@@ -573,7 +573,7 @@ window.BK67.back=doBack;window.BK67.depth=function(){return stack.length};
 </script>
 <script>window.__VO_HIDE='.ev.add,.addrow';</script>
 <style>html.vo .seg button{pointer-events:none}html.vo .seg button:not(.on){opacity:.45}</style>
-<!-- owner-only editing: viewers of a shared link see the page read-only -->
+
 <style>html.vo .vo-hide{display:none!important}html.vo input:disabled,html.vo textarea:disabled,html.vo select:disabled{opacity:1;cursor:default}</style>
 <script>
 (function(){
@@ -645,7 +645,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if("readOnly" in el&&!el.hasAttribute("data-vo"))el.readOnly=false;if(el.getAttribute("contenteditable")==="false"&&el.title.indexOf("مقفل")===0)el.setAttribute("contenteditable","true");el.title="";el.style.cursor="";delete el.__l67}}
 })();
 </script>
-<!--d67:start-->
+
 <style id="d67-css">
 #d67{--d67t:#009999;--d67td:#007575;--d67ts:#DCF1F1;--d67m:#660033;--d67g:#A8832B;--d67i:#1B2A2D;--d67mu:#5D6D70;--d67l:#DDE5E5;--d67s:#F4F7F7;
 --d67ok:#1D7F55;--d67oks:#E3F3EA;--d67w:#9A7420;--d67ws:#F8F0DC;--d67b:#B03F35;--d67bs:#F7E4E1;
@@ -872,7 +872,7 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
-<!--d67:end-->
+
 <script id="s67back">(function(){var d=document,w=window;
 function home(){var p=location.pathname,i=p.indexOf("/school67/");return location.origin+(i>=0?p.slice(0,i+10):"/")+"n/"}
 function go(){var here=location.href.split("#")[0],r=d.referrer||"",t=home();try{if(r&&new URL(r).origin===location.origin&&r.split("#")[0]!==here)t=r}catch(e){}try{w.location.assign(t)}catch(e){w.location.href=t}}

@@ -462,7 +462,7 @@ function relock(){try{sessionStorage.removeItem("s67own");localStorage.removeIte
 function init(){scan();if(!d.getElementById("s67wm")){var w=d.createElement("div");w.id="s67wm";w.setAttribute("aria-hidden","true");var hh="";for(var y=-1;y<14;y++)for(var x=-1;x<7;x++)hh+='<div style="top:'+(y*140)+'px;left:'+(x*300+(y%2)*150)+'px">ناديه عوض الصخيري<br>الابتدائية السابعة والستون</div>';w.innerHTML=hh;d.body.appendChild(w)}if(!d.getElementById("s67rl")){var r=d.createElement("button");r.id="s67rl";r.type="button";r.textContent="🔒 قفل";r.title="إعادة القفل (للأجهزة المشتركة)";r.onclick=relock;d.body.appendChild(r)}if(!d.getElementById("s67key")){var k=d.createElement("button");k.id="s67key";k.type="button";k.textContent="🔑";k.title="دخول المديرة";k.setAttribute("aria-label","دخول المديرة");k.onclick=ask;d.body.appendChild(k)}}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else init();
 })();</script>
-<!--d67:start-->
+
 <style id="d67-css">
 #d67{--d67t:#009999;--d67td:#007575;--d67ts:#DCF1F1;--d67m:#660033;--d67g:#A8832B;--d67i:#1B2A2D;--d67mu:#5D6D70;--d67l:#DDE5E5;--d67s:#F4F7F7;
 --d67ok:#1D7F55;--d67oks:#E3F3EA;--d67w:#9A7420;--d67ws:#F8F0DC;--d67b:#B03F35;--d67bs:#F7E4E1;
@@ -689,7 +689,7 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
-<!--d67:end-->
+
 <a id="s67back" href="/school67/" onclick="if(history.length>1){history.back();return false}" style="position:fixed;right:10px;bottom:10px;z-index:2147483640;background:#007575;color:#fff;border-radius:16px;padding:5px 14px;font:700 12px Tahoma,sans-serif;text-decoration:none;box-shadow:0 0 0 2px #fff">رجوع ›</a><style id="s67backs">@media print{#s67back{display:none!important}}</style><script id="s67back">(function(){var d=document,w=window;
 function home(){var p=location.pathname,i=p.indexOf("/school67/");return location.origin+(i>=0?p.slice(0,i+10):"/")+"n/"}
 function go(){var here=location.href.split("#")[0],r=d.referrer||"",t=home();try{if(r&&new URL(r).origin===location.origin&&r.split("#")[0]!==here)t=r}catch(e){}try{w.location.assign(t)}catch(e){w.location.href=t}}

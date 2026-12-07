@@ -2242,7 +2242,7 @@ function scan(){
 var T=0,mo;function go(){clearTimeout(T);T=setTimeout(function(){try{mo.disconnect();scan()}catch(e){}mo.observe(d.body,{childList:true,subtree:true})},250)}
 mo=new MutationObserver(go);function start(){setTimeout(function(){scan();mo.observe(d.body,{childList:true,subtree:true})},400)}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start();})();
-</script><!--d67:start-->
+</script>
 <style id="d67-css">
 #d67{--d67t:#009999;--d67td:#007575;--d67ts:#DCF1F1;--d67m:#660033;--d67g:#A8832B;--d67i:#1B2A2D;--d67mu:#5D6D70;--d67l:#DDE5E5;--d67s:#F4F7F7;
 --d67ok:#1D7F55;--d67oks:#E3F3EA;--d67w:#9A7420;--d67ws:#F8F0DC;--d67b:#B03F35;--d67bs:#F7E4E1;
@@ -2469,7 +2469,7 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
-<!--d67:end-->
+
 <a id="s67back" href="/school67/" onclick="if(history.length>1){history.back();return false}" style="position:fixed;right:10px;bottom:10px;z-index:2147483640;background:#007575;color:#fff;border-radius:16px;padding:5px 14px;font:700 12px Tahoma,sans-serif;text-decoration:none;box-shadow:0 0 0 2px #fff">رجوع ›</a><style id="s67backs">@media print{#s67back{display:none!important}}</style><script id="s67back">(function(){var d=document,w=window;
 function home(){var p=location.pathname,i=p.indexOf("/school67/");return location.origin+(i>=0?p.slice(0,i+10):"/")+"n/"}
 function go(){var here=location.href.split("#")[0],r=d.referrer||"",t=home();try{if(r&&new URL(r).origin===location.origin&&r.split("#")[0]!==here)t=r}catch(e){}try{w.location.assign(t)}catch(e){w.location.href=t}}
