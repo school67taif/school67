@@ -5420,7 +5420,7 @@ var BASE=location.origin+"/school67/f/x/";
 function load(im,ask){var kp=key(ask);if(!kp){im.closest(".s67pg").dataset.need="1";return}Promise.all([kp,fetch(BASE+im.dataset.evx+".bin").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})]).then(function(a){var b=new Uint8Array(a[1]);return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},a[0],b.slice(12))}).then(function(pt){im.src=URL.createObjectURL(new Blob([pt],{type:"image/webp"}));im.style.display=""}).catch(function(){KP=null})}
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target)}})},{rootMargin:"300px"}):null;
 function init(){document.querySelectorAll(".s67pg").forEach(function(g){g.style.display="flex";g.onclick=function(ev){if(g.dataset.need){delete g.dataset.need;g.querySelectorAll("img[data-evx]").forEach(function(im){load(im,true)})}var t=ev.target;if(t.tagName==="IMG"&&t.src&&window.e12z)e12z(t)}});document.querySelectorAll(".s67pg img[data-evx]").forEach(function(im){if(io)io.observe(im);else load(im)})}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();</script></body></html>
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();</script><script src="/school67/s67clean.js" defer></script></body></html>
 <script id="kpi67">(function(){var D=document,de=D.documentElement;
 var CFG={};try{var c=D.getElementById("kpi67-cfg");if(c)CFG=JSON.parse(c.textContent)||{}}catch(e){}
 var KEEP=CFG.keep?new RegExp(CFG.keep.join("|")):null;

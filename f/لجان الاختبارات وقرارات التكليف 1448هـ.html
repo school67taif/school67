@@ -317,5 +317,5 @@ var cnt={};AL.forEach(function(x){cnt[x[0]]=(cnt[x[0]]||0)+1});AL=AL.filter(func
 function who(t){t=N(t);for(var i=0;i<AL.length;i++){if((" "+t+" ").indexOf(" "+AL[i][0]+" ")>=0)return AL[i][1]}return null}
 function run(){d.querySelectorAll("table").forEach(function(tb){var hr=tb.tHead&&tb.tHead.rows[tb.tHead.rows.length-1]||tb.rows[0];if(!hr)return;var H=[];for(var i=0;i<hr.cells.length;i++){for(var j=0;j<(hr.cells[i].colSpan||1);j++)H.push(hr.cells[i].textContent)}if(!H.some(function(h){return /توقيع/.test(h)}))return;
 Array.prototype.forEach.call(tb.tBodies.length?tb.tBodies[0].rows:[],function(tr){var idx=0;for(var c=0;c<tr.cells.length;c++){var td=tr.cells[c],h=H[idx]||"";idx+=td.colSpan||1;if(!/توقيع/.test(h)||td.querySelector("img"))continue;if(N(td.textContent).replace(/[.…\s]/g,"").length)continue;var k=null;for(var p=c-1;p>=0&&!k;p--){k=who(tr.cells[p].textContent)}if(!k||!SG[k])continue;var m=d.createElement("img");m.src=SG[k];m.className="s67ks";m.alt="توقيع "+PN[k];m.style.cssText="height:30px;max-width:110px;display:block;margin:0 auto";td.textContent="";td.appendChild(m)}})})}
-if(d.readyState!=="loading")run();else d.addEventListener("DOMContentLoaded",run)})();</script></body>
+if(d.readyState!=="loading")run();else d.addEventListener("DOMContentLoaded",run)})();</script><script src="/school67/s67clean.js" defer></script></body>
 </html>
