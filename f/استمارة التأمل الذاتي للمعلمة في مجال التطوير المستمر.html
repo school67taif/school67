@@ -202,7 +202,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);background:var(
 .sigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .sig{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:14px;padding:14px;min-width:0;text-align:center}
 .sig b{font-size:16px;font-weight:700}
-.sig span{font-size:14px;color:var(--ink-2);overflow-wrap:anywhere;min-height:1.6em}
+.sig span{font-size:14px;color:var(--ink-2);overflow-wrap:break-word;min-height:1.6em}
 .sig-box{width:100%;height:84px;display:grid;place-items:center;overflow:hidden}
 .sig-box img{max-width:100%;max-height:84px;object-fit:contain}
 .sig-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -211,7 +211,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);background:var(
 /* admin dashboard */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.kpi b{font-family:var(--f-title);font-size:26px;color:var(--teal-d);font-variant-numeric:tabular-nums;line-height:1.4;overflow-wrap:anywhere}
+.kpi b{font-family:var(--f-title);font-size:26px;color:var(--teal-d);font-variant-numeric:tabular-nums;line-height:1.4;overflow-wrap:break-word}
 .kpi b.txt{font-size:17px}
 .kpi span{font-size:13px;color:var(--ink-2)}
 .twrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
@@ -250,7 +250,7 @@ dialog::backdrop{background:rgba(27,42,45,.4)}
 .log-i{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .log-i[data-cur="1"]{border-color:var(--teal);background:var(--teal-s)}
 .log-m{display:flex;flex-direction:column;min-width:0;margin-inline-end:auto}
-.log-m b{font-size:15px;overflow-wrap:anywhere}.log-m span{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.log-m b{font-size:15px;overflow-wrap:break-word}.log-m span{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 #sigPad{width:100%;height:190px;border:1px dashed var(--line);border-radius:12px;background:var(--paper);touch-action:none;cursor:crosshair;display:block}
 .typed{height:120px;border-radius:12px;border:1px dashed var(--line);background:var(--paper);color:var(--paper-ink);display:grid;place-items:center;font-family:var(--f-sign);font-size:40px;overflow:hidden;padding-inline:12px;text-align:center;line-height:1.4}
 
