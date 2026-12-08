@@ -1652,10 +1652,10 @@ function build(){
       [R,useDB?"إجمالي الإدخالات":"عناصر المحتوى"+(tables?" ("+tables+" جدول)":""),""],
       useDB?[dbT?fmtD(dbT):"لا يوجد بعد","آخر إدخال","dt"]:(F[0]?[Math.round(F[1]/F[0]*100)+"%","الحقول المعبّأة ("+F[1]+" من "+F[0]+")",""]:[(pct===null?0:pct)+"%","نسبة اكتمال السجل",""]),
       [ST[0]+(C[0]?C[1]:0),"مكتمل / منجز","ok"],
-      [ST[1]+(C[0]?0:0),"قيد العمل","w"],
-      [ST[2]+(C[0]?C[0]-C[1]:0),"يحتاج متابعة","b"]
+      [ST[1]+(C[0]?C[0]-C[1]:0),"قيد العمل","w"],
+      [ST[2],"يحتاج متابعة","b"]
     ];
-    var oT=ST[0]+C[1],pT=ST[1],bT=ST[2]+(C[0]-C[1]),all=oT+pT+bT;
+    var oT=ST[0]+C[1],pT=ST[1]+(C[0]-C[1]),bT=ST[2],all=oT+pT+bT;
     var html='<div class="d67h"><h2>لوحة مؤشرات السجل</h2><span class="d67sub">تُحسب تلقائياً من بيانات هذا السجل وتتحدث مع كل إدخال</span><button type="button" class="d67tg" aria-expanded="'+(!box.classList.contains("d67x"))+'">'+(box.classList.contains("d67x")?"إظهار اللوحة":"إخفاء")+'</button></div>'+
     '<div class="d67body"><div class="d67k">'+k.map(function(x){return '<div class="d67c '+x[2]+'"><div class="n">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>'}).join("")+'</div>'+
     '<div class="d67g"><div class="d67p"><h3>مؤشر اكتمال السجل</h3><div class="d67ring">'+ring(pct)+'<div style="min-width:0;flex:1">'+

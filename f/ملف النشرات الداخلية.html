@@ -488,7 +488,7 @@ function blockH(x){
   if(x.t==='card')return `<div class="card ${x.items.length>9&&x.items.every(i=>i.length<140)?'two':''}">${x.h?`<h4>${esc(x.h)}</h4>`:''}<ul>${items(x.items)}</ul></div>`;
   if(x.t==='formlink')return `<div class="formlink"><p>${esc(x.x)}</p><a class="btn pri" href="#${x.f==='duty'?'duty':'visit'}">فتح النموذج</a></div>`;
   if(x.t==='levels')return `<div class="levels">${x.lv.map(l=>`<div class="lv"><b>${esc(l[0])}</b><i>${esc(l[1])}</i><p>${esc(l[2])}</p></div>`).join('')}</div>`;
-  if(x.t==='matrix')return `<div class="card"><h4>المناوبة والإشراف والانتظار وفق الدليل التنظيمي لمدارس التعليم العام (دليل الأهداف والمهام) للعام الدراسي 1446هـ / 2025م</h4><div class="tbl-wrap matrix"><table><thead><tr><th>المسمى الوظيفي</th><th>المناوبة</th><th>الإشراف</th><th>الانتظار</th><th>التخصص والتفريغ</th></tr></thead><tbody>${MATRIX.map(r=>`<tr><td>${r[0]}</td>${[1,2,3].map(k=>`<td class="c ${r[k]?'y':'n'}" aria-label="${r[k]?'نعم':'لا'}">${r[k]?'✓':'✗'}</td>`).join('')}<td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin:8px 0 0">المرجع: الدليل التنظيمي للمدارس (دليل الأهداف والمهام).</p></div>`;
+  if(x.t==='matrix')return `<div class="card"><h4>المناوبة والإشراف والانتظار وفق الدليل التنظيمي لمدارس التعليم العام (دليل الأهداف والمهام) للعام الدراسي 1446هـ / 2025م</h4><div class="tbl-wrap matrix"><table><thead><tr><th>المسمى الوظيفي</th><th>المناوبة</th><th>الإشراف</th><th>الانتظار</th><th>التخصص والتفريغ</th></tr></thead><tbody>${MATRIX.map(r=>`<tr><td>${r[0]}</td>${[1,2,3].map(k=>`<td class="c ${r[k]?'y':'n'}" aria-label="${r[k]?'نعم':'لا'}">${r[k]?'✓':'—'}</td>`).join('')}<td>${esc(r[4])}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin:8px 0 0">المرجع: الدليل التنظيمي للمدارس (دليل الأهداف والمهام).</p></div>`;
   if(x.t==='imgs')return `<div class="imgs">${x.imgs.map((k,i)=>`<figure><img src="${IMG[k]}" alt="${esc(x.cap[i])}" loading="lazy"><figcaption>${esc(x.cap[i])}</figcaption></figure>`).join('')}</div>`;
   if(x.t==='problems'){
     const P=x.p,p=P[Math.min(probSel,P.length-1)];
@@ -600,7 +600,7 @@ function pBlock(x){
   if(x.t==='card')return `${x.h?`<h4>${esc(x.h)}</h4>`:''}<ul>${pItems(x.items)}</ul>`;
   if(x.t==='formlink')return `<p><b>${esc(x.x)}</b></p>`;
   if(x.t==='levels')return x.lv.map(l=>`<p><b>${esc(l[0])} — ${esc(l[1])}:</b> ${esc(l[2])}</p>`).join('');
-  if(x.t==='matrix')return `<h4>المناوبة والإشراف والانتظار وفق الدليل التنظيمي</h4><table><tr><th>المسمى الوظيفي</th><th>المناوبة</th><th>الإشراف</th><th>الانتظار</th><th>التخصص والتفريغ</th></tr>${MATRIX.map(r=>`<tr><td>${r[0]}</td>${[1,2,3].map(k=>`<td style="text-align:center">${r[k]?'✓':'✗'}</td>`).join('')}<td>${esc(r[4])}</td></tr>`).join('')}</table>`;
+  if(x.t==='matrix')return `<h4>المناوبة والإشراف والانتظار وفق الدليل التنظيمي</h4><table><tr><th>المسمى الوظيفي</th><th>المناوبة</th><th>الإشراف</th><th>الانتظار</th><th>التخصص والتفريغ</th></tr>${MATRIX.map(r=>`<tr><td>${r[0]}</td>${[1,2,3].map(k=>`<td style="text-align:center">${r[k]?'✓':'—'}</td>`).join('')}<td>${esc(r[4])}</td></tr>`).join('')}</table>`;
   if(x.t==='imgs')return x.imgs.map(k=>`<img src="${IMG[k]}" style="width:100%;margin:6px 0;page-break-inside:avoid" alt="">`).join('');
   if(x.t==='problems')return x.p.map(p=>`<h4 style="background:#DCF1F1;padding:3px 8px;border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact">${esc(p.name)}</h4>${[['أعراضه',p.sym],['أسبابه',p.cause],['التطبيقات التربوية',p.app]].map(([t,g])=>g.length?`<p><b>${t}:</b></p>${g.map(z=>`${z.sub?`<p>${esc(z.sub)}</p>`:''}<ul>${pItems(z.items)}</ul>`).join('')}`:'').join('')}`).join('');
   return '';
@@ -987,10 +987,10 @@ function build(){
       [R,useDB?"إجمالي الإدخالات":"عناصر المحتوى"+(tables?" ("+tables+" جدول)":""),""],
       useDB?[dbT?fmtD(dbT):"لا يوجد بعد","آخر إدخال","dt"]:(F[0]?[Math.round(F[1]/F[0]*100)+"%","الحقول المعبّأة ("+F[1]+" من "+F[0]+")",""]:[(pct===null?0:pct)+"%","نسبة اكتمال السجل",""]),
       [ST[0]+(C[0]?C[1]:0),"مكتمل / منجز","ok"],
-      [ST[1]+(C[0]?0:0),"قيد العمل","w"],
-      [ST[2]+(C[0]?C[0]-C[1]:0),"يحتاج متابعة","b"]
+      [ST[1]+(C[0]?C[0]-C[1]:0),"قيد العمل","w"],
+      [ST[2],"يحتاج متابعة","b"]
     ];
-    var oT=ST[0]+C[1],pT=ST[1],bT=ST[2]+(C[0]-C[1]),all=oT+pT+bT;
+    var oT=ST[0]+C[1],pT=ST[1]+(C[0]-C[1]),bT=ST[2],all=oT+pT+bT;
     /*kpi67*/if(k[2]&&k[2][0]==="0%"){k[2][0]="يُرصد أولًا بأول"}if(k[2]&&k[2][0]==="—"){k[2]=[(pct===null?"يُحسب":pct+"%"),"نسبة اكتمال السجل",""]}if(!useDB&&F[0]&&!F[1]){k[2]=[(pct===null?"يُحسب":pct+"%"),"نسبة اكتمال السجل",""]}
     if(k[0][0]==="—")k[0][0]=1;
     if(!all){k=k.slice(0,3);if(E)k.push([E,"شواهد ومرفقات موثقة",""])}else{for(var z=3;z<k.length;z++)if(k[z][0]===0)k[z][0]="لا يوجد"}

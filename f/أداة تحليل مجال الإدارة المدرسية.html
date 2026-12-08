@@ -436,7 +436,7 @@ function defPer(r){const d=String(r.dur||'');return /مستمر|طوال/.test(d
 function lg(r){const e=LOG[r.m]||{};return {a:e.a!=null?e.a:(r.actual||''),per:e.per||defPer(r),pct:e.pct!=null?e.pct:'',why:e.why!=null?e.why:''}}
 function pstat(r){const L=lg(r),P=hnum(r.planned),A=hnum(L.a);
   if(!r.planned)return['غير مجدول','na'];
-  if(A!=null){return A-P<=7?['في موعده','met']:['متأخر','partial']}
+  if(A!=null){return A-P<=7?['في موعده','met']:['منفذ بعد موعده','partial']}
   if(L.a)return['منفذ (تاريخ غير مقروء)','met'];
   if(P!=null&&P<=hnum('2/6/1448'))return['منفّذ — باعتماد مديرة المدرسة','met'];
   if(TODAY!=null&&P!=null&&P<=TODAY)return['لم يُوثّق تنفيذه','missing'];
@@ -837,10 +837,10 @@ function build(){
       [R,useDB?"إجمالي الإدخالات":"عناصر المحتوى"+(tables?" ("+tables+" جدول)":""),""],
       useDB?[dbT?fmtD(dbT):"لا يوجد بعد","آخر إدخال","dt"]:(F[0]?[Math.round(F[1]/F[0]*100)+"%","الحقول المعبّأة ("+F[1]+" من "+F[0]+")",""]:[(pct===null?0:pct)+"%","نسبة اكتمال السجل",""]),
       [ST[0]+(C[0]?C[1]:0),"مكتمل / منجز","ok"],
-      [ST[1]+(C[0]?0:0),"قيد العمل","w"],
-      [ST[2]+(C[0]?C[0]-C[1]:0),"يحتاج متابعة","b"]
+      [ST[1]+(C[0]?C[0]-C[1]:0),"قيد العمل","w"],
+      [ST[2],"يحتاج متابعة","b"]
     ];
-    var oT=ST[0]+C[1],pT=ST[1],bT=ST[2]+(C[0]-C[1]),all=oT+pT+bT;
+    var oT=ST[0]+C[1],pT=ST[1]+(C[0]-C[1]),bT=ST[2],all=oT+pT+bT;
     /*kpi67*/if(k[2]&&k[2][0]==="0%"){k[2][0]="يُرصد أولًا بأول"}if(k[2]&&k[2][0]==="—"){k[2]=[(pct===null?"يُحسب":pct+"%"),"نسبة اكتمال السجل",""]}if(!useDB&&F[0]&&!F[1]){k[2]=[(pct===null?"يُحسب":pct+"%"),"نسبة اكتمال السجل",""]}
     if(k[0][0]==="—")k[0][0]=1;
     if(!all){k=k.slice(0,3);if(E)k.push([E,"شواهد ومرفقات موثقة",""])}else{for(var z=3;z<k.length;z++)if(k[z][0]===0)k[z][0]="لا يوجد"}
