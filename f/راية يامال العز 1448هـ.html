@@ -626,9 +626,9 @@ button.out:hover,button.out:focus-visible{background:rgba(201,164,92,.08)}
         <button type="button" data-r="أخرى" aria-pressed="false">أخرى</button>
       </div>
       <label class="field" id="f-other-w" hidden style="margin-bottom:18px">اكتب الصفة<textarea id="f-other" maxlength="40" data-1p-ignore rows="1" style="min-height:0;height:46px;resize:none;line-height:1.7"></textarea></label>
-      <div class="row">
+      <div class="row" style="grid-template-columns:1fr">
         <label class="field">الاسم<textarea id="f-name" maxlength="60" placeholder="الاسم الثلاثي" data-1p-ignore rows="1" style="min-height:0;height:46px;resize:none;line-height:1.7"></textarea></label>
-        <label class="field">الصف أو العمل<textarea id="f-class" maxlength="60" data-1p-ignore rows="1" style="min-height:0;height:46px;resize:none;line-height:1.7"></textarea></label>
+        
       </div>
       <div data-pane="msg"><label class="field">الرسالة<textarea id="f-msg" data-1p-ignore maxlength="220" placeholder="أبطالنا على الحدود أنتم فخرنا ودعاؤنا معكم كل صباح"></textarea></label></div>
       <div data-pane="draw" hidden>
@@ -888,7 +888,7 @@ document.getElementById("send").onclick=()=>{
   let role=(document.querySelector(".roles [aria-pressed=true]")||{}).dataset?.r||"طالبة";
   if(role==="أخرى"){const o=document.getElementById("f-other").value.trim();if(!o){document.getElementById("f-other").focus();return}role=o}
   const name=document.getElementById("f-name").value.trim();if(!name){document.getElementById("f-name").focus();return}
-  const cls=document.getElementById("f-class").value.trim();
+  const cls="";
   const m={id:++S.seq,name,cls,role,type:mode};
   if(mode==="msg"){const t=document.getElementById("f-msg").value.trim();if(!t){document.getElementById("f-msg").focus();return}m.text=t}
   if(mode==="card")m.text=ready[pick];
