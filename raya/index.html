@@ -70,6 +70,10 @@ label.f input:focus,label.f textarea:focus{outline:2px solid #009999;border-colo
 .tag{text-align:center;font:700 14px "Noto Kufi Arabic",Tahoma;color:#007575;margin:16px 0 6px}
 .ft{margin-top:18px;text-align:center;color:#5D6D70;font-size:12.5px;padding:10px 0 14px}
 .strip{height:12px;background:linear-gradient(90deg,#3d7eb9,#2891b1,#13a4a8,#0ba98d,#07a86c)}
+.mu{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:#007575;box-shadow:0 2px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;gap:3px;padding:0}
+.mu i{display:block;width:4px;height:6px;border-radius:2px;background:#fff}
+.mu.on i{animation:eq .9s ease-in-out infinite}.mu.on i:nth-child(2){animation-delay:.2s}.mu.on i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:6px}50%{height:20px}}
 @media print{body>*{display:none!important}}
 </style></head><body>
 <div class="bg" aria-hidden="true"><img id="bgi" alt=""><canvas id="live"></canvas></div>
@@ -99,6 +103,7 @@ label.f input:focus,label.f textarea:focus{outline:2px solid #009999;border-colo
 <div class="tag"><bdi dir="rtl">#يامال_العز</bdi></div>
 <div class="ft">الابتدائية السابعة والستون · الإدارة العامة للتعليم بمحافظة الطائف</div>
 </div><div class="strip"></div>
+<button class="mu" id="mu" type="button" aria-label="تشغيل النشيد" aria-pressed="false"><i></i><i></i><i></i></button>
 <div class="md" id="md" hidden><div><div id="mdb"></div><button id="mdx">إغلاق</button></div></div>
 <script>
 (function(){"use strict";
@@ -159,6 +164,12 @@ $("go").onclick=function(){if(busy)return;var er=$("er");er.textContent="";
   window.addEventListener("resize",size);size();var t0=performance.now();
   function f(now){var t=(now-t0)/1000;gl.uniform1f(U("t"),t);gl.uniform1f(U("zm"),1.06);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!reduce)requestAnimationFrame(f)}
   requestAnimationFrame(function(n){f(n);cv.classList.add("ready")})}})();
+(function(){var a=new Audio("/school67/f/files/raya-anthem.mp3"),b=$("mu"),stopped=false;a.loop=true;a.preload="auto";a.volume=.75;
+ function sync(){var p=!a.paused;b.classList.toggle("on",p);b.setAttribute("aria-pressed",p);b.setAttribute("aria-label",p?"إيقاف النشيد":"تشغيل النشيد")}
+ a.onplay=a.onpause=sync;b.onclick=function(){if(a.paused){stopped=false;a.play().catch(function(){})}else{stopped=true;a.pause()}};
+ a.play().catch(function(){});
+ function first(e){["pointerdown","keydown","touchstart"].forEach(function(t){document.removeEventListener(t,first,true)});if(e.target.closest&&e.target.closest("#mu"))return;if(!stopped&&a.paused)a.play().catch(function(){})}
+ ["pointerdown","keydown","touchstart"].forEach(function(t){document.addEventListener(t,first,true)})})();
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
 document.addEventListener("copy",function(e){if(!(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&"psu".indexOf(k)>-1)e.preventDefault()});
