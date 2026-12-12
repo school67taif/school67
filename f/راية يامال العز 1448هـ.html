@@ -615,21 +615,27 @@ button.out:hover,button.out:focus-visible{background:rgba(201,164,92,.08)}
         <button role="tab" aria-selected="false" data-t="draw">رسمة</button>
         <button role="tab" aria-selected="false" data-t="card">بطاقة جاهزة</button>
       </div>
-      <div class="roles" role="radiogroup" aria-label="الفئة">
-        <button type="button" data-r="طالب" aria-pressed="false">طالب</button>
+      <div class="roles" role="radiogroup" aria-label="الصفة">
+        <button type="button" data-r="مديرة" aria-pressed="false">مديرة</button>
+        <button type="button" data-r="وكيلة" aria-pressed="false">وكيلة</button>
+        <button type="button" data-r="معلمة" aria-pressed="false">معلمة</button>
+        <button type="button" data-r="مشرفة" aria-pressed="false">مشرفة</button>
         <button type="button" data-r="طالبة" aria-pressed="true">طالبة</button>
-        <button type="button" data-r="منسوبة" aria-pressed="false">من منسوبات المدرسة</button>
+        <button type="button" data-r="طالب" aria-pressed="false">طالب</button>
+        <button type="button" data-r="ولي أمر" aria-pressed="false">ولي أمر</button>
+        <button type="button" data-r="أخرى" aria-pressed="false">أخرى</button>
       </div>
+      <label class="field" id="f-other-w" hidden style="margin-bottom:18px">اكتب الصفة<textarea id="f-other" maxlength="40" data-1p-ignore rows="1" style="min-height:0;height:46px;resize:none;line-height:1.7"></textarea></label>
       <div class="row">
-        <label class="field">الاسم<input id="f-name" placeholder="الاسم الثلاثي"></label>
-        <label class="field">الصف أو العمل<input id="f-class"></label>
+        <label class="field">الاسم<textarea id="f-name" maxlength="60" placeholder="الاسم الثلاثي" data-1p-ignore rows="1" style="min-height:0;height:46px;resize:none;line-height:1.7"></textarea></label>
+        <label class="field">الصف أو العمل<textarea id="f-class" maxlength="60" data-1p-ignore rows="1" style="min-height:0;height:46px;resize:none;line-height:1.7"></textarea></label>
       </div>
-      <div data-pane="msg"><label class="field">الرسالة<textarea id="f-msg" maxlength="220" placeholder="أبطالنا على الحدود أنتم فخرنا ودعاؤنا معكم كل صباح"></textarea></label></div>
+      <div data-pane="msg"><label class="field">الرسالة<textarea id="f-msg" data-1p-ignore maxlength="220" placeholder="أبطالنا على الحدود أنتم فخرنا ودعاؤنا معكم كل صباح"></textarea></label></div>
       <div data-pane="draw" hidden>
         <div class="palette" id="palette"></div>
         <canvas id="cv" width="900" height="600"></canvas>
-        <div class="tools"><button class="link" id="undo">تراجع</button><button class="link" id="clear">مسح</button></div>
-        <label class="field" style="margin-top:14px">كلمة مع الرسمة<input id="f-cap" maxlength="80"></label>
+        <div class="tools"><button class="link" id="undo">تراجع</button><button class="link" id="clear">من جديد</button></div>
+        <label class="field" style="margin-top:14px">كلمة مع الرسمة<textarea id="f-cap" maxlength="80" data-1p-ignore rows="1" style="min-height:0;height:46px;resize:none;line-height:1.7"></textarea></label>
       </div>
       <div data-pane="card" hidden><div class="ready" id="cards"></div></div>
       <button class="btn btn-gold send" id="send">أرسل مشاركتك</button>
@@ -798,7 +804,7 @@ function medalSVG(num){return `<div class="medal-wrap"><div class="rays"></div>
 </svg></div>`}
 
 /* ---------- data ---------- */
-const N=60,KEY="yamal-raya-v1";
+const N=60,KEY="yamal-raya-v1";const MALE=r=>r==="طالب"||r==="ولي أمر"||!r;const WA="https://wa.me/966559752844?text=";
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const seed=[
  ["نورة","شكرًا لأنكم تسهرون لننام آمنين، ودعاؤنا يرافقكم في كل خطوة."],
@@ -817,7 +823,7 @@ let S=store.get(KEY,null);
 if(!S){S={order:[...Array(N).keys()].sort(()=>Math.random()-.5),approved:[],pending:[],seq:0};
 }
 const save=()=>store.set(KEY,S);
-const who=m=>[esc(m.name),m.role==="منسوبة"?"من منسوبات المدرسة":"",esc(m.cls||"")].filter(Boolean).join(" · ");
+const who=m=>[esc(m.name),(m.role&&m.role!=="طالب"&&m.role!=="طالبة")?esc(m.role):"",esc(m.cls||"")].filter(Boolean).join(" · ");
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const tilesEl=document.getElementById("tiles");
@@ -846,10 +852,10 @@ function render(fresh){
 function approve(id){const i=S.pending.findIndex(m=>m.id===id);if(i<0)return;const m=S.pending.splice(i,1)[0];S.approved.push(m);save();render(m.id);if(S.approved.length===N)celebrate()}
 
 tilesEl.addEventListener("click",e=>{const t=e.target.closest(".tile.on");if(!t)return;const k=+t.dataset.k,m=S.approved[k];
-  modal(`<span class="who">${m.role==="طالب"||!m.role?"حارس":"حارسة"} الراية رقم ${k+1}</span>${m.img?`<img src="${m.img}" alt="">`:""}${m.text?`<p class="quote">${esc(m.text)}</p>`:""}
+  modal(`<span class="who">${MALE(m.role)?"حارس":"حارسة"} الراية رقم ${k+1}</span>${m.img?`<img src="${m.img}" alt="">`:""}${m.text?`<p class="quote">${esc(m.text)}</p>`:""}
   <p class="who">${who(m)}</p><button class="btn btn-gold" onclick="closeModal()">إغلاق</button>`)});
 
-document.querySelectorAll(".roles button").forEach(b=>b.onclick=()=>document.querySelectorAll(".roles button").forEach(x=>x.setAttribute("aria-pressed",x===b)));
+document.querySelectorAll(".roles button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".roles button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("f-other-w").hidden=b.dataset.r!=="أخرى"});
 /* tabs */
 let mode="msg";
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{mode=b.dataset.t;
@@ -879,7 +885,8 @@ document.getElementById("clear").onclick=()=>{strokes=[];redraw()};redraw();
 
 /* submit */
 document.getElementById("send").onclick=()=>{
-  const role=(document.querySelector(".roles [aria-pressed=true]")||{}).dataset?.r||"طالب";
+  let role=(document.querySelector(".roles [aria-pressed=true]")||{}).dataset?.r||"طالبة";
+  if(role==="أخرى"){const o=document.getElementById("f-other").value.trim();if(!o){document.getElementById("f-other").focus();return}role=o}
   const name=document.getElementById("f-name").value.trim();if(!name){document.getElementById("f-name").focus();return}
   const cls=document.getElementById("f-class").value.trim();
   const m={id:++S.seq,name,cls,role,type:mode};
@@ -889,11 +896,15 @@ document.getElementById("send").onclick=()=>{
     m.img=s.toDataURL("image/jpeg",.75);m.text=document.getElementById("f-cap").value.trim();strokes=[];redraw()}
   S.pending.push(m);save();render();document.getElementById("f-msg").value="";
   const num=S.approved.length+S.pending.length;
+  const own=!document.documentElement.classList.contains("s67lock");
+  const txt="مشاركة في راية يامال العز\nالاسم: "+name+"\nالصفة: "+role+(cls?"\nالصف أو العمل: "+cls:"")+(m.type==="draw"?"\nرسمة"+(m.text?" مع كلمة: "+m.text:""):"\nالرسالة: "+(m.text||"").replace(/\n/g," "));
+  window.__ymShare=()=>{const go=()=>{location.href=WA+encodeURIComponent(txt+(m.img?"\nأرفق صورة الرسمة مع هذه الرسالة":""))};
+    if(m.img&&navigator.share){fetch(m.img).then(r=>r.blob()).then(b=>{const f=new File([b],"رسمة يامال العز.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:txt});go()}).catch(()=>{})}else go()};
   modal(`${medalSVG(num)}
     <span class="rank">وسام راية يامال العز</span>
-    <h3 class="gold-text">${role==="طالب"?"حارس":"حارسة"} الراية رقم ${num}</h3>
-    <p>شكرًا يا ${esc(name)}<br>وصلت رسالتك لأبطال الوطن<br>وستُكشف قطعتك من الراية بعد اعتمادها من المدرسة</p>
-    <button class="btn btn-gold" onclick="closeModal()">تم</button>`)};
+    <h3 class="gold-text">${MALE(role)?"حارس":"حارسة"} الراية رقم ${num}</h3>
+    ${own?`<p>شكرًا يا ${esc(name)}<br>سُجلت المشاركة وتُكشف قطعتها بعد الاعتماد</p><button class="btn btn-gold" onclick="closeModal()">تم</button>`
+    :`<p>شكرًا يا ${esc(name)}<br>بقيت خطوة واحدة لتصل مشاركتك إلى المدرسة<br>وتُكشف قطعتك من الراية بعد اعتمادها</p><button class="btn btn-gold" onclick="__ymShare()">أرسل مشاركتك إلى المدرسة</button><button class="link" style="display:block;margin:10px auto 0" onclick="closeModal()">إغلاق</button>`}`)};
 
 function celebrate(){modal(`<span class="who">الحمد لله</span><h3 class="gold-text">اكتملت راية يامال العز</h3>
   <p>شارك طلابنا وطالباتنا ومنسوبات المدرسة<br>بـ ${S.approved.length} رسالة وفاء لحُماة الوطن</p><p class="who">حفظ الله قيادتنا وجنودنا البواسل</p>
@@ -934,7 +945,7 @@ render();
     <h4>المرجع</h4><p>المادة الرابعة والثلاثون من النظام الأساسي للحكم: الدفاع عن العقيدة الإسلامية والمجتمع والوطن واجب على كل مواطن</p>
     <h4>أهداف المبادرة</h4><ol contenteditable="true"><li>تعزيز الانتماء الوطني والولاء لله ثم للمليك والوطن</li><li>غرس قيمة الوفاء والعرفان لحماة الوطن المرابطين على الحدود</li><li>تنمية مهارات التعبير الكتابي والفني لدى الطلاب والطالبات</li><li>توظيف التقنية في الأنشطة الوطنية بأسلوب تفاعلي آمن</li></ol>
     <h4>آلية التنفيذ</h4><ul contenteditable="true"><li>نشر رابط المنصة وباركودها في المدرسة والإذاعة المدرسية</li><li>مشاركة الطلاب والطالبات ومنسوبات المدرسة برسائل مكتوبة ورسومات وبطاقات جاهزة لحماة الوطن</li><li>مراجعة المشاركات واعتمادها قبل نشرها على حائط المبادرة ومنح كل مشارك وسام «حارس الراية»</li><li>متابعة اكتمال الراية وتكريم المشاركين بشهادات شكر</li></ul>
-    <h4>إحصاءات التنفيذ</h4><div class="kpis"><div><b>${n}</b><span>مشاركة معتمدة</span></div><div><b>${cnt(m=>m.role==="طالب"||!m.role)}</b><span>طالب</span></div><div><b>${cnt(m=>m.role==="طالبة")}</b><span>طالبة</span></div><div><b>${cnt(m=>m.role==="منسوبة")}</b><span>من المنسوبات</span></div>
+    <h4>إحصاءات التنفيذ</h4><div class="kpis"><div><b>${n}</b><span>مشاركة معتمدة</span></div><div><b>${cnt(m=>m.role==="طالب"||!m.role)}</b><span>طالب</span></div><div><b>${cnt(m=>m.role==="طالبة")}</b><span>طالبة</span></div><div><b>${cnt(m=>m.role&&m.role!=="طالب"&&m.role!=="طالبة")}</b><span>من المنسوبات وأولياء الأمور</span></div>
     <div><b>${cnt(m=>m.type==="msg")}</b><span>رسالة مكتوبة</span></div><div><b>${cnt(m=>m.type==="draw")}</b><span>رسمة</span></div><div><b>${cnt(m=>m.type==="card")}</b><span>بطاقة جاهزة</span></div><div><b>${pct}٪</b><span>اكتمال الراية</span></div></div>
     <h4>نماذج من المشاركات</h4><div class="samples">${samp}</div>
     <h4>نتائج استبانة الأثر (المتوسط من 5)</h4><div class="bars"><div class="r"><span><b>العبارة</b></span><b>قبلية</b><b>بعدية</b></div>${svRows}</div>
@@ -947,7 +958,7 @@ render();
     open("كتاب الراية",`<div class="page cover"><img src="${EMB}" alt="" style="width:130px"><p>الابتدائية السابعة والستون · الطائف</p><h1>كتاب راية يامال العز</h1><p>رسائل وفاء من مدرستنا إلى أبطال الوطن من منسوبي وزارة الدفاع وأسرهم</p><p style="color:#c9a45c">${a.length} رسالة · 1448هـ</p></div>
     <div class="page">${LH()}<h3 class="dtitle">رسائل راية يامال العز</h3><div class="bkgrid">${a.map((m,k)=>`<div class="bk">${m.img?`<img src="${m.img}" alt="">`:""}${m.text?esc(m.text):""}<small>${k+1} · ${who(m)}</small></div>`).join("")||"<p>لا توجد مشاركات معتمدة بعد</p>"}</div></div>`)}
   function certHTML(name,role){
-    const f=role==="طالب"||!role;
+    const f=MALE(role);
     return `<div class="page land cert"><div class="frm"><img src="${EMB}" alt="" style="width:clamp(44px,9vw,90px)"><div style="font-family:var(--f-head);color:#0b3d24;font-size:clamp(11px,2vw,15px)">الابتدائية السابعة والستون · الإدارة العامة للتعليم بمحافظة الطائف</div>
     <h2>شهادة شكر وتقدير</h2><p>تتقدم إدارة المدرسة بالشكر والتقدير إلى</p><div class="nm">${esc(name)}</div>
     <p>${f?"لمشاركته المتميزة":"لمشاركتها المتميزة"} في راية «يامال العز»<br>وفاءً لحُماة الوطن المرابطين على الحدود<br>سائلين الله ${f?"له":"لها"} دوام التوفيق والسداد</p>
@@ -1368,7 +1379,7 @@ section{padding-block:34px}
 .ready button[aria-pressed="true"]::before{background:#009999}
 #cv{background:#fff;border:1px solid #DDE5E5;border-radius:10px}
 .sw[aria-pressed="true"]{outline-color:#009999}
-.teacher{border:1px dashed #DDE5E5;border-radius:14px}
+.teacher{border:1px dashed #DDE5E5;border-radius:14px}html.s67lock .teacher{display:none}
 .teacher h3{color:#660033}.teacher h3 em{border-color:#DDE5E5;color:#5D6D70}
 .pend{border-top:1px solid #DDE5E5}
 .pend button{background:#007575;border-radius:8px}
