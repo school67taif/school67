@@ -168,8 +168,10 @@ $("go").onclick=function(){if(busy)return;var er=$("er");er.textContent="";
  function sync(){var p=!a.paused;b.classList.toggle("on",p);b.setAttribute("aria-pressed",p);b.setAttribute("aria-label",p?"إيقاف النشيد":"تشغيل النشيد")}
  a.onplay=a.onpause=sync;b.onclick=function(){if(a.paused){stopped=false;a.play().catch(function(){})}else{stopped=true;a.pause()}};
  a.play().catch(function(){});
- function first(e){["pointerdown","keydown","touchstart"].forEach(function(t){document.removeEventListener(t,first,true)});if(e.target.closest&&e.target.closest("#mu"))return;if(!stopped&&a.paused)a.play().catch(function(){})}
- ["pointerdown","keydown","touchstart"].forEach(function(t){document.addEventListener(t,first,true)})})();
+ var EV=["click","touchend","pointerup","keydown"];
+ function first(e){if(e.target&&e.target.closest&&e.target.closest("#mu"))return;if(stopped||!a.paused){if(!a.paused)EV.forEach(function(t){document.removeEventListener(t,first,true)});return}
+  var p=a.play();if(p&&p.then)p.then(function(){EV.forEach(function(t){document.removeEventListener(t,first,true)})}).catch(function(){})}
+ EV.forEach(function(t){document.addEventListener(t,first,true)})})();
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
 document.addEventListener("copy",function(e){if(!(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)))e.preventDefault()});
 document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&"psu".indexOf(k)>-1)e.preventDefault()});
