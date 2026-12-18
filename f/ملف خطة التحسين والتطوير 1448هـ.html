@@ -722,7 +722,7 @@ function fields(root){
   var t=0,f=0;[].slice.call(root.querySelectorAll?root.querySelectorAll("input,select,textarea"):[]).forEach(function(el){
     if(inD(el)||!vis(el)||el.disabled)return;var ty=(el.type||"").toLowerCase();
     if(ty==="checkbox"||ty==="radio")return;
-    if(el.closest(".tools,.toolbar,.filters,.search,.filter,nav,.rail"))return;
+    if(el.closest(".tools,.toolbar,.filters,.search,.filter,nav,.rail"))return;if(el.closest("form")&&!el.closest("form").querySelector("tbody tr"))return;var tr1=el.closest("tbody tr");if(tr1&&blankRow(tr1))return;
     t++;var v=el.tagName==="SELECT"?(el.value&&el.selectedIndex>0?el.value:(el.value&&el.options.length&&el.options[0].value?el.value:"")):el.value;
     if(norm(v))f++});
   return [t,f];
