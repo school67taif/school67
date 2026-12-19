@@ -1191,7 +1191,7 @@ Promise.all([cap('db'),cap('user')]).then(function(r){ var db=r[0], u=r[1]; if(!
     db.doc('private/signs').get().then(function(s){ if(s.exists){ var d=s.data(); if(d.psig&&d.stamp){ SIGNS={psig:d.psig,stamp:d.stamp}; renderSigs() } } }).catch(function(){});
   }) }).catch(function(){});
 
-$('#jsWarn').hidden=true;
+var jw=$('#jsWarn'); if(jw) jw.hidden=true;
 window.__sheet={_admin:function(db,signs){ ADMIN=true; DB=db; SIGNS=signs||null; enableAdmin() },_recs:function(r){ RECS=r; renderAdmin() },openRec:openRec,makeRecordPdf:makeRecordPdf,renderSheet:renderSheet,makePdf:makePdf,buildDocx:buildDocx};
 })();
 </script>
