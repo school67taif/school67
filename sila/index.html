@@ -55,6 +55,7 @@ main{max-width:430px;margin:0 auto;padding:26px 18px 30px}
 .cd table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;background:#fff}.cd th{background:#009999;color:#fff;padding:7px 4px}.cd td{border:1px solid #DDE5E5;padding:7px 4px;text-align:center}.cd td:first-child{font-weight:700}
 .rw{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:#FBF6EA;border:1px solid #C9A24B;border-radius:14px;padding:9px;margin-bottom:10px;color:#1B2A2D}.rw img,.rw i{flex:none;width:88px;height:88px;border-radius:9px;object-fit:cover;background:#E7DCC0}.rw i{display:grid;place-items:center;background:#660033;color:#F0D488;font:700 18px "Noto Kufi Arabic",Tahoma}.rw span{min-width:0;line-height:1.65}.rw small{color:#007575;font-size:13px;font-weight:600}.rw b{display:block;font:700 15.5px/1.7 "Noto Kufi Arabic",Tahoma;color:#660033}.rw em{display:block;font-style:normal;font-size:14px;color:#44555A}
 .qt{background:#FBF6EA;border-radius:14px;padding:18px;margin-bottom:12px;line-height:2;border-right:5px solid #D9B45B;white-space:pre-wrap;overflow-wrap:anywhere}.qt small{display:block;color:#5D6D70}
+.wr{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px;background:#D9B45B;color:#1B2A2D;font:700 17px "Noto Kufi Arabic",Tahoma}
 .em{text-align:center;color:#EAD9A8;padding:40px 10px;line-height:2}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
@@ -92,7 +93,7 @@ main{max-width:430px;margin:0 auto;padding:26px 18px 30px}
 <section id="v-follow" hidden><div class="hd"><div><h2>صلة</h2><p>متابعة رسالة سابقة</p></div><button data-back>رجوع</button></div><div class="pp"><div>
 <label for="fn">رقم المتابعة</label><input id="fn" inputmode="numeric" dir="ltr" style="text-align:center;font-weight:700;letter-spacing:1px" maxlength="20" placeholder="0000 0000 0000" autocomplete="off"><p class="er" id="fe" role="alert"></p><button class="b1" id="fg">اعرض الرد</button>
 <div id="fo"></div><div id="mine"></div></div></div></section>
-<section id="v-fam" hidden><div class="hd"><div><h2>صلة</h2><p>من رسائل أسرنا</p></div><button data-back>رجوع</button></div><div id="fl"></div></section>
+<section id="v-fam" hidden><div class="hd"><div><h2>صلة</h2><p>من رسائل أسرنا</p></div><button data-back>رجوع</button></div><div id="fl"></div><button class="wr" data-go="write" id="fw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19ZM13.500 6.500l4 4"/></svg>اكتب رسالتك</button></section>
 <section id="v-news" hidden><div class="hd"><div><h2>صلة</h2><p>أخبار المدرسة والإعلانات</p></div><button data-back>رجوع</button></div><div class="tabs" id="tb"></div><div id="ns"></div></section>
 <section id="v-item" hidden><div class="hd"><div><h2>صلة</h2><p>أخبار المدرسة والإعلانات</p></div><button data-back>رجوع</button></div><div id="it"></div></section>
 <div class="ft">الابتدائية السابعة والستون<br>الإدارة العامة للتعليم بمحافظة الطائف</div>
@@ -144,6 +145,7 @@ function find(num){$("fe").textContent="";$("fo").innerHTML='<div class="st">ج�
 $("fg").onclick=function(){var n=nums($("fn").value);if(n.length!==12){$("fe").textContent="رقم المتابعة 12 رقما";return}find(n)};
 function mine(){var L=LS();$("fo").innerHTML="";$("fe").textContent="";$("mine").innerHTML=L.length?"<label>رسائلك من هذا الجهاز</label>"+L.map(function(x){return '<div class="st">'+esc(TY[x.t])+' <small>'+hd(x.ts)+'</small><button class="b2" style="margin-top:8px" data-n="'+esc(x.f)+'">اعرض الرد</button></div>'}).join(""):""}
 $("mine").onclick=function(e){var b=e.target.closest("[data-n]");if(b){$("fn").value=fmt(b.dataset.n);find(b.dataset.n);$("v-follow").scrollIntoView({behavior:"smooth"})}};
+$("fw").addEventListener("click",function(){$("ty").children[0].click()});
 function fam(){$("fl").innerHTML='<div class="em">جاري التحميل</div>';signed("sila-th").then(function(a){$("fl").innerHTML=a.length?a.map(function(x){return '<div class="qt">'+esc(x.m)+'<small>'+hd(x.ts)+'</small></div>'}).join(""):'<div class="em">كونوا أول من يكتب لنا كلمة جميلة</div>'}).catch(function(){$("fl").innerHTML='<div class="em">تعذر الاتصال حاول مرة أخرى</div>'})}
 function all(){return XN.concat(NEWS).map(function(n,i){n._=i;return n}).sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||a._-b._})}
 function news(){var A=all(),C=["أخبار المدرسة","الغياب والحضور","الاختبارات","منصة مدرستي","الموهبة والمسابقات","الصحة والسلامة","سابقة"];
