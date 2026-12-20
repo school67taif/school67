@@ -6,8 +6,8 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function build(){
  if(document.getElementById("s67itlaa"))return;
  var d=document,sec=d.createElement("section");sec.id="s67itlaa";sec.dir="rtl";
- sec.style.cssText="max-width:1100px;margin:18px auto;padding:12px 14px;border:1px solid #DDE5E5;border-radius:14px;background:#fff;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#1B2A2D;break-inside:avoid";
- var h='<h2 style="font:700 15px/1.6 \'Noto Kufi Arabic\',Tahoma;color:#006C35;margin:0 0 8px">الاطلاع على الملف</h2><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center"><thead><tr>'+
+ sec.style.cssText="max-width:1100px;margin:18px auto;padding:12px 14px;border:1px solid #DDE5E5;border-radius:14px;background:#fff;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#1B2D24;break-inside:avoid";
+ var h='<h2 style="font:700 15px/1.6 \'Noto Kufi Arabic\',Tahoma;color:#660033;margin:0 0 8px">الاطلاع على الملف</h2><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center"><thead><tr>'+
  ['الصفة','الاسم','التوقيع بالاطلاع','التاريخ'].map(function(x){return '<th style="background:#006C35;color:#fff;padding:6px;border:1px solid #fff">'+x+'</th>'}).join("")+'</tr></thead><tbody>';
  R.forEach(function(r){h+='<tr><td style="border:1px solid #DDE5E5;padding:6px">'+r[1]+'</td><td style="border:1px solid #DDE5E5;padding:6px;font-weight:700">'+(r[2]||'<span style="color:#5D6D70">…………</span>')+'</td><td style="border:1px solid #DDE5E5;padding:4px;height:46px" id="s67it-'+r[0]+'"><span style="color:#5D6D70">…………</span></td><td style="border:1px solid #DDE5E5;padding:6px" id="s67itd-'+r[0]+'">…………</td></tr>'});
  h+='</tbody></table>';

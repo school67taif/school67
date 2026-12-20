@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#006C35;--dteal:#006C35;--steal:#E3F4E9;--maroon:#006C35;--gold:#C8A135;--ink:#1B2A2D;--muted:#5D6D70;--line:#DDE5E5;--s2:#F4F7F7;--good:#1D7F55;--warn:#9A7420;--bad:#B03F35}
+:root{--teal:#006C35;--dteal:#006C35;--steal:#E3F4E9;--maroon:#660033;--gold:#C8A135;--ink:#1B2D24;--muted:#5D6D70;--line:#DDE5E5;--s2:#F4F7F7;--good:#1D7F55;--warn:#9A7420;--bad:#B03F35}
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:hidden;background:#fff;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:15px;line-height:1.6}
 h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
@@ -23,7 +23,7 @@ a{color:var(--dteal)}
 .school span{font-family:"Noto Kufi Arabic";font-weight:700;color:var(--maroon);font-size:17px}
 .meta{text-align:center;color:var(--muted);font-size:13.5px}
 .meta b{color:var(--ink)}
-.foot{height:12px;background:linear-gradient(90deg,#006C35,#006C35,#19A05A,#C8A135,#E2C15A);margin-top:28px}
+.foot{height:12px;background:linear-gradient(90deg,#006C35,#2E8B57,#C8A135,#8A1F4D,#660033);margin-top:28px}
 .footnote{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 6px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
 .btn{border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;background:var(--dteal);color:#fff}
@@ -58,7 +58,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 .rail .cnt{margin-inline-start:auto;font-size:12px;opacity:.75}
 main{min-width:0}
 main h2{color:var(--maroon);font-size:20px;margin:6px 0 12px}
-.hero{background:linear-gradient(135deg,#006C35 0%,#4a1037 45%,#006C35 100%);color:#fff;border-radius:16px;padding:20px 20px 18px;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#660033 0%,#4a1037 45%,#006C35 100%);color:#fff;border-radius:16px;padding:20px 20px 18px;margin-bottom:14px}
 .hero h2{color:#fff;margin:0 0 2px;font-size:22px}
 .hero p{margin:0 0 12px;opacity:.85;font-size:13.5px}
 .search{position:relative}
@@ -149,7 +149,7 @@ body.nocopy,body.nocopy *{-webkit-user-select:none!important;user-select:none!im
 body.nocopy img,body.nocopy a{-webkit-user-drag:none}
 #wm{position:fixed;inset:0;pointer-events:none;z-index:15;display:none;overflow:hidden}
 body.nocopy #wm{display:block}
-#wm div{position:absolute;white-space:nowrap;text-align:center;line-height:1.7;transform:rotate(-28deg);color:rgba(0,108,53,.09);font-family:"Noto Kufi Arabic";font-size:20px;font-weight:700}
+#wm div{position:absolute;white-space:nowrap;text-align:center;line-height:1.7;transform:rotate(-28deg);color:rgba(102,0,51,.09);font-family:"Noto Kufi Arabic";font-size:20px;font-weight:700}
 @media print{body.nocopy *{display:none!important}}
 .vo{background:#F6EFDF;color:var(--warn);border-radius:20px;padding:1px 9px;font-size:12px;white-space:nowrap}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:9px 16px;font-size:14px;z-index:30;display:none}
@@ -164,15 +164,15 @@ body.nocopy #wm{display:block}
  .vm,.frm{grid-template-columns:1fr}
  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
 }
-#logoutFab{position:fixed;left:14px;bottom:14px;z-index:900;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:2px solid #fff;background:linear-gradient(135deg,#006C35,#0E9150);color:#fff;font:700 15px "Noto Kufi Arabic",Tahoma,sans-serif;box-shadow:0 6px 18px rgba(0,108,53,.35);cursor:pointer}#logoutFab:active{transform:scale(.96)}@media print{#logoutFab{display:none!important}}</style>
+#logoutFab{position:fixed;left:14px;bottom:14px;z-index:900;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:2px solid #fff;background:linear-gradient(135deg,#660033,#8a1f4d);color:#fff;font:700 15px "Noto Kufi Arabic",Tahoma,sans-serif;box-shadow:0 6px 18px rgba(102,0,51,.35);cursor:pointer}#logoutFab:active{transform:scale(.96)}@media print{#logoutFab{display:none!important}}</style>
 <style id="s67welcss">#s67wel{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(27,42,45,.35);padding:16px}
 #s67wel .bx{background:#fff;border:1px solid #DDE5E5;border-radius:16px;max-width:420px;width:100%;text-align:center;overflow:hidden;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif}
-#s67wel .hd{background:#006C35;color:#fff;padding:14px 12px;font:700 20px 'Noto Kufi Arabic',Tahoma,sans-serif}
-#s67wel .bd{padding:16px 16px 6px;color:#1B2A2D;line-height:1.9}
+#s67wel .hd{background:#660033;color:#fff;padding:14px 12px;font:700 20px 'Noto Kufi Arabic',Tahoma,sans-serif}
+#s67wel .bd{padding:16px 16px 6px;color:#1B2D24;line-height:1.9}
 #s67wel .nm{color:#006C35;font:700 18px 'Noto Kufi Arabic',Tahoma,sans-serif}
 #s67wel .rl{color:#5D6D70;font-size:14px}#s67wel .mx{color:#5D6D70;font-size:13px;margin-top:6px}
 #s67wel button{margin:10px 0 16px;background:#006C35;color:#fff;border:0;border-radius:10px;padding:9px 28px;font:inherit;font-size:15px;cursor:pointer}
-#s67wel .ft{height:8px;background:linear-gradient(90deg,#006C35,#006C35,#19A05A,#C8A135,#E2C15A)}</style><script id="s67digits">(function(){var d=document;function isCode(e){return e&&e.tagName==="INPUT"&&(e.type==="tel"||e.type==="password"||e.hasAttribute("data-1p-ignore")||/^(code|c|pin|pass|s67c)$/i.test(e.id||"")||e.getAttribute("inputmode")==="numeric")}
+#s67wel .ft{height:8px;background:linear-gradient(90deg,#006C35,#2E8B57,#C8A135,#8A1F4D,#660033)}</style><script id="s67digits">(function(){var d=document;function isCode(e){return e&&e.tagName==="INPUT"&&(e.type==="tel"||e.type==="password"||e.hasAttribute("data-1p-ignore")||/^(code|c|pin|pass|s67c)$/i.test(e.id||"")||e.getAttribute("inputmode")==="numeric")}
 function norm(v){return String(v||"").replace(/[\u0660-\u0669]/g,function(x){return x.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(x){return x.charCodeAt(0)-1776}).replace(/\D/g,"").slice(0,6)}
 function prep(e){if(!isCode(e)||e.__s67d)return;e.__s67d=1;e.removeAttribute("maxlength");e.setAttribute("autocomplete","off");e.addEventListener("input",function(){var n=norm(e.value);if(n!==e.value)e.value=n},true)}
 function scan(){[].slice.call(d.querySelectorAll("input")).forEach(prep)}

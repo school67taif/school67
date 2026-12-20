@@ -102,17 +102,17 @@ html.vo-view [contenteditable]{cursor:default}
 
   :root{
     color-scheme: light;
-    --bg:#F3FAFA;
+    --bg:#F3FAF6;
     --surface:#FFFFFF;
-    --surface-2:#E6F5F5;
-    --ink:#12302F;
+    --surface-2:#E6F5ED;
+    --ink:#123020;
     --ink-soft:#587473;
-    --line:#CBE6E5;
+    --line:#CBE6D8;
     --primary:#006C35;
-    --primary-2:#007A7A;
+    --primary-2:#007A3B;
     --primary-ink:#006C35;
-    --primary-tint:#D9F2F1;
-    --accent:#006C35;
+    --primary-tint:#D9F2E5;
+    --accent:#660033;
     --accent-2:#8A2A55;
     --accent-tint:#F3DDE8;
     --good:#2E9B6B;
@@ -124,22 +124,22 @@ html.vo-view [contenteditable]{cursor:default}
     --shadow: 0 1px 2px rgba(21,43,49,.08), 0 10px 26px -14px rgba(2,132,199,.30);
     --radius:14px;
     --blob-1:rgba(0,108,53,.24);
-    --blob-2:rgba(0,108,53,.14);
+    --blob-2:rgba(102,0,51,.14);
     --blob-3:rgba(0,108,53,.16);
-    --blob-4:rgba(0,108,53,.12);
+    --blob-4:rgba(102,0,51,.12);
   }
   @media not all{
     :root:not([data-theme="light"]){
-      --bg:#0C1A1A;
-      --surface:#132626;
-      --surface-2:#1A3131;
-      --ink:#E6F5F4;
+      --bg:#0C1A13;
+      --surface:#13261C;
+      --surface-2:#1A3125;
+      --ink:#E6F5ED;
       --ink-soft:#98B8B6;
-      --line:#264544;
-      --primary:#2CC7C4;
-      --primary-2:#66DAD7;
-      --primary-ink:#E0FAF9;
-      --primary-tint:#14403F;
+      --line:#264535;
+      --primary:#2CC777;
+      --primary-2:#66DA9E;
+      --primary-ink:#E0FAED;
+      --primary-tint:#144029;
       --accent:#E07AA6;
       --accent-2:#EFA3C2;
       --accent-tint:#3A1C2B;
@@ -157,16 +157,16 @@ html.vo-view [contenteditable]{cursor:default}
     }
   }
   :root[data-theme="dark"]{
-    --bg:#0C1A1A;
-    --surface:#132626;
-    --surface-2:#1A3131;
-    --ink:#E6F5F4;
+    --bg:#0C1A13;
+    --surface:#13261C;
+    --surface-2:#1A3125;
+    --ink:#E6F5ED;
     --ink-soft:#98B8B6;
-    --line:#264544;
-    --primary:#2CC7C4;
-    --primary-2:#66DAD7;
-    --primary-ink:#E0FAF9;
-    --primary-tint:#14403F;
+    --line:#264535;
+    --primary:#2CC777;
+    --primary-2:#66DA9E;
+    --primary-ink:#E0FAED;
+    --primary-tint:#144029;
     --accent:#E07AA6;
     --accent-2:#EFA3C2;
     --accent-tint:#3A1C2B;
@@ -420,12 +420,12 @@ html.vo-view [contenteditable]{cursor:default}
   #screenHeader{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:8px 12px 10px; margin-bottom:18px; box-shadow:var(--shadow); }
   body:not(.letterhead-official) #screenHeader{ display:none; }
   #screenHeader hr{ border:0; border-top:2px solid #000; margin:2px auto 0; max-width:900px; }
-  .topbar h1{ background:#006C35; color:#fff; padding:8px 26px; border-radius:6px; display:inline-block; }
+  .topbar h1{ background:#660033; color:#fff; padding:8px 26px; border-radius:6px; display:inline-block; }
   html[data-theme="dark"] .topbar h1{ background:#8A2A55; }
   table th{ background:#006C35; color:#fff; text-align:center; }
   table td{ text-align:center; }
   table td:nth-child(2){ text-align:right; }
-  .page-footer{ height:14px; margin:30px 0 0; border-radius:7px; background:linear-gradient(90deg,#3982B7,#13A3A7,#08A871); }
+  .page-footer{ height:14px; margin:30px 0 0; border-radius:7px; background:linear-gradient(90deg,#3982B7,#13A75B,#08A871); }
   @media print{ .page-footer, #screenHeader{ display:none !important; } body.letterhead-official .topbar h1{ display:none; } }
   #printLetterhead, #printFooter{ display:none; }
   .rep-table th{ background:#006C35; color:#fff; text-align:center; font-weight:700; }
@@ -435,35 +435,35 @@ html.vo-view [contenteditable]{cursor:default}
     body.letterhead-official #printLetterhead{ display:block; color:#000; margin-bottom:10px; }
     body.letterhead-official #printLetterhead .lh-side{ font-size:10.5px; line-height:1.7; text-align:center; font-weight:700; }
     body.letterhead-official #printLetterhead .lh-mid{ flex:1; text-align:center; padding-top:18px; }
-    body.letterhead-official #printLetterhead .lh-pill{ display:inline-block; background:#006C35; color:#fff; font-weight:800; font-size:15px; padding:7px 26px; border-radius:6px; }
-    body.letterhead-official #printFooter{ display:block; position:fixed; bottom:0; right:0; left:0; height:14px; background:linear-gradient(90deg,#3982B7,#13A3A7,#08A871); }
+    body.letterhead-official #printLetterhead .lh-pill{ display:inline-block; background:#660033; color:#fff; font-weight:800; font-size:15px; padding:7px 26px; border-radius:6px; }
+    body.letterhead-official #printFooter{ display:block; position:fixed; bottom:0; right:0; left:0; height:14px; background:linear-gradient(90deg,#3982B7,#13A75B,#08A871); }
     table th{ background:#006C35 !important; color:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     #printLetterhead .lh-pill, #printFooter{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
 </style>
 <style id="id67">
-:root,:root[data-theme="dark"]{color-scheme:light;--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F4F7F7;--ink:#1B2A2D;--ink-soft:#5D6D70;--line:#DDE5E5;--primary:#006C35;--primary-2:#006C35;--primary-ink:#006C35;--primary-tint:#E3F4E9;--accent:#006C35;--accent-tint:#F3DDE8;--shadow:none}
+:root,:root[data-theme="dark"]{color-scheme:light;--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F4F7F7;--ink:#1B2D24;--ink-soft:#5D6D70;--line:#DDE5E5;--primary:#006C35;--primary-2:#006C35;--primary-ink:#006C35;--primary-tint:#E3F4E9;--accent:#660033;--accent-tint:#F3DDE8;--shadow:none}
 html,body{overflow-x:hidden;background:#fff}
 body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:#fff}
 body::before{display:none!important}
 h1,h2,h3,.brand{font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
-h2,.card-head h3{color:#006C35}
+h2,.card-head h3{color:#660033}
 .card,.kpi,.btn{box-shadow:none!important}.card,.kpi{border-radius:14px}
 .btn.primary{background:#006C35;border-color:#006C35}
 .sidebar{width:232px;flex-basis:232px}
 .nav-btn.active{background:#006C35!important;color:#fff!important;box-shadow:none!important}
 table th{background:#006C35;color:#fff;font-weight:700}
 #screenHeader{display:none!important}
-.page-footer{height:12px;border-radius:0;background:linear-gradient(to right,#006C35,#006C35,#19A05A,#C8A135,#E2C15A)}
+.page-footer{height:12px;border-radius:0;background:linear-gradient(to right,#006C35,#2E8B57,#C8A135,#8A1F4D,#660033)}
 @media (max-width:760px){.sidebar{width:100%;flex-basis:auto}.nav-btn{border:1px solid #DDE5E5;border-radius:999px}}
 @media print{.hx67 .hx-title{-webkit-print-color-adjust:exact;print-color-adjust:exact}body.letterhead-official .hx67{display:none}}
 .hx67{max-width:1100px;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .hx67 .hx-lh{display:block;width:100%;max-width:1100px;height:auto}
-.hx67 .hx-title{width:100%;background:#006C35;color:#fff;border-radius:12px;outline:2px solid #006C35;outline-offset:3px;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:700;font-size:clamp(19px,3.4vw,28px);padding:12px 16px;margin-top:8px}
-.hx67 .hx-school{display:flex;align-items:center;gap:12px;width:min(560px,100%);font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:700;color:#1B2A2D;font-size:17px;margin-top:4px}
+.hx67 .hx-title{width:100%;background:linear-gradient(135deg,#660033 0%,#4a1037 50%,#006C35 100%);color:#fff;border-radius:12px;outline:2px solid #660033;outline-offset:3px;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:700;font-size:clamp(19px,3.4vw,28px);padding:12px 16px;margin-top:8px}
+.hx67 .hx-school{display:flex;align-items:center;gap:12px;width:min(560px,100%);font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-weight:700;color:#1B2D24;font-size:17px;margin-top:4px}
 .hx67 .hx-school::before,.hx67 .hx-school::after{content:"";flex:1;height:1px;background:#DDE5E5}
-.hx67 .hx-meta{color:#5D6D70;font-size:14px}.hx67 .hx-meta b{color:#1B2A2D}
-.hx-strip{height:12px;background:linear-gradient(to right,#006C35,#006C35,#19A05A,#C8A135,#E2C15A)}</style><style id="dynPrintStyle">@page{ size:A4 portrait; }</style>
+.hx67 .hx-meta{color:#5D6D70;font-size:14px}.hx67 .hx-meta b{color:#1B2D24}
+.hx-strip{height:12px;background:linear-gradient(to right,#006C35,#2E8B57,#C8A135,#8A1F4D,#660033)}</style><style id="dynPrintStyle">@page{ size:A4 portrait; }</style>
 </head>
 <body>
 
@@ -1054,10 +1054,10 @@ table th{background:#006C35;color:#fff;font-weight:700}
       <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;"><img id="approvalSig" alt="توقيع المديرة" style="height:62px;"><img id="approvalStamp" alt="ختم المدرسة" style="height:92px;"></div>
     </div>
     <style id="drv67-css">
-.drv67{direction:rtl;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1B2A2D;max-width:1180px;margin:26px auto 0;padding:0 16px;box-sizing:border-box}
+.drv67{direction:rtl;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1B2D24;max-width:1180px;margin:26px auto 0;padding:0 16px;box-sizing:border-box}
 .drv67 *{box-sizing:border-box}
 .drv67 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid #E3F4E9;padding-bottom:8px;margin-bottom:12px}
-.drv67 h2{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;color:#006C35;font-size:21px;margin:0;line-height:1.6}
+.drv67 h2{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;color:#660033;font-size:21px;margin:0;line-height:1.6}
 .drv67 .dm{color:#5D6D70;font-size:13.5px;line-height:1.8}
 .drv67 .root{display:inline-flex;align-items:center;gap:6px;background:#006C35;color:#fff;text-decoration:none;border-radius:10px;padding:6px 14px;font-weight:700;font-size:13.5px}
 .drv67 details{background:#fff;border:1px solid #DDE5E5;border-radius:14px;margin-bottom:10px;overflow:hidden}
@@ -1067,10 +1067,10 @@ table th{background:#006C35;color:#fff;font-weight:700}
 .drv67 details[open] summary:after{transform:rotate(135deg)}
 .drv67 summary .n{background:#E3F4E9;color:#006C35;border-radius:999px;padding:0 10px;font-size:12.5px;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
 .drv67 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:0 14px 14px}
-.drv67 a.it{display:flex;align-items:center;gap:10px;border:1px solid #DDE5E5;border-radius:12px;padding:9px 11px;text-decoration:none;color:#1B2A2D;background:#fff;min-height:52px}
+.drv67 a.it{display:flex;align-items:center;gap:10px;border:1px solid #DDE5E5;border-radius:12px;padding:9px 11px;text-decoration:none;color:#1B2D24;background:#fff;min-height:52px}
 .drv67 a.it:hover{border-color:#006C35;background:#F4F7F7}
 .drv67 a.it svg{width:22px;height:22px;flex:none;fill:none;stroke:#006C35;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.drv67 a.it.t-d svg{stroke:#C8A135}.drv67 a.it.t-p svg{stroke:#B03F35}.drv67 a.it.t-v svg{stroke:#006C35}
+.drv67 a.it.t-d svg{stroke:#C8A135}.drv67 a.it.t-p svg{stroke:#B03F35}.drv67 a.it.t-v svg{stroke:#660033}
 .drv67 a.it b{display:block;font-size:14px;font-weight:600;line-height:1.5}
 .drv67 a.it small{color:#5D6D70;font-size:12px}
 .drv67 a.fo{display:inline-flex;margin:0 14px 12px;color:#006C35;font-weight:700;font-size:13.5px;text-decoration:none}
@@ -1321,7 +1321,7 @@ table th{background:#006C35;color:#fff;font-weight:700}
     var canvas = document.getElementById(id);
     if(!canvas) return;
     var ctx = canvas.getContext("2d");
-    ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--ink") || "#152B31";
+    ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue("--ink") || "#153123";
     var drawing = false, hasInk = false, last = null;
     function pos(e){
       var rect = canvas.getBoundingClientRect();
@@ -2582,7 +2582,7 @@ table th{background:#006C35;color:#fff;font-weight:700}
     var h="<table class='xl'><thead><tr><th rowspan='2'>م</th><th rowspan='2'>اسم المعلمة</th>"+COMP.map(function(c){ return "<th colspan='3'>"+esc(c[1])+"</th>"; }).join("")+"</tr><tr>"+COMP.map(function(){ return COMPL.map(function(l){ return "<th>"+l+"</th>"; }).join(""); }).join("")+"</tr></thead><tbody>";
     var tot={}; 
     tch.forEach(function(t,i){ var cp=(planOf(t.id).comp)||{};
-      h+="<tr><td>"+(i+1)+"</td><td>"+esc(t.name)+"</td>"+COMP.map(function(c){ return COMPL.map(function(l){ var on=cp[c[0]]===l; if(on) tot[c[0]+l]=(tot[c[0]+l]||0)+1; return "<td data-comp='"+esc(t.id)+"|"+c[0]+"|"+l+"' style='cursor:pointer;text-align:center;"+(on?"background:var(--teal-100,#d9efee);font-weight:800;":"")+"'>"+(on?"✓":"")+"</td>"; }).join(""); }).join("")+"</tr>"; });
+      h+="<tr><td>"+(i+1)+"</td><td>"+esc(t.name)+"</td>"+COMP.map(function(c){ return COMPL.map(function(l){ var on=cp[c[0]]===l; if(on) tot[c[0]+l]=(tot[c[0]+l]||0)+1; return "<td data-comp='"+esc(t.id)+"|"+c[0]+"|"+l+"' style='cursor:pointer;text-align:center;"+(on?"background:var(--teal-100,#D9EFE4);font-weight:800;":"")+"'>"+(on?"✓":"")+"</td>"; }).join(""); }).join("")+"</tr>"; });
     h+="<tr style='font-weight:800;background:var(--surface-2);'><td colspan='2'>المجموع</td>"+COMP.map(function(c){ return COMPL.map(function(l){ return "<td style='text-align:center;'>"+(tot[c[0]+l]||0)+"</td>"; }).join(""); }).join("")+"</tr>";
     host.innerHTML="<div class='no-print' style='margin-bottom:8px;'><button class='btn ghost' id='compAllHigh' type='button'>تعبئة الخانات الفارغة: عالي للجميع</button></div>"+h+"</tbody></table>";
     document.getElementById("compAllHigh").onclick=function(){ compFillAll(tch,"عالي"); };
@@ -3398,7 +3398,7 @@ table th{background:#006C35;color:#fff;font-weight:700}
       "<label style='display:flex;gap:8px;align-items:center;margin:14px 0 6px;font-size:13px;'><input type='checkbox' id='sgOk'> أقرّ باطلاعي على نتيجة الزيارة</label>"+
       "<div style='font-size:12.5px;font-weight:700;margin-bottom:4px;'>توقيع المعلمة</div>"+
       "<canvas id='sgPad' width='400' height='140' style='width:100%;max-width:400px;height:140px;border:1px solid #9bb;border-radius:10px;background:#fff;touch-action:none;'></canvas>"+
-      "<div style='display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;'><button id='sgSend' style='flex:1;padding:12px;border:0;border-radius:10px;background:#0f6e68;color:#fff;font:inherit;font-weight:700;'>إرسال التوقيع للمديرة (واتساب)</button><button id='sgClr' style='padding:12px;border:1px solid #9bb;border-radius:10px;background:#fff;font:inherit;'>مسح</button></div>"+
+      "<div style='display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;'><button id='sgSend' style='flex:1;padding:12px;border:0;border-radius:10px;background:#0F6E3D;color:#fff;font:inherit;font-weight:700;'>إرسال التوقيع للمديرة (واتساب)</button><button id='sgClr' style='padding:12px;border:1px solid #9bb;border-radius:10px;background:#fff;font:inherit;'>مسح</button></div>"+
       "<div id='sgMsg' style='font-size:12px;color:#a33;margin-top:8px;'></div></div>";
     document.body.appendChild(ov);
     var cv=document.getElementById("sgPad"), cx=cv.getContext("2d"), strokes=[], cur=null; cx.lineWidth=2.4; cx.lineCap="round"; cx.lineJoin="round";
@@ -3572,7 +3572,7 @@ window.printVisitDoc=function(id){
   openVisitModal(id);
   var host=document.getElementById("printVisitHost"); if(!host){ host=document.createElement("div"); host.id="printVisitHost"; document.body.appendChild(host); }
   var v=state.visits.find(function(x){ return x.id===id; });
-  host.innerHTML="<div style='text-align:center;margin:6px 0 12px'><span style='display:inline-block;background:#006C35;color:#fff;font-weight:800;font-size:15px;padding:7px 26px;border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact'>استمارة الزيارة الصفية — "+esc(v?v.teacherName:"")+"</span></div>"+document.getElementById("modalBody").innerHTML;
+  host.innerHTML="<div style='text-align:center;margin:6px 0 12px'><span style='display:inline-block;background:#660033;color:#fff;font-weight:800;font-size:15px;padding:7px 26px;border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact'>استمارة الزيارة الصفية — "+esc(v?v.teacherName:"")+"</span></div>"+document.getElementById("modalBody").innerHTML;
   document.body.classList.add("printing-visit");
   var done=function(){ document.body.classList.remove("printing-visit"); window.removeEventListener("afterprint",done); };
   window.addEventListener("afterprint",done);
@@ -3698,8 +3698,8 @@ document.addEventListener("click", async function(e){ var b=e.target.closest&&e.
 })();
 </script>
 <div id="s67mail" style="text-align:center;color:#5D6D70;font:13px Tahoma,sans-serif;margin:6px auto 14px;direction:rtl">هاتف المدرسة <bdi dir="ltr">0559752844</bdi> · <bdi dir="ltr">30800@mkhg.moe.gov.sa</bdi> · الابتدائية السابعة والستون · الإدارة العامة للتعليم بمحافظة الطائف</div><script id="s67fresh">(function(){try{var u=location.href.split("#")[0];if(!/^https?:/.test(u)||sessionStorage.getItem("s67f:"+u))return;sessionStorage.setItem("s67f:"+u,"1");Promise.all([fetch(u,{method:"HEAD",cache:"force-cache"}),fetch(u,{method:"HEAD",cache:"reload"})]).then(function(r){var a=r[0].headers.get("etag")||r[0].headers.get("last-modified"),b=r[1].headers.get("etag")||r[1].headers.get("last-modified");if(a&&b&&a!==b)location.reload()}).catch(function(){})}catch(e){}})();</script><script id="s67guard">(function(){var H="0f2fa8a8f4c5aed3136af8e410b1f45bf7ac21db2a573eded66974c5d9a288a4",d=document,de=d.documentElement,L="s67lock";
-var st=d.createElement("style");st.textContent="html.s67lock body,html.s67lock body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}html.s67lock .s67hide{display:none!important}@media print{html.s67lock body>*{display:none!important}html.s67lock body:after{content:'الطباعة وحفظ PDF متاحان لمديرة المدرسة فقط';display:block;text-align:center;font:700 22px Tahoma,sans-serif;margin-top:35vh;color:#006C35}}#s67key{position:fixed;left:8px;bottom:8px;z-index:2147483646;border:1px solid #DDE5E5;background:#fff;border-radius:50%;width:32px;height:32px;font-size:15px;opacity:.6;cursor:pointer;padding:0}html:not(.s67lock) #s67key{display:none}#s67rl{position:fixed;left:8px;bottom:8px;z-index:2147483646;border:1px solid #DDE5E5;background:#fff;border-radius:50%;width:32px;height:32px;padding:0;font:0/0 Tahoma;opacity:.7;cursor:pointer;overflow:hidden}#s67rl:before{content:'🔒';font:15px/30px sans-serif;display:block;text-align:center}html.s67lock #s67rl{display:none}@media print{#s67rl,#s67key{display:none!important}}#s67dlg{position:fixed;inset:0;background:rgba(27,42,45,.45);z-index:2147483647;display:flex;align-items:center;justify-content:center}#s67dlg>div{background:#fff;border-radius:14px;padding:16px;width:min(320px,90vw);font-family:Tahoma,sans-serif;direction:rtl;text-align:center}#s67dlg input{width:100%;font-size:22px;letter-spacing:6px;text-align:center;direction:ltr;border:1px solid #DDE5E5;border-radius:10px;padding:8px;margin:10px 0;-webkit-user-select:text!important;user-select:text!important}#s67dlg button{border:0;border-radius:10px;padding:8px 16px;margin:2px;cursor:pointer;font:inherit}";
-st.textContent+="#s67wm{position:fixed;inset:0;pointer-events:none;z-index:2147483640;overflow:hidden;display:none}html.s67lock #s67wm{display:block}#s67wm div{position:absolute;white-space:nowrap;text-align:center;line-height:1.7;transform:rotate(-28deg);color:rgba(0,108,53,.11);font:700 20px 'Noto Kufi Arabic',Tahoma,sans-serif}@media print{#s67wm{display:none!important}}";(d.head||de).appendChild(st);
+var st=d.createElement("style");st.textContent="html.s67lock body,html.s67lock body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}html.s67lock .s67hide{display:none!important}@media print{html.s67lock body>*{display:none!important}html.s67lock body:after{content:'الطباعة وحفظ PDF متاحان لمديرة المدرسة فقط';display:block;text-align:center;font:700 22px Tahoma,sans-serif;margin-top:35vh;color:#660033}}#s67key{position:fixed;left:8px;bottom:8px;z-index:2147483646;border:1px solid #DDE5E5;background:#fff;border-radius:50%;width:32px;height:32px;font-size:15px;opacity:.6;cursor:pointer;padding:0}html:not(.s67lock) #s67key{display:none}#s67rl{position:fixed;left:8px;bottom:8px;z-index:2147483646;border:1px solid #DDE5E5;background:#fff;border-radius:50%;width:32px;height:32px;padding:0;font:0/0 Tahoma;opacity:.7;cursor:pointer;overflow:hidden}#s67rl:before{content:'🔒';font:15px/30px sans-serif;display:block;text-align:center}html.s67lock #s67rl{display:none}@media print{#s67rl,#s67key{display:none!important}}#s67dlg{position:fixed;inset:0;background:rgba(27,42,45,.45);z-index:2147483647;display:flex;align-items:center;justify-content:center}#s67dlg>div{background:#fff;border-radius:14px;padding:16px;width:min(320px,90vw);font-family:Tahoma,sans-serif;direction:rtl;text-align:center}#s67dlg input{width:100%;font-size:22px;letter-spacing:6px;text-align:center;direction:ltr;border:1px solid #DDE5E5;border-radius:10px;padding:8px;margin:10px 0;-webkit-user-select:text!important;user-select:text!important}#s67dlg button{border:0;border-radius:10px;padding:8px 16px;margin:2px;cursor:pointer;font:inherit}";
+st.textContent+="#s67wm{position:fixed;inset:0;pointer-events:none;z-index:2147483640;overflow:hidden;display:none}html.s67lock #s67wm{display:block}#s67wm div{position:absolute;white-space:nowrap;text-align:center;line-height:1.7;transform:rotate(-28deg);color:rgba(102,0,51,.11);font:700 20px 'Noto Kufi Arabic',Tahoma,sans-serif}@media print{#s67wm{display:none!important}}";(d.head||de).appendChild(st);
 var own=false;try{own=sessionStorage.getItem("s67own")==="1";var t=+localStorage.getItem("s67ownT")||0;if(!own&&t&&Date.now()-t<2592000000)own=true}catch(e){}
 function locked(){return de.classList.contains(L)}
 function unlock(){de.classList.remove(L);d.querySelectorAll(".s67hide").forEach(function(b){b.classList.remove("s67hide")});d.querySelectorAll("[data-s67ro]").forEach(function(x){var m=x.getAttribute("data-s67ro");if(m==="1")x.readOnly=false;else if(m==="2")x.disabled=false;else x.setAttribute("contenteditable","true");x.removeAttribute("data-s67ro")})}
@@ -3716,7 +3716,7 @@ var ow=window.open;window.open=function(){if(locked())return null;return ow&&ow.
 window.addEventListener("beforeprint",scan);
 try{new MutationObserver(later).observe(de,{childList:true,subtree:true})}catch(e){}
 function s67sys(c){var R=location.href.indexOf("/school67/")>-1?location.href.slice(0,location.href.indexOf("/school67/")+10):"https://school67taif.github.io/school67/";var u=function(x){return Uint8Array.from(atob(x),function(ch){return ch.charCodeAt(0)})};return fetch(R+"index.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/);var s=JSON.parse(m[1]);return crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]).then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",salt:u(s.salt),iterations:s.iter,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:u(s.owner.iv)},k,u(s.owner.ct))})}).then(function(){return true},function(){return false})}
-function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#006C35">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#B03F35;font-size:13px;min-height:18px"></div><button style="background:#006C35;color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
+function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#660033">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#B03F35;font-size:13px;min-height:18px"></div><button style="background:#006C35;color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
 function go(){var c=String(i.value).replace(/[٠-٩]/g,function(x){return "٠١٢٣٤٥٦٧٨٩".indexOf(x)}).replace(/\D/g,"");crypto.subtle.digest("SHA-256",new TextEncoder().encode("s67|"+c)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("");var ok=function(){try{sessionStorage.setItem("s67own","1");localStorage.setItem("s67ownT",String(Date.now()))}catch(e){}unlock();w.remove()};if(h===H)ok();else{w.querySelector("#s67err").textContent="جارٍ التحقق…";s67sys(c).then(function(r){if(r)ok();else w.querySelector("#s67err").textContent="الرمز غير صحيح"})}})}
 bs[0].onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
 function relock(){try{sessionStorage.removeItem("s67own");localStorage.removeItem("s67ownT")}catch(e){}location.reload()}
