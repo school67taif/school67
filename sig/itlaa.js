@@ -8,13 +8,13 @@ function build(){
  var d=document,sec=d.createElement("section");sec.id="s67itlaa";sec.dir="rtl";
  sec.style.cssText="max-width:1100px;margin:18px auto;padding:12px 14px;border:1px solid #DDE5E5;border-radius:14px;background:#fff;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#1B2A2D;break-inside:avoid";
  var h='<h2 style="font:700 15px/1.6 \'Noto Kufi Arabic\',Tahoma;color:#660033;margin:0 0 8px">الاطلاع على الملف</h2><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center"><thead><tr>'+
- ['الصفة','الاسم','التوقيع بالاطلاع','التاريخ'].map(function(x){return '<th style="background:#009999;color:#fff;padding:6px;border:1px solid #fff">'+x+'</th>'}).join("")+'</tr></thead><tbody>';
+ ['الصفة','الاسم','التوقيع بالاطلاع','التاريخ'].map(function(x){return '<th style="background:#0B6B47;color:#fff;padding:6px;border:1px solid #fff">'+x+'</th>'}).join("")+'</tr></thead><tbody>';
  R.forEach(function(r){h+='<tr><td style="border:1px solid #DDE5E5;padding:6px">'+r[1]+'</td><td style="border:1px solid #DDE5E5;padding:6px;font-weight:700">'+(r[2]||'<span style="color:#5D6D70">…………</span>')+'</td><td style="border:1px solid #DDE5E5;padding:4px;height:46px" id="s67it-'+r[0]+'"><span style="color:#5D6D70">…………</span></td><td style="border:1px solid #DDE5E5;padding:6px" id="s67itd-'+r[0]+'">…………</td></tr>'});
  h+='</tbody></table>';
  sec.innerHTML=h;
  var ps=d.querySelectorAll("section.pg"),ft=d.querySelector("footer"),mn=d.querySelector("main");
  if(ps.length){sec.style.margin="14px 0 0";ps[ps.length-1].appendChild(sec)}else if(ft&&ft.parentNode)ft.parentNode.insertBefore(sec,ft);else if(mn)mn.appendChild(sec);else d.body.appendChild(sec);
- try{fetch(API+"?id="+LID,{credentials:"omit",cache:"no-store"}).then(function(r){return r.json()}).then(function(o){if(!o||!o.ok)return;(o.members||[]).forEach(function(m){var c=d.getElementById("s67it-"+m.k),t=d.getElementById("s67itd-"+m.k);if(!c)return;if(m.img){c.innerHTML='<img src="'+m.img+'" alt="" style="height:40px;max-width:150px;object-fit:contain">';if(t)t.textContent=m.h||""}else{c.innerHTML='<a class="noprint" href="'+SIGN+'" style="color:#007575;font-weight:700;text-decoration:none">توقيع الاطلاع ←</a>'}})}).catch(function(){})}catch(e){}
+ try{fetch(API+"?id="+LID,{credentials:"omit",cache:"no-store"}).then(function(r){return r.json()}).then(function(o){if(!o||!o.ok)return;(o.members||[]).forEach(function(m){var c=d.getElementById("s67it-"+m.k),t=d.getElementById("s67itd-"+m.k);if(!c)return;if(m.img){c.innerHTML='<img src="'+m.img+'" alt="" style="height:40px;max-width:150px;object-fit:contain">';if(t)t.textContent=m.h||""}else{c.innerHTML='<a class="noprint" href="'+SIGN+'" style="color:#0B5A3A;font-weight:700;text-decoration:none">توقيع الاطلاع ←</a>'}})}).catch(function(){})}catch(e){}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(build,300)});else setTimeout(build,300);
 })();

@@ -36,27 +36,27 @@ body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1B2A2D;backgrou
 .ti button{border:0;padding:0;margin:0;background:#E7EEEE;box-shadow:inset 0 0 0 .5px #fff;font:600 10px Tahoma;color:#9aa9ab;cursor:pointer;transition:background .8s}
 .ti button.on{background:transparent;box-shadow:none;color:transparent}
 .ti button.new{animation:lit 2.2s ease}
-@keyframes lit{0%{background:#A8832B}100%{background:transparent}}
-.pr{display:flex;align-items:center;gap:10px;margin:10px 2px 2px;font:700 15px "Noto Kufi Arabic",Tahoma;color:#007575}
-.pr i{flex:1;height:8px;border-radius:8px;background:#DCF1F1;overflow:hidden;display:block}.pr i b{display:block;float:right;height:100%;background:#009999;width:0;transition:width .8s}
+@keyframes lit{0%{background:#B8963E}100%{background:transparent}}
+.pr{display:flex;align-items:center;gap:10px;margin:10px 2px 2px;font:700 15px "Noto Kufi Arabic",Tahoma;color:#0B5A3A}
+.pr i{flex:1;height:8px;border-radius:8px;background:#E4F1E8;overflow:hidden;display:block}.pr i b{display:block;float:right;height:100%;background:#0B6B47;width:0;transition:width .8s}
 .hint{text-align:center;color:#5D6D70;font-size:13.5px;line-height:1.9;margin:8px 0}
 h2{font:700 18px/1.6 "Noto Kufi Arabic",Tahoma;color:#660033;margin:18px 0 8px;text-align:center}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #DDE5E5;border-radius:12px;overflow:hidden;margin-bottom:12px}
 .seg button{border:0;background:#fff;padding:11px 4px;font:600 14px "Noto Kufi Arabic",Tahoma;color:#5D6D70;border-inline-start:1px solid #DDE5E5}
-.seg button:first-child{border:0}.seg button[aria-selected=true]{background:#009999;color:#fff}
+.seg button:first-child{border:0}.seg button[aria-selected=true]{background:#0B6B47;color:#fff}
 .ro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .ro button{flex:1 1 22%;border:1px solid #DDE5E5;background:#fff;border-radius:12px;padding:9px 6px;font:600 14px "Noto Kufi Arabic",Tahoma;color:#1B2A2D}
-.ro button[aria-pressed=true]{background:#009999;color:#fff;border-color:#009999}
+.ro button[aria-pressed=true]{background:#0B6B47;color:#fff;border-color:#0B6B47}
 label.f{display:block;color:#5D6D70;font-size:13px;margin-bottom:12px}
 label.f input,label.f textarea{display:block;width:100%;margin-top:5px;border:1px solid #DDE5E5;border-radius:10px;padding:10px 12px;font:400 16px/1.8 "IBM Plex Sans Arabic",Tahoma;color:#1B2A2D;background:#fff;-webkit-user-select:text;user-select:text}
 label.f textarea{min-height:110px;resize:vertical}
-label.f input:focus,label.f textarea:focus{outline:2px solid #009999;border-color:#009999}
-.pick{display:block;border:2px dashed #009999;border-radius:12px;padding:18px 10px;text-align:center;color:#007575;font:700 15px "Noto Kufi Arabic",Tahoma;background:#F4F7F7;margin-bottom:12px}
+label.f input:focus,label.f textarea:focus{outline:2px solid #0B6B47;border-color:#0B6B47}
+.pick{display:block;border:2px dashed #0B6B47;border-radius:12px;padding:18px 10px;text-align:center;color:#0B5A3A;font:700 15px "Noto Kufi Arabic",Tahoma;background:#F4F7F7;margin-bottom:12px}
 .pick input{display:none}.pick img{display:block;max-width:100%;max-height:260px;margin:10px auto 0;border-radius:8px}
 .rd{display:grid;gap:8px;margin-bottom:12px}
 .rd button{border:1px solid #DDE5E5;background:#fff;border-radius:12px;padding:10px 12px;font:500 15px/1.8 "IBM Plex Sans Arabic",Tahoma;color:#1B2A2D;text-align:right;white-space:pre-line}
-.rd button[aria-pressed=true]{background:#DCF1F1;border-color:#009999}
-.go{display:block;width:100%;border:0;border-radius:12px;background:#007575;color:#fff;font:700 17px "Noto Kufi Arabic",Tahoma;padding:13px}
+.rd button[aria-pressed=true]{background:#E4F1E8;border-color:#0B6B47}
+.go{display:block;width:100%;border:0;border-radius:12px;background:#0B5A3A;color:#fff;font:700 17px "Noto Kufi Arabic",Tahoma;padding:13px}
 .go[disabled]{opacity:.6}
 .er{color:#B03F35;font-size:14px;text-align:center;min-height:22px;margin:8px 0}
 .md{position:fixed;inset:0;background:rgba(27,42,45,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -65,12 +65,12 @@ label.f input:focus,label.f textarea:focus{outline:2px solid #009999;border-colo
 .md img{max-width:100%;border-radius:10px;border:1px solid #DDE5E5}
 .md h3{font:700 18px/1.7 "Noto Kufi Arabic",Tahoma;color:#660033;margin:8px 0 4px}
 .md p{margin:4px 0 10px;color:#5D6D70;line-height:1.9}
-.md button{border:0;border-radius:10px;background:#007575;color:#fff;font:700 15px "Noto Kufi Arabic",Tahoma;padding:9px 26px}
-.done{background:#DCF1F1;border:1px solid #009999;border-radius:12px;padding:14px;text-align:center;font:700 17px/1.9 "Noto Kufi Arabic",Tahoma;color:#007575;margin:12px 0}
-.tag{text-align:center;font:700 14px "Noto Kufi Arabic",Tahoma;color:#007575;margin:16px 0 6px}
+.md button{border:0;border-radius:10px;background:#0B5A3A;color:#fff;font:700 15px "Noto Kufi Arabic",Tahoma;padding:9px 26px}
+.done{background:#E4F1E8;border:1px solid #0B6B47;border-radius:12px;padding:14px;text-align:center;font:700 17px/1.9 "Noto Kufi Arabic",Tahoma;color:#0B5A3A;margin:12px 0}
+.tag{text-align:center;font:700 14px "Noto Kufi Arabic",Tahoma;color:#0B5A3A;margin:16px 0 6px}
 .ft{margin-top:18px;text-align:center;color:#5D6D70;font-size:12.5px;padding:10px 0 14px}
-.strip{height:12px;background:linear-gradient(90deg,#3d7eb9,#2891b1,#13a4a8,#0ba98d,#07a86c)}
-.mu{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:#007575;box-shadow:0 2px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;gap:3px;padding:0}
+.strip{height:12px;background:linear-gradient(90deg,#0F4A2A,#165D31,#1B7A46,#B8963E,#D9B45B)}
+.mu{position:fixed;z-index:40;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:#0B5A3A;box-shadow:0 2px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;gap:3px;padding:0}
 .mu i{display:block;width:4px;height:6px;border-radius:2px;background:#fff}
 .mu.on i{animation:eq .9s ease-in-out infinite}.mu.on i:nth-child(2){animation-delay:.2s}.mu.on i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:6px}50%{height:20px}}
@@ -131,7 +131,7 @@ function card(name,role,text){var W=360,H=480,c=document.createElement("canvas")
   x.fillStyle="#17443F";x.font='800 30px "Noto Kufi Arabic",Tahoma';x.fillText("يامال العز",W/2,74);x.fillStyle="#00913A";x.fillRect(W/2-50,90,100,4);
   x.fillStyle="#660033";x.font='700 15px "Noto Kufi Arabic",Tahoma';x.fillText("رسالة إلى بطل",W/2,124);
   x.fillStyle="#1B2A2D";var fs=22,ls;do{x.font='500 '+fs+'px "IBM Plex Sans Arabic",Tahoma';ls=wrap(x,text,W-70);fs-=2}while(ls.length*(fs+14)>230&&fs>12);var lh=fs+16,y=265-ls.length*lh/2+lh/2;ls.forEach(function(l){x.fillText(l,W/2,y);y+=lh});
-  x.fillStyle="#660033";x.font='700 17px "Noto Kufi Arabic",Tahoma';x.fillText(who,W/2,H-62,W-60);x.fillStyle="#007575";x.font='700 13px "Noto Kufi Arabic",Tahoma';x.fillText("الابتدائية السابعة والستون",W/2,H-36)}
+  x.fillStyle="#660033";x.font='700 17px "Noto Kufi Arabic",Tahoma';x.fillText(who,W/2,H-62,W-60);x.fillStyle="#0B5A3A";x.font='700 13px "Noto Kufi Arabic",Tahoma';x.fillText("الابتدائية السابعة والستون",W/2,H-36)}
  var q=.72,u=c.toDataURL("image/jpeg",q);while(u.length>40000&&q>.2){q-=.08;u=c.toDataURL("image/jpeg",q)}
  if(u.length>40000){var d=document.createElement("canvas");d.width=270;d.height=360;d.getContext("2d").drawImage(c,0,0,270,360);u=d.toDataURL("image/jpeg",.5)}
  return u}
