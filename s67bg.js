@@ -17,5 +17,5 @@ if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){run
 var q=null,mode="season";try{q=new URLSearchParams(location.search).get("s");if(q==="glass"||q==="season")localStorage.setItem("s67mode",q);if(/^(winter|autumn|spring|summer)$/.test(q||""))localStorage.setItem("s67mode","season");mode=localStorage.getItem("s67mode")||"season"}catch(e){}
 /*S67LINKMODE*/(function(){function fix(a){try{var h=a.getAttribute("href");if(!h||/^(#|javascript:|mailto:|tel:|data:|blob:)/i.test(h))return;var pre="",u=h;var m=/^(microsoft-edge:)(.*)$/i.exec(h);if(m){pre=m[1];u=m[2]}var x=new URL(u,location.href);if(x.origin!==location.origin&&x.hostname!=="school67taif.github.io")return;if(x.pathname.indexOf("/school67/")!==0)return;if(!/(\.html?$|\/$)/i.test(decodeURIComponent(x.pathname)))return;if(x.searchParams.get("s")===mode)return;x.searchParams.set("s",mode);a.setAttribute("href",pre+x.href)}catch(e){}}
 function on(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a)fix(a)}D.addEventListener("click",on,true);D.addEventListener("auxclick",on,true);D.addEventListener("contextmenu",on,true)})();
-try{var ks=D.createElement("script");ks.src="/school67/bg/ksa/ksa.js";(D.head||de).appendChild(ks)}catch(e){}
+try{var ks=D.createElement("script");ks.src="/school67/bg/ksa/ksa.js?v=7";(D.head||de).appendChild(ks)}catch(e){}
 })();
