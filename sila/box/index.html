@@ -95,4 +95,4 @@ $("ls").onclick=function(e){var b=e.target.closest("[data-a]");if(!b)return;var 
  var tx=b.textContent;b.disabled=true;b.textContent="جاري الحفظ";P.then(load).catch(function(x){b.disabled=false;b.textContent=tx;err("لم يتم الحفظ "+(x.message==="Failed to fetch"?"تأكدي من الاتصال":x.message==="full"?"اكتمل العدد ويلزم أرشفة القديم":x.message==="busy"?"حاولي مرة أخرى":x.message))})};
 $("pn").onclick=function(){if(!I.length){err("لا توجد رسائل للطباعة");return}$("pr").innerHTML='<h2>سجل رسائل صلة</h2><table><thead><tr><th>م</th><th>التاريخ</th><th>النوع</th><th>الاسم</th><th>الرسالة</th><th>الرد</th></tr></thead><tbody>'+I.slice().reverse().map(function(o,i){return "<tr><td>"+(i+1)+"</td><td>"+hd(o.ts)+"</td><td>"+esc(TY[o.t])+"</td><td>"+esc(o.n)+(o.s?"<br>"+esc(o.s):"")+"</td><td>"+esc(o.m)+"</td><td>"+esc(R[o.k]?R[o.k].m:"قيد الاطلاع")+"</td></tr>"}).join("")+"</tbody></table>";print()};
 })();
-</script><script src="/school67/bg/ksa/ksa.js?v=7"></script></body></html>
+</script><script src="/school67/bg/ksa/ksa.js?v=8"></script></body></html>
