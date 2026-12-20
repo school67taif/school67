@@ -23,10 +23,10 @@ body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1B2A2D;backgrou
 .lh,.w,.strip{position:relative;z-index:1}.lh{background:#fff}
 .w{max-width:720px;margin:0 auto 14px;padding:4px 12px 2px;background:rgba(255,255,255,.88);border-radius:18px;width:calc(100% - 20px)}
 .lh{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto}.hero{position:relative;z-index:1;height:36vh;min-height:210px;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 14px}.hero span{font:800 34px "Noto Kufi Arabic",Tahoma;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
-.tb{background:#660033;color:#fff;border-radius:12px;outline:2px solid #660033;outline-offset:3px;text-align:center;padding:12px 10px;margin:12px 4px 10px}
+.tb{background:#0F4A2A;color:#fff;border-radius:12px;outline:2px solid #0F4A2A;outline-offset:3px;text-align:center;padding:12px 10px;margin:12px 4px 10px}
 .tb h1{font:700 22px/1.5 "Noto Kufi Arabic",Tahoma;margin:0}
 .tb p{margin:4px 0 0;font-size:14px;line-height:1.8}
-.sch{display:flex;align-items:center;gap:12px;font:700 17px "Noto Kufi Arabic",Tahoma;color:#660033;margin:10px 0 4px}
+.sch{display:flex;align-items:center;gap:12px;font:700 17px "Noto Kufi Arabic",Tahoma;color:#0F4A2A;margin:10px 0 4px}
 .sch:before,.sch:after{content:"";flex:1;height:1px;background:#DDE5E5}
 .meta{text-align:center;color:#5D6D70;font-size:13px;margin:0 0 12px}.meta b{color:#1B2A2D}
 .box{border:1px solid #DDE5E5;border-radius:14px;padding:10px;background:#fff}
@@ -40,7 +40,7 @@ body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1B2A2D;backgrou
 .pr{display:flex;align-items:center;gap:10px;margin:10px 2px 2px;font:700 15px "Noto Kufi Arabic",Tahoma;color:#0B5A3A}
 .pr i{flex:1;height:8px;border-radius:8px;background:#E4F1E8;overflow:hidden;display:block}.pr i b{display:block;float:right;height:100%;background:#0B6B47;width:0;transition:width .8s}
 .hint{text-align:center;color:#5D6D70;font-size:13.5px;line-height:1.9;margin:8px 0}
-h2{font:700 18px/1.6 "Noto Kufi Arabic",Tahoma;color:#660033;margin:18px 0 8px;text-align:center}
+h2{font:700 18px/1.6 "Noto Kufi Arabic",Tahoma;color:#0F4A2A;margin:18px 0 8px;text-align:center}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #DDE5E5;border-radius:12px;overflow:hidden;margin-bottom:12px}
 .seg button{border:0;background:#fff;padding:11px 4px;font:600 14px "Noto Kufi Arabic",Tahoma;color:#5D6D70;border-inline-start:1px solid #DDE5E5}
 .seg button:first-child{border:0}.seg button[aria-selected=true]{background:#0B6B47;color:#fff}
@@ -63,7 +63,7 @@ label.f input:focus,label.f textarea:focus{outline:2px solid #0B6B47;border-colo
 .md[hidden]{display:none}
 .md>div{background:#fff;border-radius:16px;padding:16px;max-width:380px;width:100%;text-align:center;max-height:92vh;overflow:auto}
 .md img{max-width:100%;border-radius:10px;border:1px solid #DDE5E5}
-.md h3{font:700 18px/1.7 "Noto Kufi Arabic",Tahoma;color:#660033;margin:8px 0 4px}
+.md h3{font:700 18px/1.7 "Noto Kufi Arabic",Tahoma;color:#0F4A2A;margin:8px 0 4px}
 .md p{margin:4px 0 10px;color:#5D6D70;line-height:1.9}
 .md button{border:0;border-radius:10px;background:#0B5A3A;color:#fff;font:700 15px "Noto Kufi Arabic",Tahoma;padding:9px 26px}
 .done{background:#E4F1E8;border:1px solid #0B6B47;border-radius:12px;padding:14px;text-align:center;font:700 17px/1.9 "Noto Kufi Arabic",Tahoma;color:#0B5A3A;margin:12px 0}
@@ -129,9 +129,9 @@ function card(name,role,text){var W=360,H=480,c=document.createElement("canvas")
  if(photo){var s=Math.max(W/photo.width,H/photo.height),w=photo.width*s,h=photo.height*s;x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(photo,(W-w)/2,(H-h)/2,w,h);x.fillStyle="rgba(23,68,63,.88)";x.fillRect(0,H-46,W,46);x.fillStyle="#fff";x.font='700 17px "Noto Kufi Arabic",Tahoma';x.fillText(who,W/2,H-17,W-20)}
  else{x.fillStyle="#fff";x.fillRect(0,0,W,H);x.strokeStyle="#17443F";x.lineWidth=8;x.strokeRect(8,8,W-16,H-16);x.strokeStyle="#00913A";x.lineWidth=2;x.strokeRect(18,18,W-36,H-36);
   x.fillStyle="#17443F";x.font='800 30px "Noto Kufi Arabic",Tahoma';x.fillText("يامال العز",W/2,74);x.fillStyle="#00913A";x.fillRect(W/2-50,90,100,4);
-  x.fillStyle="#660033";x.font='700 15px "Noto Kufi Arabic",Tahoma';x.fillText("رسالة إلى بطل",W/2,124);
+  x.fillStyle="#0F4A2A";x.font='700 15px "Noto Kufi Arabic",Tahoma';x.fillText("رسالة إلى بطل",W/2,124);
   x.fillStyle="#1B2A2D";var fs=22,ls;do{x.font='500 '+fs+'px "IBM Plex Sans Arabic",Tahoma';ls=wrap(x,text,W-70);fs-=2}while(ls.length*(fs+14)>230&&fs>12);var lh=fs+16,y=265-ls.length*lh/2+lh/2;ls.forEach(function(l){x.fillText(l,W/2,y);y+=lh});
-  x.fillStyle="#660033";x.font='700 17px "Noto Kufi Arabic",Tahoma';x.fillText(who,W/2,H-62,W-60);x.fillStyle="#0B5A3A";x.font='700 13px "Noto Kufi Arabic",Tahoma';x.fillText("الابتدائية السابعة والستون",W/2,H-36)}
+  x.fillStyle="#0F4A2A";x.font='700 17px "Noto Kufi Arabic",Tahoma';x.fillText(who,W/2,H-62,W-60);x.fillStyle="#0B5A3A";x.font='700 13px "Noto Kufi Arabic",Tahoma';x.fillText("الابتدائية السابعة والستون",W/2,H-36)}
  var q=.72,u=c.toDataURL("image/jpeg",q);while(u.length>40000&&q>.2){q-=.08;u=c.toDataURL("image/jpeg",q)}
  if(u.length>40000){var d=document.createElement("canvas");d.width=270;d.height=360;d.getContext("2d").drawImage(c,0,0,270,360);u=d.toDataURL("image/jpeg",.5)}
  return u}
