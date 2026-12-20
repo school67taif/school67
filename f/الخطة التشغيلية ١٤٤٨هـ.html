@@ -1998,7 +1998,7 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else sca
 <script>
 (function(){
 var D=[
-["متوسط نتائج نافس","نتيجة",40,90,"%",100,40,"قياس","متوسط اجتياز الحد الأدنى للإتقان في بطاقتي نافس ٢٠٢٦ (٥ نتائج: ٥٦٫٧ · ٢٦٫٧ · ٣٦ · ٤١٫٢ · ٤٠). القياس القادم بعد نافس ٢٠٢٧."],
+["متوسط نتائج نافس","نتيجة",40,90,"%",100,40,"قياس","متوسط اجتياز الحد الأدنى للإتقان في بطاقتي نافس ٢٠٢٦ (٥ نتائج: ٥٦٫٧ · ٢٦٫٧ · ٣٦ · ٤١٫٢ · ٤٠). القياس القادم بعد نافس ٢٠٢٧ · قياس مرحلي: الاختبار القبلي نوافذ على نافس للصف السادس ٢٩ - ٦ - ١٤٤٨هـ (٣٥ طالبة) متوسط الدرجات ٤٢٫٣٪ (القراءة ٥٥٫٤٪ · الرياضيات ٣٠٫٥٪ · العلوم ٤١٫١٪)","بانتظار قياس نافس ٢٠٢٧"],
 ["نسبة الطالبات المتفوقات","نتيجة",30,50,"%",100,44,"قياس","من تحليل نتائج الاختبار الفتري الأول ١٤٤٨هـ (لغتي، ٣ شعب): ٣٩ ممتازة من ٨٩ طالبة (٤٣٫٨٪) — قياس جزئي لمادة واحدة، ويكتمل بكشف الدرجات الفصلي لكل المواد."],
 ["نسبة الرضا عن البيئة المدرسية","نتيجة",70,90,"%",100,97,"قياس","من استبانة رضا المستفيدين الفصل الأول ١٤٤٨هـ (١٢٧ استجابة: ٨٣ ولي أمر و٤٤ طالبة) على عبارات المرافق الأربع (الصيانة · التجهيزات · الاستخدام · الأمن والسلامة): راضٍ أو راضٍ تماماً ٤٩٣ من ٥٠٨ إجابة (٩٧٫٠٪). كان ٨٨٪ من استبانة الطالبات (٦٢ استجابة) بمقياس موافق؛ المقياسان مختلفان."],
 ["عدد المشكلات السلوكية","نتيجة",10,2," حالات/شهر",12,0,"قياس","صفر حالات مسجَّلة حسب إفادة المديرة. يُعزَّز بسجل الإرشاد الطلابي الشهري."],
@@ -2021,15 +2021,15 @@ D.forEach(function(d,i){
  +'<div style="font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.7">'+(d[7]?'<b style="color:'+(d[7]=='تقدير'?'#8A6200':'var(--teal)')+'">'+d[7]+':</b> ':'<b style="color:#9A4B00">بانتظار القياس:</b> ')+d[8]+'</div>';
  g.appendChild(c);});
 function calc(){
- var cards=g.children,meas=0,sum=0;
+ var cards=g.children,meas=0,sum=0,prn=0;
  for(var i=0;i<D.length;i++){
   var d=D[i],c=cards[i],v=c.querySelector('input').value,p=c.querySelector('.bl-p'),bar=c.querySelector('.bl-cur');
   if(v===''||isNaN(+v)){bar.style.width='0';p.className='bl-p';p.textContent='بانتظار القياس';continue;}
   var x=+v;bar.style.width=Math.max(0,Math.min(100,x/d[5]*100))+'%';
-  var pr=(x-d[2])/(d[3]-d[2]);pr=Math.max(0,Math.min(1,pr));meas++;sum+=pr;
+  if(d[9]&&x===d[2]){p.className='bl-p mid';p.textContent=d[9];meas++;continue;}var pr=(x-d[2])/(d[3]-d[2]);pr=Math.max(0,Math.min(1,pr));meas++;prn++;sum+=pr;
   p.textContent='تقدّم '+Math.round(pr*100)+'٪';p.className='bl-p '+(pr>=1?'ok':pr>=.5?'mid':'low');
  }
- document.getElementById('blKpis').innerHTML='<div class="bl-k"><b>'+D.length+'</b><span>مؤشراً بخط أساس</span></div><div class="bl-k"><b>'+D.filter(function(d){return d[1]=='نتيجة'}).length+' / '+D.filter(function(d){return d[1]=='تنفيذ'}).length+'</b><span>نتيجة / تنفيذ</span></div><div class="bl-k"><b>'+meas+' / '+D.length+'</b><span>مؤشرات لها قيمة حالية (قياس/تقدير)</span></div><div class="bl-k"><b>'+(meas?Math.round(sum/meas*100)+'٪':'لم يُرصد بعد')+'</b><span>متوسط التقدّم نحو المستهدف</span></div>';
+ document.getElementById('blKpis').innerHTML='<div class="bl-k"><b>'+D.length+'</b><span>مؤشراً بخط أساس</span></div><div class="bl-k"><b>'+D.filter(function(d){return d[1]=='نتيجة'}).length+' / '+D.filter(function(d){return d[1]=='تنفيذ'}).length+'</b><span>نتيجة / تنفيذ</span></div><div class="bl-k"><b>'+meas+' / '+D.length+'</b><span>مؤشرات لها قيمة حالية (قياس/تقدير)</span></div><div class="bl-k"><b>'+(prn?Math.round(sum/prn*100)+'٪':'لم يُرصد بعد')+'</b><span>متوسط التقدّم نحو المستهدف</span></div>';
 }
 g.addEventListener('input',calc);calc();
 })();
