@@ -31,4 +31,4 @@ function loop(ts){raf=W.requestAnimationFrame(loop);if(ts-last<33)return;last=ts
 function run(){W.cancelAnimationFrame(raf);if(RM||D.hidden){draw();return}raf=W.requestAnimationFrame(loop)}
 im.onload=function(){ok=true;size();run()};im.src="/school67/bg/ksa/flag.svg";
 size();draw();var rt=0;W.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();draw()},120)});D.addEventListener("visibilitychange",run)}
-if(D.body)go();else D.addEventListener("DOMContentLoaded",go)})();
+})();
