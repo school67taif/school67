@@ -22,7 +22,8 @@ for seg in parts[1:]:
     meta=html.unescape(re.sub(r'<[^>]+>',' ',m.group(1))).translate(tr)
     d=re.search(r'(\d{1,2})\s*/\s*(\d{1,2})\s*/\s*1448',meta)
     if not d: continue
-    own=re.search(r'👤\s*(.*?)(?:📎|$)',html.unescape(re.sub(r'<[^>]+>','\x01',m.group(1))).replace('\n',' '))
+    mm=re.sub(r'<span class="target-pill">.*?</span>','',m.group(1),flags=re.S)
+    own=re.search(r'👤\s*(.*?)(?:📎|$)',html.unescape(re.sub(r'<[^>]+>','\x01',mm)).replace('\n',' '))
     owner=re.sub(r'\x01+',' ',own.group(1)).strip()[:60] if own else ''
     body=seg[:seg.find('<div class="prog-top">')] if '<div class="prog-top">' in seg else seg
     ev=any(re.search(r'value="[^"]+"',x) for x in re.findall(r'<input[^>]*class="evidence-input[^>]*>',body))
