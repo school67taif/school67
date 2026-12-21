@@ -24,6 +24,8 @@ jobs:
           git add -A '*.html' || true
           python3 .github/scripts/build_links.py || true
           python3 .github/scripts/autofix.py || true
+          python3 .github/scripts/progs.py || true
+          git add d/s67progs.js || true
           git add f/links.json || true
           git add -A f || true
           git diff --cached --quiet || git commit -m "تحديث الملفات والروابط تلقائياً"
