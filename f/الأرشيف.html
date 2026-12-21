@@ -46,6 +46,8 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else sca
 
 <section><h2>حالة الأرشيف الآن</h2><div id="now" class="now"></div><div class="kpis" id="kpis"></div></section>
 
+<section><h2>ملخص الأرشيف حسب النوع</h2><div class="tw"><table id="sm"><thead><tr><th>م</th><th>نوع الأرشيف</th><th>عدد الملفات</th><th>فعّال</th><th>مؤرشف</th><th>مستمر ودائم</th><th>مكان الحفظ الرئيسي</th><th>نوع الحفظ</th></tr></thead><tbody></tbody></table></div></section>
+
 <section><h2>ملفات المدرسة ومدد حفظها</h2>
 <div class="tools noprint"><input id="q" type="search" placeholder="ابحثي باسم الملف أو المجال" aria-label="بحث في الملفات"><div class="chips" id="chips"></div></div>
 <div class="tw"><table id="tb"><thead><tr><th>م</th><th>الملف</th><th>المجال ورمز النموذج</th><th>مكان الحفظ</th><th>مدة الحفظ</th><th>يؤرشف</th><th>يُحفظ حتى</th><th>الحالة</th></tr></thead><tbody></tbody></table></div>
@@ -87,6 +89,11 @@ function render(){var q=(D.getElementById("q").value||"").trim().toLowerCase(),h
 var cnt={a:0,r:0,e:0,p:0,x:0};DATA.forEach(function(f){cnt[status(f)[0]]++});
 var site=DATA.length-cnt.x;
 D.getElementById("kpis").innerHTML=[[site,"ملفًا وسجلًا"],[cnt.a,"فعّال هذا العام"],[cnt.r,"مؤرشف"],[cnt.e,"انتهت مدة حفظه"],[cnt.p,"مستمر ودائم"]].map(function(k){return '<div class=kpi><b>'+k[0]+"</b><span>"+k[1]+"</span></div>"}).join("");
+var KIND=[["المالي والتشغيلي",/ميزاني|المالي|الصندوق|المقصف|مشتريات|سند |العهد|الفواتير/],["الأمن والسلامة",/السلامة|الإخلاء|الطوارئ|الصيانة|المرافق|الطفايات/],["البرامج والأنشطة",/مبادر|برنامج|النشاط|التطوع|الشراكة|فعالي|الإذاعة|تحدي|الموهوب|راية|بروشور|التكريم|التحفيز/],["شؤون الطلاب",/الطالبات|الطلاب|الغياب|القبول|السلوك|الانضباط|التوجيه|الاختبارات|نافس|التحصيل|الصحي|الحالات|الدرجات|المواظبة/]];
+function kind(f){for(var i=0;i<KIND.length;i++){if(KIND[i][1].test(f.t+" "+(f.dom||"")))return KIND[i][0]}return "الإداري"}
+(function(){var G={},O=["الإداري","شؤون الطلاب","البرامج والأنشطة","المالي والتشغيلي","الأمن والسلامة"];DATA.forEach(function(f){if(f.ext)return;var k=kind(f),g=G[k]=G[k]||{n:0,a:0,r:0,p:0,pl:{}};g.n++;var st=status(f)[0];if(st==="a")g.a++;else if(st==="p")g.p++;else g.r++;var p=f.place||"";if(p)g.pl[p]=(g.pl[p]||0)+1});
+var h="",i=0,T0={n:0,a:0,r:0,p:0};O.forEach(function(k){var g=G[k];if(!g)return;i++;var top=Object.keys(g.pl).sort(function(x,y){return g.pl[y]-g.pl[x]})[0]||"—";T0.n+=g.n;T0.a+=g.a;T0.r+=g.r;T0.p+=g.p;h+="<tr><td class=c>"+i+"</td><td class=nm><b>"+k+"</b></td><td class=c>"+g.n+"</td><td class=c>"+g.a+"</td><td class=c>"+g.r+"</td><td class=c>"+g.p+"</td><td class=c>"+esc(top)+"</td><td class=c>إلكتروني</td></tr>"});
+h+="<tr><td class=c colspan=2><b>المجموع</b></td><td class=c><b>"+T0.n+"</b></td><td class=c><b>"+T0.a+"</b></td><td class=c><b>"+T0.r+"</b></td><td class=c><b>"+T0.p+"</b></td><td class=c colspan=2>الموقع ودرايف المدرسة</td></tr>";D.querySelector("#sm tbody").innerHTML=h})();
 var nx=CAL[1],off=nx[4]?"":" (موعد تقديري يُحدَّث عند صدور التقويم الدراسي الرسمي)";
 D.getElementById("now").innerHTML=NOW<2?("العام الدراسي الجاري <b>1448هـ</b> لم ينتهِ بعد، فكل الملفات فعّالة ولا يوجد ما يؤرشف الآن. تُؤرشف ملفات 1448هـ مع بداية العام الدراسي <b>1449هـ</b> في <b>"+nx[3]+"هـ</b>"+off+"، ثم تُحفظ كلٌّ بحسب مدته في الجدول."):("العام الدراسي الجاري <b>"+CURY+"هـ</b>. أُرشفت ملفات الأعوام السابقة، وحالة كل ملف في الجدول.");
 var lg="";if(NOW<2)lg='<tr><td colspan=5 class=c>لم تُجرَ أي أرشفة بعد — العام الدراسي 1448هـ ما زال جاريًا</td></tr>';else{var na=DATA.filter(function(f){return !f.ext&&f.keep>=0}).length;lg="<tr><td class=c>1448هـ</td><td class=c>"+nx[3]+"هـ</td><td class=c>"+na+"</td><td class=c>نهاية العام 1452هـ</td><td class=c><span class='st r'>مؤرشف</span></td></tr>"}
