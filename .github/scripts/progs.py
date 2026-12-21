@@ -32,8 +32,22 @@ for seg in parts[1:]:
         if len(n)>=12 and n in ev_text: ev=True
     stm=re.search(r'الحالة:\s*(?:<b>)?\s*([^<]{0,40})',body);st=stm.group(1) if stm else ''
     out.append({'n':name,'d':int(d.group(1)),'m':int(d.group(2)),'o':owner,'ev':ev,'st':'defer' if ('مؤجل' in st or '⏳' in st) else ('done' if '✅' in st else '')})
+imp=[]
+try:
+    ip=R+'/f/ملف خطة التحسين والتطوير 1448هـ.html';x=open(ip,encoding='utf8').read()
+    k='<script type="application/json" id="data">';j=x.find(k)+len(k);D=json.loads(x[j:x.find('</script>',j)])
+    def walk(o):
+        if isinstance(o,dict):
+            if isinstance(o.get('steps'),list) and o['steps'] and isinstance(o['steps'][0],dict) and 'st' in o['steps'][0]: yield o
+            for v in o.values(): yield from walk(v)
+        elif isinstance(o,list):
+            for v in o: yield from walk(v)
+    for it in walk(D):
+        for q in it['steps']:
+            imp.append({'c':it.get('c',''),'t':q.get('t',''),'st':q.get('st',''),'p':q.get('p',''),'r':(it.get('f') or {}).get('resp','')})
+except Exception as e: print('imp',e)
 os.makedirs(R+'/d',exist_ok=True)
-new='window.S67PROGS='+json.dumps(out,ensure_ascii=False)+';'
+new='window.S67PROGS='+json.dumps(out,ensure_ascii=False)+';window.S67IMP='+json.dumps(imp,ensure_ascii=False)+';'
 p=R+'/d/s67progs.js';old=open(p,encoding='utf8').read() if os.path.exists(p) else ''
 if new!=old: open(p,'w',encoding='utf8').write(new)
 print(len(out),'no evidence:',[o['n'][:28] for o in out if not o['ev']])
