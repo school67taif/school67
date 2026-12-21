@@ -1471,7 +1471,7 @@ function build(){
     if(F[0]){num+=F[1];den+=F[0]}
     if(C[0]){num+=C[1];den+=C[0]}
     var sTot=ST[0]+ST[1]+ST[2];if(sTot){num+=ST[0]+ST[1]*0.5;den+=sTot}
-    var pct=den?Math.round(num/den*100):null;
+    var pct=den?Math.round(num/den*100):(R?100:null);
     var secs=S.map(function(s,i){
       var sc=scope(s),r=0,f=[0,0],ch=[0,0],st=[0,0,0];
       sc.forEach(function(el){r+=items(el);var a=fields(el);f[0]+=a[0];f[1]+=a[1];var b=checks(el);ch[0]+=b[0];ch[1]+=b[1];var c=status(el);st[0]+=c[0];st[1]+=c[1];st[2]+=c[2]});
@@ -1505,7 +1505,7 @@ function build(){
        :'<div class="d67e">'+(pct===null?"يُحسب من اكتمال أقسام السجل وحالة بنوده وحقوله المعبّأة.":"")+'</div>')+
       '<div class="d67lg" style="margin-top:8px"><span style="--c:#C8A135">الشواهد والمرفقات: <b>'+E+'</b></span>'+(C[0]?'<span style="--c:#10653B">بنود التحقق: <b>'+C[1]+' / '+C[0]+'</b></span>':'')+'</div></div></div></div>'+
     '<div class="d67p"><h3>الأقسام ('+secs.length+')</h3><div class="d67sl">'+(secs.length?secs.map(function(x){var w=x.p===null?x.r/mxr*100:x.p;return '<div class="d67r"><span class="t" title="'+x.t.replace(/"/g,"&quot;")+'">'+x.t.replace(/</g,"&lt;")+'</span><div class="d67bar"><i class="'+(x.p===null?"lt":"")+'" style="width:'+w+'%"></i></div><span class="v">'+(x.p===null?x.r+(useDB?"":" عنصر"):x.p+"%")+'</span></div>'}).join("")+'':'<div class="d67e">لا توجد أقسام فرعية.</div>')+'</div>'+
-    '<div class="d67e" style="margin-top:4px;font-size:12px">الشريط الغامق نسبة الإنجاز من الحقول المعبأة والبنود المنجزة والفاتح حجم المحتوى</div></div></div>'+
+    '<div class="d67e" style="margin-top:4px;font-size:12px">الشريط الغامق نسبة اكتمال القسم والفاتح قسم فيه محتوى وحقوله تعبأ عند الاستخدام</div></div></div>'+
     '<div class="d67ft"><span>آخر احتساب: '+new Date().toLocaleString("ar-SA-u-ca-islamic-umalqura-nu-latn",{hour:"2-digit",minute:"2-digit",day:"numeric",month:"long"})+'</span><span>الابتدائية السابعة والستون · 1448هـ</span></div></div>';
     box.innerHTML=html;
     box.querySelector(".d67tg").onclick=function(){box.classList.toggle("d67x");try{localStorage.setItem(KEY,box.classList.contains("d67x")?"1":"")}catch(e){}last="";build()};
