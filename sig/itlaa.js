@@ -3,6 +3,10 @@ var API="https://script.google.com/macros/s/AKfycby7qz3waZtePIuJiUbslimSem7cKZDK
 var SIGN="/school67/f/%D9%85%D9%86%D8%B5%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D9%82%D9%8A%D8%B9%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%84%D9%84%D9%85%D9%86%D8%B3%D9%88%D8%A8%D8%A7%D8%AA.html?k="+LID;
 var R=[["m01","المشرفة التربوية","عائشه العمري"],["m02","فريق التقويم الخارجي",""]];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function vis(){try{if(window.__s67owner===true)return true;if(sessionStorage.getItem("s67own")==="1")return true;var t=+localStorage.getItem("s67ownT")||0;if(t&&Date.now()-t<2592000000)return true;if(localStorage.getItem("s67itv")==="1")return true}catch(e){}return false}
+try{if(/[?&](itlaa=1|k=itlaa-1448)(&|$)/.test(location.search))localStorage.setItem("s67itv","1")}catch(e){}
+function upd(){var v=vis();["s67itlaa","s67mlh"].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display=v?"":"none"})}
+document.addEventListener("click",function(){setTimeout(upd,700);setTimeout(upd,2500)},true);setInterval(upd,3000);
 function build(){
  if(document.getElementById("s67itlaa"))return;
  var d=document,sec=d.createElement("section");sec.id="s67itlaa";sec.dir="rtl";
@@ -14,7 +18,7 @@ function build(){
  sec.innerHTML=h;
  var ps=d.querySelectorAll("section.pg"),ft=d.querySelector("footer"),mn=d.querySelector("main");
  if(window.__s67itB){d.body.appendChild(sec)}else if(ps.length){sec.style.margin="14px 0 0";ps[ps.length-1].appendChild(sec)}else if(ft&&ft.parentNode)ft.parentNode.insertBefore(sec,ft);else if(mn)mn.appendChild(sec);else d.body.appendChild(sec);
- window.__s67itB=1;
+ window.__s67itB=1;upd();
  try{fetch(API+"?id="+LID,{credentials:"omit",cache:"no-store"}).then(function(r){return r.json()}).then(function(o){if(!o||!o.ok)return;(o.members||[]).forEach(function(m){var c=d.getElementById("s67it-"+m.k),t=d.getElementById("s67itd-"+m.k);if(!c)return;if(m.img){c.innerHTML='<img src="'+m.img+'" alt="" style="height:40px;max-width:150px;object-fit:contain">';if(t)t.textContent=m.h||""}else{c.innerHTML='<a class="noprint" href="'+SIGN+'" style="color:#10653B;font-weight:700;text-decoration:none">توقيع الاطلاع ←</a>'}})}).catch(function(){})}catch(e){}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(build,300)});else setTimeout(build,300);
