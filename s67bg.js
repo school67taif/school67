@@ -26,12 +26,12 @@ try{var ks=D.createElement("script");ks.src="/school67/bg/ksa/ksa.js?v=8";(D.hea
 /*S67CL2812*/(function(){if(window.s67cl)return;window.s67cl=1;var C="#8A6D1F",y=document.createElement("style");y.textContent="*{--d67b:#8A6D1F!important;--d67bs:#F7EEDB!important}";(document.head||document.documentElement).appendChild(y);
 function red(c){var m=(c||"").match(/[\d.]+/g);if(!m||m.length<3||(m[3]!==undefined&&+m[3]<.5))return 0;var r=+m[0],g=+m[1],b=+m[2];return r>150&&r-g>75&&r-b>60&&g<100}
 function run(){try{[].slice.call(document.querySelectorAll("body *"),0,9000).forEach(function(e){
-if(e.s67c||/^(SCRIPT|STYLE|IMG|BR|OPTION)$/.test(e.tagName)||e.closest("button,#s67ap,[role=alert]"))return;var S=getComputedStyle(e);
+if(e.s67c||/^(SCRIPT|STYLE|IMG|BR|OPTION)$/.test(e.tagName)||e.closest("#s67ap,.pp")||/الجواز الأحمر/.test((e.parentNode||e).textContent.slice(0,80)))return;var S=getComputedStyle(e);
 if(e.ownerSVGElement){var v=e.ownerSVGElement.getBoundingClientRect();if(v.width<60)return;if(red(S.fill)){e.style.setProperty("fill",C,"important");e.s67c=1}if(red(S.stroke)){e.style.setProperty("stroke",C,"important");e.s67c=1}return}
 var w=e.getBoundingClientRect();if(!w.width||!w.height)return;
 var P=(S.backgroundColor||"").match(/\d+/g);if(P&&P.length===3&&+P[0]>235&&P[1]-0<233&&P[1]>200&&P[0]-P[1]>14&&P[1]-P[2]<8&&w.height<=60)e.style.setProperty("background","#F7EEDB","important");
-if(red(S.backgroundColor)&&w.height<=40&&!/^(H1|H2|H3|HEADER|NAV|TR|TH)$/.test(e.tagName)){e.style.setProperty("background",C,"important");e.s67c=1}
-if(e.children.length<3&&e.textContent.length<90&&red(S.color)&&(/[%\u066a]|دون |لم يُ|لم يتحقق|لا يوجد/.test(e.textContent)||/^\s*[-+\u2212]?[\d.\u0660-\u0669]+[-+]?\s*$/.test(e.textContent)||e.closest(".d67"))){e.style.setProperty("color",C,"important");e.s67c=1}})}catch(x){}}
+if(red(S.backgroundColor)&&w.height<=70&&!/^(H1|H2|H3|HEADER|NAV|TR|TH)$/.test(e.tagName)){e.style.setProperty("background",C,"important");e.s67c=1}
+if(red(S.color)&&e.textContent.trim()){e.style.setProperty("color",C,"important");e.s67c=1}})}catch(x){}}
 var t;function go(d){if(t)return;t=setTimeout(function(){t=0;run()},d)}
 if(document.readyState==="complete")go(700);else addEventListener("load",function(){go(700)});
 var n0=0;try{new MutationObserver(function(){if(n0<40&&!t){n0++;go(600)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}

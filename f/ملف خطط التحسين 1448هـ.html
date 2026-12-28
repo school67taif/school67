@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#10653B;--dteal:#10653B;--steal:#E3F4E9;--maroon:#660033;--gold:#C8A135;--ink:#1B2D24;--muted:#5D6D70;--line:#DDE5E5;--s2:#F4F7F7;--good:#1D7F55;--warn:#9A7420;--bad:#B03F35;--blue:#1F4E8C}
+:root{--teal:#10653B;--dteal:#10653B;--steal:#E3F4E9;--maroon:#660033;--gold:#C8A135;--ink:#1B2D24;--muted:#5D6D70;--line:#DDE5E5;--s2:#F4F7F7;--good:#1D7F55;--warn:#9A7420;--bad:#8A6D1F;--blue:#1F4E8C}
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:hidden;background:#fff;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:15px;line-height:1.75}
 h1,h2,h3,h4,.kufi{font-family:"Noto Kufi Arabic",Tahoma,sans-serif}
@@ -43,7 +43,7 @@ tr:nth-child(even) td{background:#FAFCFB}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
 .kpi{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.kpi b{display:block;font-size:22px;color:var(--dteal)}.kpi span{font-size:12.5px;color:var(--muted)}
 .pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;background:var(--s2)}
-.p-good{background:#E3F3EB;color:var(--good)}.p-warn{background:#F6EFDC;color:var(--warn)}.p-bad{background:#F6E3E1;color:var(--bad)}
+.p-good{background:#E3F3EB;color:var(--good)}.p-warn{background:#F6EFDC;color:var(--warn)}.p-bad{background:#F7EEDB;color:var(--bad)}
 .ind{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
 .ind>summary{list-style:none;cursor:pointer;padding:10px 14px;background:var(--s2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .ind>summary::-webkit-details-marker{display:none}
@@ -334,7 +334,7 @@ var ow=window.open;window.open=function(){if(locked())return null;return ow&&ow.
 window.addEventListener("beforeprint",scan);
 try{new MutationObserver(later).observe(de,{childList:true,subtree:true})}catch(e){}
 function s67sys(c){var R=location.href.indexOf("/school67/")>-1?location.href.slice(0,location.href.indexOf("/school67/")+10):"https://school67taif.github.io/school67/";var u=function(x){return Uint8Array.from(atob(x),function(ch){return ch.charCodeAt(0)})};return fetch(R+"index.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/);var s=JSON.parse(m[1]);return crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]).then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",salt:u(s.salt),iterations:s.iter,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:u(s.owner.iv)},k,u(s.owner.ct))})}).then(function(){return true},function(){return false})}
-function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#660033">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#B03F35;font-size:13px;min-height:18px"></div><button style="background:var(--s67g,#10653B);color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
+function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#660033">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#8A6D1F;font-size:13px;min-height:18px"></div><button style="background:var(--s67g,#10653B);color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
 function go(){var c=String(i.value).replace(/[٠-٩]/g,function(x){return "٠١٢٣٤٥٦٧٨٩".indexOf(x)}).replace(/\D/g,"");crypto.subtle.digest("SHA-256",new TextEncoder().encode("s67|"+c)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("");var ok=function(){try{sessionStorage.setItem("s67own","1");localStorage.setItem("s67ownT",String(Date.now()))}catch(e){}unlock();w.remove()};if(h===H)ok();else{w.querySelector("#s67err").textContent="جارٍ التحقق…";s67sys(c).then(function(r){if(r)ok();else w.querySelector("#s67err").textContent="الرمز غير صحيح"})}})}
 bs[0].onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
 function relock(){try{sessionStorage.removeItem("s67own");localStorage.removeItem("s67ownT")}catch(e){}location.reload()}
@@ -344,7 +344,7 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",init);else ini
 
 <style id="d67-css">
 #d67{--d67t:#10653B;--d67td:#10653B;--d67ts:#E3F4E9;--d67m:#660033;--d67g:#C8A135;--d67i:#1B2D24;--d67mu:#5D6D70;--d67l:#DDE5E5;--d67s:#F4F7F7;
---d67ok:#1D7F55;--d67oks:#E3F3EA;--d67w:#9A7420;--d67ws:#F8F0DC;--d67b:#B03F35;--d67bs:#F7E4E1;
+--d67ok:#1D7F55;--d67oks:#E3F3EA;--d67w:#9A7420;--d67ws:#F8F0DC;--d67b:#8A6D1F;--d67bs:#F7EEDB;
 direction:rtl;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--d67i);background:#fff;border:1px solid var(--d67l);border-radius:14px;
 max-width:1180px;margin:18px auto 8px;padding:14px 16px;box-sizing:border-box;line-height:1.6;font-size:14px;text-align:right}
 #d67{display:block!important;visibility:visible!important}
@@ -543,7 +543,7 @@ function build(){
     var html='<div class="d67h"><h2>لوحة مؤشرات السجل</h2><span class="d67sub">تُحسب تلقائياً من بيانات هذا السجل وتتحدث مع كل إدخال</span><button type="button" class="d67tg" aria-expanded="'+(!box.classList.contains("d67x"))+'">'+(box.classList.contains("d67x")?"إظهار اللوحة":"إخفاء")+'</button></div>'+
     '<div class="d67body"><div class="d67k">'+k.map(function(x){return '<div class="d67c '+x[2]+'"><div class="n">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>'}).join("")+'</div>'+
     '<div class="d67g"><div class="d67p"><h3>مؤشر اكتمال السجل</h3><div class="d67ring">'+ring(pct)+'<div style="min-width:0;flex:1">'+
-      (all?'<div class="d67st" role="img" aria-label="مكتمل '+oT+'، قيد العمل '+pT+'، يحتاج متابعة '+bT+'">'+(oT?'<i style="width:'+oT/all*100+'%;background:#1D7F55"></i>':"")+(pT?'<i style="width:'+pT/all*100+'%;background:#C79A2E"></i>':"")+(bT?'<i style="width:'+bT/all*100+'%;background:#B03F35"></i>':"")+'</div><div class="d67lg"><span style="--c:#1D7F55">مكتمل: <b>'+(oT||"لا يوجد")+'</b></span><span style="--c:#C79A2E">قيد العمل: <b>'+(pT||"لا يوجد")+'</b></span><span style="--c:#B03F35">يحتاج متابعة: <b>'+(bT||"لا يوجد")+'</b></span></div>'
+      (all?'<div class="d67st" role="img" aria-label="مكتمل '+oT+'، قيد العمل '+pT+'، يحتاج متابعة '+bT+'">'+(oT?'<i style="width:'+oT/all*100+'%;background:#1D7F55"></i>':"")+(pT?'<i style="width:'+pT/all*100+'%;background:#C79A2E"></i>':"")+(bT?'<i style="width:'+bT/all*100+'%;background:#8A6D1F"></i>':"")+'</div><div class="d67lg"><span style="--c:#1D7F55">مكتمل: <b>'+(oT||"لا يوجد")+'</b></span><span style="--c:#C79A2E">قيد العمل: <b>'+(pT||"لا يوجد")+'</b></span><span style="--c:#8A6D1F">يحتاج متابعة: <b>'+(bT||"لا يوجد")+'</b></span></div>'
        :'<div class="d67e">'+(pct===null?"يُحسب من اكتمال أقسام السجل وحالة بنوده وحقوله المعبّأة.":"")+'</div>')+
       '<div class="d67lg" style="margin-top:8px"><span style="--c:#C8A135">الشواهد والمرفقات: <b>'+E+'</b></span>'+(C[0]?'<span style="--c:#10653B">بنود التحقق: <b>'+C[1]+' / '+C[0]+'</b></span>':'')+'</div></div></div></div>'+
     '<div class="d67p"><h3>الأقسام ('+secs.length+')</h3><div class="d67sl">'+(secs.length?secs.map(function(x){var z0=x.p===0;if(x.p===null&&x.r)x.p=100;var w=z0?(x.r?100:0):x.p===null?0:x.p;return '<div class="d67r"><span class="t" title="'+x.t.replace(/"/g,"&quot;")+'">'+x.t.replace(/</g,"&lt;")+'</span><div class="d67bar"><i class="'+(x.p===null||z0?"lt":"")+'" style="width:'+w+'%"></i></div><span class="v">'+(x.p===null||z0?(x.r?x.r+(useDB?"":" عنصر"):"0%"):x.p+"%")+'</span></div>'}).join("")+'':'<div class="d67e">لا توجد أقسام فرعية.</div>')+'</div>'+

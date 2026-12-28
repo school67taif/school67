@@ -20,7 +20,7 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else sca
   --ink:#1B2D24; --muted:#5D6D70; --line:#DDE5E5; --surface2:#F4F7F7; --bg:#ffffff;
   --good:#1D7F55; --good-soft:#E7F5EE;
   --warn:#9A7420; --warn-soft:#FBF1DD;
-  --bad:#B03F35; --bad-soft:#FBEAE8;
+  --bad:#8A6D1F; --bad-soft:#F7EEDB;
   --idle:#5D6D70; --idle-soft:#EEF1F1;
   color-scheme:light;
   font-size:15px;
@@ -271,7 +271,7 @@ input:disabled, select:disabled{background:var(--surface2); color:var(--muted)}
 .drv67 a.it{display:flex;align-items:center;gap:10px;border:1px solid #DDE5E5;border-radius:12px;padding:9px 11px;text-decoration:none;color:#1B2D24;background:#fff;min-height:52px}
 .drv67 a.it:hover{border-color:#10653B;background:#F4F7F7}
 .drv67 a.it svg{width:22px;height:22px;flex:none;fill:none;stroke:#10653B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.drv67 a.it.t-d svg{stroke:#C8A135}.drv67 a.it.t-p svg{stroke:#B03F35}.drv67 a.it.t-v svg{stroke:#660033}
+.drv67 a.it.t-d svg{stroke:#C8A135}.drv67 a.it.t-p svg{stroke:#8A6D1F}.drv67 a.it.t-v svg{stroke:#660033}
 .drv67 a.it b{display:block;font-size:14px;font-weight:600;line-height:1.5}
 .drv67 a.it small{color:#5D6D70;font-size:12px}
 .drv67 a.fo{display:inline-flex;margin:0 14px 12px;color:#10653B;font-weight:700;font-size:13.5px;text-decoration:none}
@@ -889,7 +889,7 @@ window.BK67.back=doBack;window.BK67.depth=function(){return stack.length};
 <script type="application/json" id="d67-cfg">{"cols": [{"c": "actions", "l": "إجراءات خطة التحسين"}], "after": ".metaline"}</script>
 <style id="d67-css">
 #d67{--d67t:#10653B;--d67td:#10653B;--d67ts:#E3F4E9;--d67m:#660033;--d67g:#C8A135;--d67i:#1B2D24;--d67mu:#5D6D70;--d67l:#DDE5E5;--d67s:#F4F7F7;
---d67ok:#1D7F55;--d67oks:#E3F3EA;--d67w:#9A7420;--d67ws:#F8F0DC;--d67b:#B03F35;--d67bs:#F7E4E1;
+--d67ok:#1D7F55;--d67oks:#E3F3EA;--d67w:#9A7420;--d67ws:#F8F0DC;--d67b:#8A6D1F;--d67bs:#F7EEDB;
 direction:rtl;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--d67i);background:#fff;border:1px solid var(--d67l);border-radius:14px;
 max-width:1180px;margin:18px auto 8px;padding:14px 16px;box-sizing:border-box;line-height:1.6;font-size:14px;text-align:right}
 #d67{display:block!important;visibility:visible!important}
@@ -1086,7 +1086,7 @@ function build(){
     var html='<div class="d67h"><h2>لوحة مؤشرات السجل</h2><span class="d67sub">تُحسب تلقائياً من بيانات هذا السجل وتتحدث مع كل إدخال</span><button type="button" class="d67tg" aria-expanded="'+(!box.classList.contains("d67x"))+'">'+(box.classList.contains("d67x")?"إظهار اللوحة":"إخفاء")+'</button></div>'+
     '<div class="d67body"><div class="d67k">'+k.map(function(x){return '<div class="d67c '+x[2]+'"><div class="n">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>'}).join("")+'</div>'+
     '<div class="d67g"><div class="d67p"><h3>مؤشر اكتمال السجل</h3><div class="d67ring">'+ring(pct)+'<div style="min-width:0;flex:1">'+
-      (all?'<div class="d67st" role="img" aria-label="مكتمل '+oT+'، قيد العمل '+pT+'، يحتاج متابعة '+bT+'">'+(oT?'<i style="width:'+oT/all*100+'%;background:#1D7F55"></i>':"")+(pT?'<i style="width:'+pT/all*100+'%;background:#C79A2E"></i>':"")+(bT?'<i style="width:'+bT/all*100+'%;background:#B03F35"></i>':"")+'</div><div class="d67lg"><span style="--c:#1D7F55">مكتمل: <b>'+oT+'</b></span><span style="--c:#C79A2E">قيد العمل: <b>'+pT+'</b></span><span style="--c:#B03F35">يحتاج متابعة: <b>'+bT+'</b></span></div>'
+      (all?'<div class="d67st" role="img" aria-label="مكتمل '+oT+'، قيد العمل '+pT+'، يحتاج متابعة '+bT+'">'+(oT?'<i style="width:'+oT/all*100+'%;background:#1D7F55"></i>':"")+(pT?'<i style="width:'+pT/all*100+'%;background:#C79A2E"></i>':"")+(bT?'<i style="width:'+bT/all*100+'%;background:#8A6D1F"></i>':"")+'</div><div class="d67lg"><span style="--c:#1D7F55">مكتمل: <b>'+oT+'</b></span><span style="--c:#C79A2E">قيد العمل: <b>'+pT+'</b></span><span style="--c:#8A6D1F">يحتاج متابعة: <b>'+bT+'</b></span></div>'
        :'<div class="d67e">'+(pct===null?"يُحسب من اكتمال أقسام السجل وحالة بنوده وحقوله المعبّأة.":"")+'</div>')+
       '<div class="d67lg" style="margin-top:8px"><span style="--c:#C8A135">الشواهد والمرفقات: <b>'+E+'</b></span>'+(C[0]?'<span style="--c:#10653B">بنود التحقق: <b>'+C[1]+' / '+C[0]+'</b></span>':'')+'</div></div></div></div>'+
     '<div class="d67p"><h3>الأقسام ('+secs.length+')</h3><div class="d67sl">'+(secs.length?secs.map(function(x){var w=x.p===null?x.r/mxr*100:x.p;return '<div class="d67r"><span class="t" title="'+x.t.replace(/"/g,"&quot;")+'">'+x.t.replace(/</g,"&lt;")+'</span><div class="d67bar"><i class="'+(x.p===null?"lt":"")+'" style="width:'+w+'%"></i></div><span class="v">'+(x.p===null?x.r+(useDB?"":" عنصر"):x.p+"%")+'</span></div>'}).join("")+'':'<div class="d67e">لا توجد أقسام فرعية.</div>')+'</div>'+
@@ -1148,7 +1148,7 @@ var ow=window.open;window.open=function(){if(locked())return null;return ow&&ow.
 window.addEventListener("beforeprint",scan);
 try{new MutationObserver(later).observe(de,{childList:true,subtree:true})}catch(e){}
 function s67sys(c){var R=location.href.indexOf("/school67/")>-1?location.href.slice(0,location.href.indexOf("/school67/")+10):"https://school67taif.github.io/school67/";var u=function(x){return Uint8Array.from(atob(x),function(ch){return ch.charCodeAt(0)})};return fetch(R+"index.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/);var s=JSON.parse(m[1]);return crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]).then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",salt:u(s.salt),iterations:s.iter,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:u(s.owner.iv)},k,u(s.owner.ct))})}).then(function(){return true},function(){return false})}
-function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#660033">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#B03F35;font-size:13px;min-height:18px"></div><button style="background:var(--s67g,#10653B);color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
+function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#660033">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#8A6D1F;font-size:13px;min-height:18px"></div><button style="background:var(--s67g,#10653B);color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
 function go(){var c=String(i.value).replace(/[٠-٩]/g,function(x){return "٠١٢٣٤٥٦٧٨٩".indexOf(x)}).replace(/\D/g,"");crypto.subtle.digest("SHA-256",new TextEncoder().encode("s67|"+c)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("");var ok=function(){try{sessionStorage.setItem("s67own","1");localStorage.setItem("s67ownT",String(Date.now()))}catch(e){}unlock();w.remove()};if(h===H)ok();else{w.querySelector("#s67err").textContent="جارٍ التحقق…";s67sys(c).then(function(r){if(r)ok();else w.querySelector("#s67err").textContent="الرمز غير صحيح"})}})}
 bs[0].onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
 function relock(){try{sessionStorage.removeItem("s67own");localStorage.removeItem("s67ownT")}catch(e){}location.reload()}

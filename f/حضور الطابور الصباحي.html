@@ -5,7 +5,7 @@
 <title>حضور الطابور الصباحي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@700&display=swap">
 <style>
-:root{--t:#10653B;--td:#10653B;--ts:#E3F4E9;--m:#660033;--ink:#1B2D24;--mu:#5D6D70;--ln:#DDE5E5;--s2:#F4F7F7;--g:#1D7F55;--w:#9A7420;--b:#B03F35;color-scheme:light}
+:root{--t:#10653B;--td:#10653B;--ts:#E3F4E9;--m:#660033;--ink:#1B2D24;--mu:#5D6D70;--ln:#DDE5E5;--s2:#F4F7F7;--g:#1D7F55;--w:#9A7420;--b:#8A6D1F;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
 body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:var(--ink);background:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .w{max-width:1000px;margin:0 auto;padding:12px}
@@ -33,7 +33,7 @@ input[disabled]{background:var(--s2);color:var(--ink)}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}
 th{background:var(--t);color:#fff;padding:9px;border-inline:1px solid #fff;font-size:14px}
 td{border:1px solid var(--ln);padding:6px;text-align:center}td.n{text-align:right}
-.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}.g{background:#E3F3EA;color:var(--g)}.y{background:#F6EDD6;color:var(--w)}.r{background:#F7E1DE;color:var(--b)}
+.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}.g{background:#E3F3EA;color:var(--g)}.y{background:#F6EDD6;color:var(--w)}.r{background:#F7EEDB;color:var(--b)}
 .big{font:700 26px 'Noto Kufi Arabic';color:var(--m);text-align:center}
 .hide{display:none!important}
 .al{background:#F6EDD6;border:1px solid var(--w);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}
@@ -193,7 +193,7 @@ var ow=window.open;window.open=function(){if(locked())return null;return ow&&ow.
 window.addEventListener("beforeprint",scan);
 try{new MutationObserver(later).observe(de,{childList:true,subtree:true})}catch(e){}
 function s67sys(c){var R=location.href.indexOf("/school67/")>-1?location.href.slice(0,location.href.indexOf("/school67/")+10):"https://school67taif.github.io/school67/";var u=function(x){return Uint8Array.from(atob(x),function(ch){return ch.charCodeAt(0)})};return fetch(R+"index.html",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/);var s=JSON.parse(m[1]);return crypto.subtle.importKey("raw",new TextEncoder().encode(c),"PBKDF2",false,["deriveKey"]).then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",salt:u(s.salt),iterations:s.iter,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:u(s.owner.iv)},k,u(s.owner.ct))})}).then(function(){return true},function(){return false})}
-function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#660033">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#B03F35;font-size:13px;min-height:18px"></div><button style="background:var(--s67g,#10653B);color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
+function ask(){var w=d.createElement("div");w.id="s67dlg";w.innerHTML='<div><b style="color:#660033">دخول مديرة المدرسة</b><div style="font-size:13px;color:#5D6D70">لفتح الطباعة والنسخ وPDF</div><input type="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore inputmode="numeric" maxlength="6" placeholder="••••••" style="-webkit-text-security:disc;text-security:disc"><div id="s67err" style="color:#8A6D1F;font-size:13px;min-height:18px"></div><button style="background:var(--s67g,#10653B);color:#fff">دخول</button><button style="background:#F4F7F7">إلغاء</button></div>';d.body.appendChild(w);var i=w.querySelector("input"),bs=w.querySelectorAll("button");i.focus();bs[1].onclick=function(){w.remove()};
 function go(){var c=String(i.value).replace(/[٠-٩]/g,function(x){return "٠١٢٣٤٥٦٧٨٩".indexOf(x)}).replace(/\D/g,"");crypto.subtle.digest("SHA-256",new TextEncoder().encode("s67|"+c)).then(function(b){var h=Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("");var ok=function(){try{sessionStorage.setItem("s67own","1");localStorage.setItem("s67ownT",String(Date.now()))}catch(e){}unlock();w.remove()};if(h===H)ok();else{w.querySelector("#s67err").textContent="جارٍ التحقق…";s67sys(c).then(function(r){if(r)ok();else w.querySelector("#s67err").textContent="الرمز غير صحيح"})}})}
 bs[0].onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
 function relock(){try{sessionStorage.removeItem("s67own");localStorage.removeItem("s67ownT")}catch(e){}location.reload()}
