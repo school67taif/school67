@@ -30,7 +30,7 @@ if(e.s67c||/^(SCRIPT|STYLE|IMG|BR|OPTION)$/.test(e.tagName)||e.closest("button,#
 if(e.ownerSVGElement){var v=e.ownerSVGElement.getBoundingClientRect();if(v.width<60)return;if(red(S.fill)){e.style.setProperty("fill",C,"important");e.s67c=1}if(red(S.stroke)){e.style.setProperty("stroke",C,"important");e.s67c=1}return}
 var w=e.getBoundingClientRect();if(!w.width||!w.height)return;
 if(red(S.backgroundColor)&&w.height<=40&&!/^(H1|H2|H3|HEADER|NAV|TR|TH)$/.test(e.tagName)){e.style.setProperty("background",C,"important");e.s67c=1}
-if(e.children.length<3&&e.textContent.length<90&&red(S.color)&&(/[%\u066a]|دون |لم يُ|لم يتحقق|لا يوجد/.test(e.textContent)||/^\s*[\d\u0660-\u0669]+\s*$/.test(e.textContent)||e.closest(".d67")))){e.style.setProperty("color",C,"important");e.s67c=1}})}catch(x){}}
+if(e.children.length<3&&e.textContent.length<90&&red(S.color)&&(/[%\u066a]|دون |لم يُ|لم يتحقق|لا يوجد/.test(e.textContent)||/^\s*[\d\u0660-\u0669]+\s*$/.test(e.textContent)||e.closest(".d67"))){e.style.setProperty("color",C,"important");e.s67c=1}})}catch(x){}}
 var t;function go(d){clearTimeout(t);t=setTimeout(run,d)}
 if(document.readyState==="complete")go(700);else addEventListener("load",function(){go(700)});
 document.addEventListener("click",function(){go(500)},true);document.addEventListener("change",function(){go(500)},true)})();
