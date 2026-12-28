@@ -406,9 +406,17 @@ function lockCfg(cfg){
   cfg.school = {...SCHOOL};
   return cfg;
 }
+function s67add(cfg){
+  // ملفات تضاف للكتالوج مرة واحدة
+  const U="https://school67taif.github.io/school67/", X=[["istb1","استبانة أثر التواصل الإلكتروني مع أولياء الأمور 1448هـ","istibana/","📝","رابط يعبئه أولياء الأمور بدون ذكر الاسم"],["istb2","نتائج استبانة أثر التواصل الإلكتروني مع أولياء الأمور 1448هـ","istibana/n/","📊","النسب والمؤشرات والتحديات والاقتراحات"]];
+  cfg.addx=cfg.addx||[];
+  const sib=cfg.files.find(f=>/رضا أولياء الأمور/.test(f.title))||cfg.files.find(f=>/أولياء الأمور/.test(f.title));
+  const cat=sib?sib.cat:cfg.cats[0].id; let at=sib?cfg.files.indexOf(sib)+1:cfg.files.length;
+  for(const [id,title,p,icon,desc] of X){ if(cfg.addx.includes(id)) continue; cfg.addx.push(id); if(cfg.files.some(f=>f.id===id||f.url===U+p)) continue; cfg.files.splice(at++,0,{id,cat,title,url:U+p,icon,desc,daily:0}); }
+}
 function buildFromCfg(){
   S.me={name:SCHOOL.principal,role:SCHOOL.principalTitle+" · مالكة النظام",id:"owner"};
-  S.cats=S.cfg.cats; S.files=S.cfg.files; S.cfg.tasks=S.cfg.tasks||[]; S.tasks=S.cfg.tasks;
+  s67add(S.cfg); S.cats=S.cfg.cats; S.files=S.cfg.files; S.cfg.tasks=S.cfg.tasks||[]; S.tasks=S.cfg.tasks;
 }
 function s67welcome(name,role,own){try{var o=document.getElementById("s67wel");if(o)o.remove();var h=new Date().getHours(),g=h<12?"صباح الخير":"مساء الخير";var e=function(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};var w=document.createElement("div");w.id="s67wel";
 w.innerHTML='<div class="bx"><div class="hd">'+(own?"أهلًا وسهلًا بكِ":"حيّاكِ الله")+' 🌷</div><div class="bd">'+g+'<div class="nm">'+(own?"أ. ناديه عوض الصخيري":e(name))+'</div><div class="rl">'+(own?"مديرة المدرسة · مالكة النظام":e(role))+'</div><div class="mx">'+(own?"لكِ صلاحيات التعديل والطباعة والحفظ كاملة":"نسعد بكِ في منظومة الابتدائية السابعة والستون ")+'</div></div><button type="button">دخول</button><div class="ft"></div></div>';
