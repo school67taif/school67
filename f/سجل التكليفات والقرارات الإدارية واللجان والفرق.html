@@ -1839,7 +1839,7 @@ try{ applyExtraDesc(S); } catch(e){}
   try{ applySourcedFills(S); }catch(e){}
   try{ applyNextAgendas(S); }catch(e){}
   try{ if(S.settings.stampV!==2){ S.settings.stamp=STAMP; S.settings.stampV=2; } applyKnownSigs(S); applyTeacherData(S); applyFullNames(S); applyTeacherData(S); S.committees.forEach(c=>{ if(c.kind!=='takleef') fillMeetingContent(c); }); try{ applyRealMeetings(S); }catch(e){ console.error(e); } try{ addBehaviorMeeting(S); }catch(e){} try{ addFoundingMeeting(S); }catch(e){ console.error(e); } try{ addRemote0528(S); }catch(e){ console.error(e); } try{ applyDuty1448(S); }catch(e){ console.error(e); } try{ applyNoLabSped(S); }catch(e){ console.error(e); } try{ applyGuardName(S); }catch(e){ console.error(e); } try{ syncPlanDates(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0602(S); }catch(e){ console.error(e); } try{ addMeet0508(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0617(S); }catch(e){ console.error(e); } try{ applyJumada2(S); }catch(e){ console.error(e); } applyKnownSigs(S); autoSignPast(S); }catch(e){}
-try{ applyFix67(S); }catch(e){ console.error(e); }
+try{ applyFix67(S); }catch(e){ console.error(e); } try{ applyDist0719(S); }catch(e){ console.error(e); }
 
 /* محاضر جمادى الآخرة 1448هـ (من ملف «محاضر اجتماعات اللجان لشهر جمادى الآخرة 1448هـ») + ترقيم القرارات */
 function applyJumada2(st){
@@ -1855,6 +1855,21 @@ function applyJumada2(st){
   });
   st.committees.forEach((c,i)=>{ if(!c.num || c.num==='بدون' || /يُستكمل/.test(c.num)) c.num=(i+1)+'/1448'; });
   st.settings.jum2V=1;
+}
+/* توزيع الأعمال المعتمد 19/7/1448هـ */
+function applyDist0719(st){
+  if(st.settings.dist0719V===1) return;
+  const A=(name,job,notes)=>newMember({name,job,role:'مكلفة',notes,noAutoSig:true});
+  const D={
+    'تكليف مسؤولة متابعة الصيانة والنظافة':[A('حصه محمد سالم العتيبي','مسؤولة الصيانة',''),A('صالحه طيب علي السهيمي','مسؤولة النظافة','')],
+    'تكليف متابعة غياب الطالبات':[A('حصه محمد سالم العتيبي','غياب واستئذان الأول',''),A('صالحه طيب علي السهيمي','غياب واستئذان الثاني',''),A('هدى مستور بسيس العتيبي','غياب واستئذان 3 إلى 6','')]};
+  st.committees.forEach(c=>{
+    if(D[c.title]){ c.members=D[c.title]; c.date='1448/07/19هـ'; c.day='الاثنين'; c.greg='2026/12/28م'; if(!c.customPre) c.preamble=defaultPreamble(c,st.settings); }
+    if(c.title==='فريق عمل الصندوق المدرسي') (c.members||[]).forEach(x=>{
+      if(/صالح[هة]/.test(x.name||'')) x.job='مساعدة إدارية';
+      if(/هدى/.test(x.name||'')) x.job='أمينة الصندوق المدرسي'; });
+  });
+  st.settings.dist0719V=1;
 }
 function applyFix67(st){
   if(st.settings.fix67V===1) return;
@@ -2471,7 +2486,7 @@ document.getElementById('homeBtn').onclick=()=>{view={page:'home'};render();};
 document.getElementById('setBtn').onclick=openSettings;
 render();
 
-</script><script id="s67idbload">(function(){if(typeof s67idbGet!=="function")return;s67idbGet(KEY).then(function(j){if(!j)return;var d;try{d=JSON.parse(j)}catch(e){return}if(!d||!Array.isArray(d.committees))return;S=d;try{ applyExtraDesc(S); }catch(e){} try{ applySourcedFills(S); }catch(e){} try{ applyNextAgendas(S); }catch(e){} try{ if(S.settings.stampV!==2){ S.settings.stamp=STAMP; S.settings.stampV=2; } applyKnownSigs(S); applyTeacherData(S); applyFullNames(S); applyTeacherData(S); S.committees.forEach(c=>{ if(c.kind!=='takleef') fillMeetingContent(c); }); try{ applyRealMeetings(S); }catch(e){ console.error(e); } try{ addBehaviorMeeting(S); }catch(e){} try{ addFoundingMeeting(S); }catch(e){ console.error(e); } try{ addRemote0528(S); }catch(e){ console.error(e); } try{ applyDuty1448(S); }catch(e){ console.error(e); } try{ applyNoLabSped(S); }catch(e){ console.error(e); } try{ applyGuardName(S); }catch(e){ console.error(e); } try{ syncPlanDates(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0602(S); }catch(e){ console.error(e); } try{ addMeet0508(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0617(S); }catch(e){ console.error(e); } try{ applyJumada2(S); }catch(e){ console.error(e); } applyKnownSigs(S); autoSignPast(S); }catch(e){} try{ applyFix67(S); }catch(e){} try{ render(); }catch(e){}});})();</script>
+</script><script id="s67idbload">(function(){if(typeof s67idbGet!=="function")return;s67idbGet(KEY).then(function(j){if(!j)return;var d;try{d=JSON.parse(j)}catch(e){return}if(!d||!Array.isArray(d.committees))return;S=d;try{ applyExtraDesc(S); }catch(e){} try{ applySourcedFills(S); }catch(e){} try{ applyNextAgendas(S); }catch(e){} try{ if(S.settings.stampV!==2){ S.settings.stamp=STAMP; S.settings.stampV=2; } applyKnownSigs(S); applyTeacherData(S); applyFullNames(S); applyTeacherData(S); S.committees.forEach(c=>{ if(c.kind!=='takleef') fillMeetingContent(c); }); try{ applyRealMeetings(S); }catch(e){ console.error(e); } try{ addBehaviorMeeting(S); }catch(e){} try{ addFoundingMeeting(S); }catch(e){ console.error(e); } try{ addRemote0528(S); }catch(e){ console.error(e); } try{ applyDuty1448(S); }catch(e){ console.error(e); } try{ applyNoLabSped(S); }catch(e){ console.error(e); } try{ applyGuardName(S); }catch(e){ console.error(e); } try{ syncPlanDates(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0602(S); }catch(e){ console.error(e); } try{ addMeet0508(S); }catch(e){ console.error(e); } try{ closeRecsUpTo0617(S); }catch(e){ console.error(e); } try{ applyJumada2(S); }catch(e){ console.error(e); } applyKnownSigs(S); autoSignPast(S); }catch(e){} try{ applyFix67(S); }catch(e){} try{ applyDist0719(S); }catch(e){} try{ render(); }catch(e){}});})();</script>
 </body>
 </html>
 
