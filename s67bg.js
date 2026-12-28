@@ -29,8 +29,10 @@ function run(){try{[].slice.call(document.querySelectorAll("body *"),0,9000).for
 if(e.s67c||/^(SCRIPT|STYLE|IMG|BR|OPTION)$/.test(e.tagName)||e.closest("button,#s67ap,[role=alert]"))return;var S=getComputedStyle(e);
 if(e.ownerSVGElement){var v=e.ownerSVGElement.getBoundingClientRect();if(v.width<60)return;if(red(S.fill)){e.style.setProperty("fill",C,"important");e.s67c=1}if(red(S.stroke)){e.style.setProperty("stroke",C,"important");e.s67c=1}return}
 var w=e.getBoundingClientRect();if(!w.width||!w.height)return;
+var P=(S.backgroundColor||"").match(/\d+/g);if(P&&P.length===3&&+P[0]>235&&P[1]-0<233&&P[1]>200&&P[0]-P[1]>14&&P[1]-P[2]<8&&w.height<=60)e.style.setProperty("background","#F7EEDB","important");
 if(red(S.backgroundColor)&&w.height<=40&&!/^(H1|H2|H3|HEADER|NAV|TR|TH)$/.test(e.tagName)){e.style.setProperty("background",C,"important");e.s67c=1}
-if(e.children.length<3&&e.textContent.length<90&&red(S.color)&&(/[%\u066a]|دون |لم يُ|لم يتحقق|لا يوجد/.test(e.textContent)||/^\s*[\d\u0660-\u0669]+\s*$/.test(e.textContent)||e.closest(".d67"))){e.style.setProperty("color",C,"important");e.s67c=1}})}catch(x){}}
-var t;function go(d){clearTimeout(t);t=setTimeout(run,d)}
+if(e.children.length<3&&e.textContent.length<90&&red(S.color)&&(/[%\u066a]|دون |لم يُ|لم يتحقق|لا يوجد/.test(e.textContent)||/^\s*[-+\u2212]?[\d.\u0660-\u0669]+[-+]?\s*$/.test(e.textContent)||e.closest(".d67"))){e.style.setProperty("color",C,"important");e.s67c=1}})}catch(x){}}
+var t;function go(d){if(t)return;t=setTimeout(function(){t=0;run()},d)}
 if(document.readyState==="complete")go(700);else addEventListener("load",function(){go(700)});
-document.addEventListener("click",function(){go(500)},true);document.addEventListener("change",function(){go(500)},true)})();
+var n0=0;try{new MutationObserver(function(){if(n0<25){n0++;go(600)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}
+document.addEventListener("click",function(){n0=0;go(500)},true);document.addEventListener("change",function(){go(500)},true)})();
