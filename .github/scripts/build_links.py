@@ -7,7 +7,7 @@ OUT = os.path.join(ROOT, "f", "links.json")
 SELF = "f/الملفات والروابط.html"
 AR = re.compile(r"[؀-ۿ]")
 BIDI = re.compile(r"[‎‏⁦-⁩‪-‮]")
-SKIP_DIRS = {".git", ".github", "lib", "img", "sig", "fonts", "ghiyab", "rep48", "nafs48"}
+SKIP_DIRS = {".git", ".github", "lib", "img", "sig", "fonts", "ghiyab", "rep48", "nafs48", "thiqa"}
 SUFFIX = re.compile(r"\s*[·\-–—|]\s*(الابتدائية\s*(السابعة\s*والستون|67)[^·\-–—|]*)$")
 PREFIX = re.compile(r"^الابتدائية السابعة والستون\s*[–\-]\s*الطائف\s*·\s*")
 
