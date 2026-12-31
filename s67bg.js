@@ -36,3 +36,5 @@ var t;function go(d){if(t)return;t=setTimeout(function(){t=0;run()},d)}
 if(document.readyState==="complete")go(700);else addEventListener("load",function(){go(700)});
 var n0=0;try{new MutationObserver(function(){if(n0<40&&!t){n0++;go(600)}}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}
 document.addEventListener("click",function(){n0=0;go(500)},true);document.addEventListener("change",function(){go(500)},true)})();
+
+/*S67PRINT*/(function(){var c=document.currentScript,u=c&&c.src?c.src.replace(/s67bg\.js.*$/,"s67print.js"):"/school67/s67print.js",x=document.createElement("script");x.src=u+"?v=1";x.async=true;(document.head||document.documentElement).appendChild(x)})();
