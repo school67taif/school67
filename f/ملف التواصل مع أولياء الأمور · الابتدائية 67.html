@@ -566,7 +566,8 @@ V.home=()=>{
   '<div class="kpis">'+
    kpi(s.n,'تواصل موثّق',s.thanks+' منها للشكر والتقدير')+
    kpi(s.rate==null?'—':s.rate+'%','نسبة الاستجابة',s.rep+' تم الرد عليها من '+s.nres+' بنتيجة مسجّلة',s.rate)+
-   kpi(s.done+' / '+s.plans,'برامج الخطة المنفذة','',s.plans?Math.round(s.done*100/s.plans):0)+
+   (function(){const t=new Date().toISOString().slice(0,10),L=plan().filter(p=>p.due&&p.due<=t),d=L.filter(p=>p.status==='منفذ').length;return kpi(d+' / '+L.length,'برامج الفصل الأول المستحقة','',L.length?Math.round(d*100/L.length):0)})()+
+kpi(s.done+' / '+s.plans,'برامج خطة العام المنفذة','',s.plans?Math.round(s.done*100/s.plans):0)+
    kpi(s.ack+' / '+STAFF.length,'اطلاع فريق العمل على التوجيهات','',Math.round(s.ack*100/STAFF.length))+
   '</div>'+
   '<div class="grid2">'+(function(){const f=needFollow().slice(0,5);return f.length?'<section class="panel"><div class="panel-h"><h3>تحتاج متابعة</h3><button class="btn ghost" data-go2="follow">عرض الكل ('+needFollow().length+')</button></div><div class="tbl-wrap"><table><thead><tr><th>الطالبة</th><th>التاريخ</th><th>السبب</th><th>النتيجة</th>'+ownerOnly('<th></th>')+'</tr></thead><tbody>'+f.map(c=>'<tr><td>'+stuLink(c.student)+'</td><td class="nw">'+cdt(c)+'</td><td>'+reasonChip(c.reason)+'</td><td>'+resChip(c.result)+'</td>'+ownerOnly('<td><button class="btn sm" data-fixres="'+c.id+'">تم الرد</button></td>')+'</tr>').join('')+'</tbody></table></div></section>':''})()+

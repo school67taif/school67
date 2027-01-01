@@ -406,6 +406,7 @@ function committeeStats(code){
   var pct = total ? Math.round((counts["منجز"]/total)*100) : 0;
   return {total:total, counts:counts, pct:pct};
 }
+function dueT1(a){var s=String(a.planDate||"").replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632});if(/الثاني/.test(s)&&!/الأول/.test(s))return false;if(/الفصل الأول|الفصل الدراسي الأول|كل فصل دراسي/.test(s))return true;var m=s.match(/144[78]\/(\d+)\/(\d+)(?!.*144[78]\/\d+\/\d+)/);if(!m){if(/^7\/15/.test(s))return true;return false}var n=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric",day:"numeric",year:"numeric"}).format(new Date()).match(/\d+/g).map(Number);return (+m[1])*100+(+m[2])<=n[0]*100+n[1]||n[2]>1448}
 function totalStats(){
   var counts = {"لم يبدأ":0,"جارٍ":0,"منجز":0,"متأخر":0};
   STATIC_ACTIONS.forEach(function(a){ counts[get(a).status]++; });
@@ -452,6 +453,8 @@ function renderSummary(){
   var html = "";
   html += '<h2 class="section">لوحة متابعة خطة التحسين</h2>';
   html += '<div class="kpis">';
+  var du=STATIC_ACTIONS.filter(dueT1),dn=du.filter(function(a){return get(a).status==="منجز"}).length;
+  html += kpiTile((du.length?Math.round(dn*100/du.length):0)+"٪", "إنجاز المستحق حتى اليوم ("+dn+" من "+du.length+")");
   html += kpiTile(t.total, "إجمالي الإجراءات");
   html += kpiTile(t.counts["منجز"], "منجز");
   html += kpiTile(t.counts["جارٍ"], "جارٍ");
@@ -460,7 +463,7 @@ function renderSummary(){
 
   html += '<div class="panel">';
   html += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--muted)">' +
-          '<span>نسبة الإنجاز الإجمالية</span><b style="color:var(--teal-dark)">'+t.pct+'٪</b></div>';
+          '<span>نسبة إنجاز خطة العام</span><b style="color:var(--teal-dark)">'+t.pct+'٪</b></div>';
   html += '<div class="progress"><i style="width:'+t.pct+'%"></i></div>';
   html += '</div>';
 

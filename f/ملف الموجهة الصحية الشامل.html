@@ -738,6 +738,7 @@ function render(){
 }
 
 /* لوحة المتابعة */
+function TERM1(){const d=(S.info.moe&&S.info.moe.items)||{};let t=0,n=0;SEC.moe.groups.forEach(g=>g.items.forEach(i=>{if(/طوال العام/.test(i.m||""))return;const x=(d[i.k]&&d[i.k].s)||"";if(x==="لا ينطبق")return;t++;if(x==="منفذ")n++}));return n+"/"+t}
 function trackerStats(id){const s=SEC[id],d=(S.info[id]&&S.info[id].items)||{};let tot=0,done=0,doing=0;
   s.groups.forEach(g=>g.items.forEach(it=>{const st=(d[it.k]&&d[it.k].s)||(it.na?"لا ينطبق":"");if(st==="لا ينطبق")return;tot++;if(st==="منفذ")done++;else if(st==="قيد التنفيذ")doing++}));return{tot,done,doing}}
 function checkStats(id){const s=SEC[id],d=(S.info[id]&&S.info[id].v)||{};let tot=0,yes=0,ans=0;
@@ -756,7 +757,7 @@ function vDash(){
   let h=head(SEC.home)+editNote();
   h+='<div class="stack"'+(S.canEdit?'':' style="margin-top:14px"')+'><div class="kpis">'+
     (S.canEdit?k(dailyMonth,"حالات يومية هذا الشهر","daily")+k(n("chronic"),"حالات مزمنة مسجلة","chronic")+k(n("contagious"),"حالات معدية","contagious")+k(n("referred"),"طالبات محولات","referred"):"")+
-    k(t1.done+"/"+t1.tot,"برامج الخطة المنفذة","moe")+k(t2.done+"/"+t2.tot,"برامج وأيام توعوية منفذة","aware")+
+    k(TERM1(),"برامج الفصل الأول","moe")+k(t1.done+"/"+t1.tot,"برامج خطة العام المنفذة","moe")+k(t2.done+"/"+t2.tot,"برامج وأيام توعوية منفذة","aware")+
     k(n("reports"),"تقارير برامج موثقة","reports")+k(benef,"إجمالي المستفيدات","reports")+k(n("minutes"),"اجتماعات اللجنة","minutes")+'</div>';
   const pr=(l,a,b,go)=>{const p=b?Math.round(a*100/b):0;return'<div class="lbl"><a href="#'+go+'" data-go="'+go+'" style="color:inherit">'+l+'</a></div><div class="pc">'+a+' من '+b+'</div><div class="bar" style="grid-column:1/-1"><i style="width:'+p+'%"></i></div>'};
   const up=HDAYS.filter(x=>x.d>=todayISO()).slice(0,4);

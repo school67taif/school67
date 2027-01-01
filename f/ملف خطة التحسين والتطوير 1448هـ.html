@@ -360,6 +360,7 @@ function blocks(arr){return (arr||[]).map(b=>{switch(b.t){
 /* ===== المتابعة (حالة إجراءات الخطة الشاملة) ===== */
 const E17=D.E17,E16=D.E16;
 (function(){var T=0,S=0;E16.PLANS.forEach(function(p){var n=0,v=0;(p.steps||[]).forEach(function(x){n++;v+=x.st==="منفّذ"?1:x.st==="قيد التنفيذ"?0.5:0});p.progress=n?Math.round(v*100/n):0;T+=n;S+=v});E16.progress=T?Math.round(S*100/T):0})();
+function dueT1(a){var s=String(a.planDate||"").replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632});if(/الثاني/.test(s)&&!/الأول/.test(s))return false;if(/الفصل الأول|الفصل الدراسي الأول|كل فصل دراسي/.test(s))return true;var m=s.match(/1448\/(\d+)\/(\d+)(?!.*1448\/\d+\/\d+)/);if(!m){if(/^7\/15/.test(s))return true;return false}var n=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric",day:"numeric",year:"numeric"}).format(new Date()).match(/\d+/g).map(Number);return (+m[1])*100+(+m[2])<=n[0]*100+n[1]||n[2]>1448}
 const stOf=a=>(E17.ovr[a.id]||{}).status||"لم يبدأ";
 const noteOf=a=>(E17.ovr[a.id]||{}).trackingNote||"";
 function actStats(list){const c={"لم يبدأ":0,"جارٍ":0,"منجز":0,"متأخر":0};list.forEach(a=>c[stOf(a)]++);return {t:list.length,c,p:list.length?Math.round(c["منجز"]*100/list.length):0}}
@@ -398,6 +399,7 @@ R.home=()=>{const st=actStats(E17.actions);const E14=D.E14;
   <div class="kpi"><b>3.64</b><span>المتوسط العام الحالي (من 4)</span><small>المستهدف 3.80</small></div>
   <div class="kpi"><b>91%</b><span>التقويم الذاتي — الدورة الثانية</span><small>التميز · الدورة الأولى 76% · التقويم الخارجي 88.74%</small></div>
   <div class="kpi"><b>${st.t}</b><span>إجراءات الخطة الشاملة</span><small>منجز ${st.c["منجز"]} · جارٍ ${st.c["جارٍ"]}</small></div>
+  <div class="kpi"><b>${(l=>{const d=l.filter(a=>stOf(a)==="منجز").length;return Math.round(d*100/Math.max(1,l.length))+"%</b><span>إنجاز المستحق حتى اليوم</span><small>"+d+" من "+l.length})(E17.actions.filter(dueT1))}</small></div>
   <div class="kpi"><b>${E16.progress}%</b><span>نسبة تنفيذ خطط المؤشرات</span><small>${E16.PLANS.length} مؤشرات ضمن خطة تميز</small></div></div>
  <div class="panel"><h3>المقدمة</h3>${blocks(E14.intro)}</div>
  <div class="panel"><h3>الرؤية والرسالة والقيم</h3><div class="vmv"><div><b>الرؤية</b>مدرسة متميزة تُخرج متعلمة مبدعة قادرة على المنافسة والريادة.</div><div><b>الرسالة</b>تقدم الابتدائية السابعة والستون بالطائف تعليما متميزا لطالباتها وطلابها في بيئة آمنة ومحفزة عبر معلمات مؤهلات وتقنيات حديثة وشراكة فاعلة مع الأسرة لتنمية الطالبة معرفيا ووجدانيا وجسديا</div><div><b>القيم</b>الإتقان · الابتكار · التعاون · المسؤولية · الانتماء · التميز</div></div><p class="muted">المصدر: الخطة التشغيلية 1448هـ.</p></div>

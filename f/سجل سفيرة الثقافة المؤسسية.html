@@ -747,7 +747,7 @@ function kpis(s){
    '<div class="kpi"><b>'+s.c['قيد التنفيذ']+'</b><span>قيد التنفيذ</span></div>'+
    '<div class="kpi"><b class="r">'+s.late+'</b><span>متأخرة عن موعدها</span></div>'+
    '<div class="kpi"><b class="g">'+(s.c['متعثر']+s.c['مؤجل'])+'</b><span>متعثرة أو مؤجلة</span></div>'+
-   '<div class="kpi"><b>'+s.pct+'٪</b><span>نسبة الإنجاز</span><div class="meter" aria-hidden="true"><div style="width:'+s.pct+'%"></div></div></div>'+
+   '<div class="kpi"><b>'+Math.round(s.c['مكتمل']*100/Math.max(1,s.c['مكتمل']+s.late))+'٪</b><span>إنجاز المستحق حتى اليوم ('+s.c['مكتمل']+' من '+(s.c['مكتمل']+s.late)+')</span></div><div class="kpi"><b>'+s.pct+'٪</b><span>إنجاز خطة العام</span><div class="meter" aria-hidden="true"><div style="width:'+s.pct+'%"></div></div></div>'+
   '</div>';
 }
 
