@@ -815,12 +815,13 @@ const HOLS={"2026-09-23":"إجازة اليوم الوطني","2026-09-24":"إج
 const WDN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 function addD(iso,n){const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 const WEEKS=(()=>{const o=[];let st="2026-08-23",wk=0;while(st<="2027-01-03"){if(st>="2026-11-20"&&st<="2026-11-28"){wk++;st=addD(st,7);continue}wk++;o.push({wk,start:st});st=addD(st,7)}return o})();
+const WEEKS2=[{"wk": 1, "start": "2027-01-17", "p": "RRRHH", "t2": 1}, {"wk": 2, "start": "2027-01-24", "p": "RRHHH", "t2": 1}, {"wk": 3, "start": "2027-01-31", "p": "RRRHH", "t2": 1}, {"wk": 4, "start": "2027-02-07", "p": "RRHHH", "t2": 1}, {"wk": 5, "start": "2027-02-14", "p": "RRRHH", "t2": 1}, {"wk": 6, "start": "2027-02-21", "p": "--HHH", "t2": 1}, {"wk": 7, "start": "2027-03-14", "p": "RRRHH", "t2": 1}, {"wk": 8, "start": "2027-03-21", "p": "RRHHH", "t2": 1}, {"wk": 9, "start": "2027-03-28", "p": "RRRHH", "t2": 1}, {"wk": 10, "start": "2027-04-04", "p": "RRHHH", "t2": 1}, {"wk": 11, "start": "2027-04-11", "p": "RRRHH", "t2": 1}, {"wk": 12, "start": "2027-04-18", "p": "RRHHH", "t2": 1}, {"wk": 13, "start": "2027-04-25", "p": "RRRHH", "t2": 1}, {"wk": 14, "start": "2027-05-23", "p": "RRRHH", "t2": 1}, {"wk": 15, "start": "2027-05-30", "p": "RRHHH", "t2": 1}, {"wk": 16, "start": "2027-06-06", "p": "RRRHH", "t2": 1}, {"wk": 17, "start": "2027-06-13", "p": "RRHHH", "t2": 1}, {"wk": 18, "start": "2027-06-20", "p": "RRRHH", "t2": 1}, {"wk": 19, "start": "2027-06-27", "p": "XXXXX", "t2": 1}];
 let HS=null;try{HS=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric"})}catch(e){}
 const hs=iso=>{try{return HS?HS.format(new Date(iso+"T12:00:00")):iso}catch(e){return iso}};
 function dayMode(iso){
-  if(!iso)return null;const w=WEEKS.find(x=>iso>=x.start&&iso<=addD(x.start,6));if(!w)return null;
+  if(!iso)return null;const w=WEEKS.concat(WEEKS2).find(x=>iso>=x.start&&iso<=addD(x.start,6));if(!w)return null;
   if(HOLS[iso])return"إجازة";const d=new Date(iso+"T12:00:00").getDay();
-  if(d===5||d===6)return"نهاية الأسبوع";if(w.wk===20)return"اختبارات";
+  if(d===5||d===6)return"نهاية الأسبوع";if(w.p)return{H:"حضوري",R:"عن بُعد",X:"اختبارات","-":"إجازة"}[w.p[d]];if(w.wk===20)return"اختبارات";
   if(d===0||d===1)return"عن بُعد";if(d===2)return TUEW.includes(w.wk)?"حضوري":"عن بُعد";return"حضوري";
 }
 function calEvents(){
@@ -834,7 +835,7 @@ function calEvents(){
 function vCal(s){
   const ev=calEvents();const today=todayISO();
   let h=head(s,'<span class="badge b-good">حضوري</span><span class="badge b-mute">عن بُعد</span>')+'<div class="stack"><div class="tbl-wrap"><table><thead><tr><th>الأسبوع</th><th>الفترة</th><th>أيام الحضوري</th><th>أنشطة التوجيه الصحي</th></tr></thead><tbody>';
-  WEEKS.forEach(w=>{
+  WEEKS.concat(WEEKS2).forEach(w=>{if(w.t2&&w.wk===1)h+='<tr><td colspan="4" style="text-align:center;font-weight:700">الفصل الدراسي الثاني 1448هـ</td></tr>';
     const days=[0,1,2,3,4].map(i=>addD(w.start,i));const inD=days.filter(d=>dayMode(d)==="حضوري");
     const end=addD(w.start,4);const cur=today>=w.start&&today<=addD(w.start,6);
     const e=ev.filter(x=>x.d>=w.start&&x.d<=addD(w.start,6));
@@ -843,7 +844,7 @@ function vCal(s){
     const note=w.wk===20?'<span class="badge b-mute">أسبوع الاختبارات</span>':(days.some(d=>HOLS[d])?'<span class="badge b-mute">إجازة اليوم الوطني (الأربعاء والخميس)</span>':'');
     h+='<tr'+(cur?' style="outline:2px solid var(--maroon)"':'')+'><td class="num" style="width:56px">'+w.wk+(cur?'<div class="badge b-lock" style="margin-top:4px">الحالي</div>':'')+'</td><td style="white-space:nowrap">'+hs(w.start)+' – '+hs(end)+'</td><td>'+(inD.length?inD.map(d=>'<span class="badge b-good" style="margin:2px">'+WDN[new Date(d+"T12:00:00").getDay()]+' '+hs(d)+'</span>').join(""):'—')+note+'</td><td>'+(evH||'<span style="color:#9AA8AA">—</span>')+'</td></tr>';
   });
-  h+='</tbody></table></div><div class="notice">إجازة الخريف من 20 إلى 28 نوفمبر لا تُحسب أسبوعًا. المناسبات العالمية التي تقع في يوم غير حضوري (مثل اليوم العالمي للسكري يوم السبت 14 نوفمبر) تُنفَّذ في آخر يوم حضوري قبلها. الفصل الثاني يتبع نفس النمط حتى تصل خطته.</div></div>';
+  h+='</tbody></table></div><div class="notice">إجازة الخريف من 20 إلى 28 نوفمبر لا تُحسب أسبوعًا. المناسبات العالمية التي تقع في يوم غير حضوري (مثل اليوم العالمي للسكري يوم السبت 14 نوفمبر) تُنفَّذ في آخر يوم حضوري قبلها. أيام الفصل الثاني وفق الخطة التشغيلية لمدارس التعليم المدمج.</div></div>';
   return h;
 }
 
