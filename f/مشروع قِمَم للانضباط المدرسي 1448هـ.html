@@ -87,7 +87,7 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(h==="#s67na"){e.preventDefault();msg("هذا الملف غير مضمّن في هذه النسخة");return}if(loc(h)&&!OW()&&!/\.html?(\?|#|$)/i.test(h)&&!/\/(\?|#|$)/.test(h)&&!(known(h)&&!pdf(h))){e.preventDefault();e.stopPropagation();msg()}},true);
 try{var vs=document.createElement("style");vs.textContent="html.vo-view.s67lock #s67key{display:inline-block!important}html.vo-view:not(.s67lock) #s67rl{display:inline-block!important}html.vo-view #s67dlg .vo-hide,html.vo-view #s67dlg button{display:inline-block!important}html.vo-view #s67dlg input{display:block!important}";(document.head||document.documentElement).appendChild(vs);
 new MutationObserver(function(ms){ms.forEach(function(m){var t=m.target;if(t&&t.closest&&t.closest("#s67dlg")){if(t.readOnly)t.readOnly=false;if(t.disabled)t.disabled=false;if(t.classList&&t.classList.contains("vo-hide"))t.classList.remove("vo-hide")}})}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["readonly","disabled","class"]})}catch(e){}
-})();</script><script id="s67own">(function(){var W=window,D=document;var LS=null;try{LS=W.localStorage}catch(e){}
+})();</script><script id="s67cnt">window.s67cnt=function(d){(function w(o,k){if(!o||typeof o!=="object")return;if(Array.isArray(o)){for(var i=0;i<o.length;i++)w(o[i],i);return}if(o.grade&&o.students!=null&&o.id){var c={c1:["21","22"],c4:["40","35"],c8:["32","31"],c9:["29","28"]}[o.id];if(c&&String(o.students)===c[0])o.students=c[1]}for(var p in o){if(/^(students|studentCount|studentsCount|stu)$/.test(p)&&/^32[37]$/.test(String(o[p])))o[p]=typeof o[p]==="number"?321:"321";else if(typeof o[p]==="string"&&/^[\[{]/.test(o[p])&&/student|"stu"/.test(o[p])){try{var z=JSON.parse(o[p]);w(z);o[p]=JSON.stringify(z)}catch(e){}}else w(o[p],p)}})(d)}</script><script id="s67own">(function(){var W=window,D=document;var LS=null;try{LS=W.localStorage}catch(e){}
 var P=location.pathname.replace(/\/+$/,"");var K="s67db|"+P,KA="s67as|"+P,KK="s67k|"+P;
 var SP=W.Storage&&Storage.prototype,oGet=SP&&SP.getItem,oSet=SP&&SP.setItem,oRem=SP&&SP.removeItem;
 function g(k){try{return oGet.call(LS,k)}catch(e){return null}}
@@ -120,7 +120,7 @@ if(sp0.asdoc){asDoc(sp0.asdoc,o);return}if(sp0.paths){Object.keys(o).forEach(fun
 var mp=sp0.map||{};Object.keys(o).forEach(function(k){var r=mp[k],v=o[k];if(r==="skip")return;if(r&&r.indexOf("docas:")===0){var q=r.slice(6).split("|"),w={};w[q[1]]=v;return asDoc(q[0],w)}if(r&&r.indexOf("cols:")===0){var pre=r.slice(5);return Object.keys(v||{}).forEach(function(z){asCol((pre?pre+"/":"")+z,v[z])})}if(r&&r.indexOf("doc:")===0)return asDoc(r.slice(4),v);if(r&&r.indexOf("col:")===0)return asCol(r.slice(4),v);if(r)return;if(sp0.only)return;
 if(Array.isArray(v)){if(v.every(function(x){return x&&typeof x==="object"&&!Array.isArray(x)}))asCol(k,v)}else if(v&&typeof v==="object"){var vs=Object.keys(v).map(function(z){return v[z]});if(vs.length&&vs.every(function(x){return x&&typeof x==="object"&&!Array.isArray(x)}))asCol(k,v)}})}catch(e){}});return st}
 var store;function S0(){if(store)return store;var loc=OWN?LOC:null;
-if(loc&&loc.db&&(+loc.base||0)>=ST)store=loc.db;else if(Object.keys(SDB).length)store=J(SDB);else store=fromPage();return store}
+if(loc&&loc.db&&(+loc.base||0)>=ST)store=loc.db;else if(Object.keys(SDB).length)store=J(SDB);else store=fromPage();try{W.s67cnt&&W.s67cnt(store)}catch(e){}return store}
 var PQ=Promise.resolve();function persist(){if(!OWN)return Promise.resolve();var snap=J({base:ST,t:Date.now(),db:S0()});PQ=PQ.then(function(){return iset(K,snap)}).catch(function(){var er=new Error("too_large");er.code="too_large";throw er});var r=PQ;PQ=PQ.catch(function(){});return r}
 function deny(){var e=new Error("الحفظ متاح لمديرة المدرسة فقط");e.code="invalid_argument";return Promise.reject(e)}
 function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
@@ -440,7 +440,7 @@ footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13px;borde
         <ul class="list ed" contenteditable="true" id="w2">
           <li>نسبة الحضور في ربيع الأول 1448هـ بلغت 94.8% حسب تقرير الغياب الشهري، ونسعى لرفعها إلى 98% فأكثر.</li>
           <li>الخطة التشغيلية تستهدف خفض المخالفات السلوكية بنسبة 30%، والهدف ما زال «جاريًا».</li>
-          <li>323 طالبًا وطالبة في 10 فصول بمتوسط 32 للفصل، ما يتطلب إدارة صفية منضبطة وإجراءات موحّدة.</li>
+          <li>321 طالبًا وطالبة في 10 فصول بمتوسط 32 للفصل، ما يتطلب إدارة صفية منضبطة وإجراءات موحّدة.</li>
           <li>المدرسة مدرسة دمج والدوام الحضوري 50%، فكل يوم حضوري له قيمة، والانضباط فيه أساس لاستثمار الوقت.</li>
           <li>كادر من 20 منسوبة في التعليم و4 إداريات، يحتاج إجراءات انضباط موحّدة يلتزم بها الجميع في كل فصل وكل مناوبة.</li>
           <li>24 طالبة غير سعودية تحتاج تواصلًا واضحًا مع أسرهن حول قواعد المواظبة.</li>
