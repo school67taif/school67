@@ -26,8 +26,18 @@ for m in re.finditer(r'"(20\d\d-\d\d-\d\d)": (\[\[.*?\]\])',b):
     try: du[m.group(1)]=json.loads(m.group(2))
     except Exception: pass
 print('\n## أيام الأسبوع')
+J=json.load(open(R+'/barid/jadwal.json',encoding='utf8'))
 for i in range(5):
-    d=S+timedelta(i);print(DN[d.weekday()],hj(d),KT.get(D.get(str(d)),'نوع اليوم غير محدد في اللوحة'),'| المناوبة:',' و '.join(' في '.join(x) for x in du.get(str(d),[])) or '—')
+    d=S+timedelta(i);print(DN[d.weekday()],hj(d),'اختبارات' if J['D'].get(str(d))=='exam' else KT.get(D.get(str(d)),'نوع اليوم غير محدد في اللوحة'),'| المناوبة:',' و '.join(' في '.join(x) for x in du.get(str(d),[])) or '—')
+print('\n## مواعيد الفصل الثاني هذا الأسبوع والذي يليه')
+for x in J['E']:
+    d=date.fromisoformat(x['d'])
+    if S<=d<=E+timedelta(7): print('-',DN[d.weekday()],hj(d),'|',x['t'],'|',x['b'])
+for m in re.finditer(r'<td class=q>\d+</td><td>([^<]+)</td><td>([^<]+)</td><td>[^<\d]*(\d+) - (\d+) - (\d+)هـ</td><td>([^<]*)</td>',open(R+'/f/سجل اجتماعات اللجان والفرق المدرسية — الفصل الدراسي الثاني 1448هـ.html',encoding='utf8').read()):
+    k=G.get((int(m[3]),int(m[4]),int(m[5])))
+    if k and D.get(k)!='holiday' and S<=date.fromisoformat(k)<=E+timedelta(7): print('-',DN[date.fromisoformat(k).weekday()],hj(k),'| اجتماع',m[1],'|',m[2],m[6])
+for x in J['W']:
+    if x['f']==str(S): print('\n## أعمال طوال الأسبوع',x['n'],'من الفصل الثاني');[print('-',*y[1:]) for y in x['w']]
 P=load('S67PROGS');w=[];l=[];n=[];df=[]
 if not P: print('!! قائمة برامج الخطة فاضية راجعي progs.py')
 for p in P:
