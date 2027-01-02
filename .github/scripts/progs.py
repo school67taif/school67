@@ -6,7 +6,8 @@ def norm(s):
     s=html.unescape(re.sub(r'<[^>]+>',' ',s));s=re.sub(r'[\u064B-\u0652\u0640]','',s)
     s=s.replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ة','ه').replace('ى','ي')
     return re.sub(r'\s+',' ',re.sub(r'[«»"()\[\]—–\-·،:.]',' ',s)).strip()
-plan=[f for f in glob.glob(R+'/f/*.html') if os.path.basename(f).startswith('الخطة التشغيلية')][0]
+plan=R+'/f/الخطة التشغيلية ١٤٤٨هـ.html'
+if not os.path.exists(plan): plan=max([f for f in glob.glob(R+'/f/*.html') if os.path.basename(f).startswith('الخطة التشغيلية')],key=os.path.getsize)
 t=open(plan,encoding='utf8').read()
 ev_text=''
 se=R+'/f/e01/ملف التقويم الذاتي.html'
@@ -49,5 +50,5 @@ except Exception as e: print('imp',e)
 os.makedirs(R+'/d',exist_ok=True)
 new='window.S67PROGS='+json.dumps(out,ensure_ascii=False)+';window.S67IMP='+json.dumps(imp,ensure_ascii=False)+';'
 p=R+'/d/s67progs.js';old=open(p,encoding='utf8').read() if os.path.exists(p) else ''
-if new!=old: open(p,'w',encoding='utf8').write(new)
+if new!=old and out: open(p,'w',encoding='utf8').write(new)
 print(len(out),'no evidence:',[o['n'][:28] for o in out if not o['ev']])
