@@ -72,7 +72,7 @@ if len(A)>3:
     for k,v in sorted(per.items(),key=lambda x:-len(x[1])): print('-',k,'|',len(v),'|',' ؛ '.join(v))
     print('\n## عدد إجابات الاستبيانات')
     for r in K:
-        if re.match(r'(rida|baramij|tawasul-istibana|khitta-taqyim|khitta-taswit|suluk|tawthiq)',r[0]): print('-',r[1],'|',len(dn[r[0]]))
+        if re.match(r'(rida|baramij|tawasul-istibana|tawasul-khibrat|khitta-taqyim|khitta-taswit|suluk|tawthiq)',r[0]): print('-',r[1],'|',len(dn[r[0]]))
 print('\n## خانات ناقصة في الملفات المفتوحة')
 for f in sorted(glob.glob(R+'/f/*.html')):
     t=open(f,encoding='utf8',errors='ignore').read();t=re.sub(r'(?s)<(script|style)\b.*?</\1>',' ',t);t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',t)))
